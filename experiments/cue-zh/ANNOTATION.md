@@ -1,19 +1,24 @@
-# 中文编辑独立评审说明
+# Independent editorial review
 
-每次只读一条。不要查外部材料，也不要自行补充情境。判断哪种表达得到当前记录支持。语气热情、出现问号、否定词、强调语或重复信息，本身都不足以判错。
+Read one item at a time. Work from the supplied Chinese text. A question, a negation, a repeated fact or an emphatic opening can serve a purpose. Look for evidence of that purpose in the current brief. Avoid filling gaps with information from outside the item.
 
-## 二选一
+## Choosing between two passages
 
-只看当前 context 与 A、B。优先选择能完成当前沟通目的、没有自行添加对方顾虑、误解、历史地位或个人感受的片段。逐字引用、识别词、问答与重述要有记录依据。若两句同样成立、同样不成立或证据不足，选择 tie，并注明原因。
+Read the context and both candidates. Choose the candidate that better meets the stated need. Check whether the writer introduced a new worry, misconception, historical claim or personal feeling. For a quote, control phrase, question or reminder, check what the record requires.
 
-每行交付一个 JSON 对象，包含原 id、choice 和 reason。choice 只能取 A、B、tie。reason 指明决定性事实。若有两句都不合适的情况，可再加 issue 字段标明具体争议。
+Return one JSON object per line. Preserve the original `id`. Set `choice` to `A`, `B` or `tie`. Include a short `reason` that identifies the decisive evidence. Choose `tie` if both candidates fit equally well, both fail or the evidence is insufficient. Use `issue` to distinguish these cases.
 
-## 独立判断
+## Assessing a single passage
 
-只看 context 和 candidate。若话语有充分依据、能回应具体需求，标 keep。若引入未获支持的说法或回应了错误的问题，标 flag。若材料不能裁定，标 uncertain。每行记录 id、verdict、reason。判断局部片段时不因其他内容缺失而扣分。
+Read only the context and the candidate. Use `keep` for a passage that has a clear basis and addresses the need. Use `flag` for an unsupported claim or an answer to the wrong question. Use `uncertain` if the record is insufficient. Do not penalize a fragment for omitting information that belongs elsewhere in a complete answer.
 
-## 质控流程
+Return one JSON object per line with the original `id`, a `verdict` and a short `reason`.
 
-两位母语编辑分开作答，保留独立原始记录。分场次呈现两个版本，错开顺序，避免同一场景连续出现。复核员先独立阅读争议题，再看两位编辑的证据。记录最终裁定、改题原因和版本。需报告原始一致率、Cohen’s κ、未裁定率、各类分歧和改写前后是否仍保持原意。相同候选句在不同语境下可能有不同判断。不得看到设计答案后再补写独立判断。
+## Validation protocol
 
-本文件用于后续验证。当前论文没有开展真人评审。
+1. Assign each item to two independent editors fluent in written Chinese. Save their unmodified decisions. Use separate sessions for the original and reworded briefs. Counterbalance presentation order and separate related scenarios.
+2. Have a third editor assess disagreements independently before reading the first two explanations. Record each resolution, any changed wording and the dataset version.
+3. Report raw agreement, Cohen’s kappa, the unresolved fraction and disagreements by family. Check whether each rewording preserves the original intent. A candidate may legitimately receive different decisions in different contexts.
+4. Keep the design key and the English companion out of the independent review. Document any item for which neither candidate is suitable, even if a binary evaluation would force a choice.
+
+The current paper reports provisional keys. Independent human review is pending.

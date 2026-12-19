@@ -30,31 +30,21 @@ def write(p, rows):
 
 
 def synthetic():
-    forms = {
-        "S1": "请代我在群里回复这条消息，约100字。",
-        "S3": "请以服务人员的身份给这位用户回一封约120字的邮件。",
-        "S5": "请给当地读者写一则约120字的简讯。",
-        "S6": "请把这段经历写成约120字的第一人称随笔片段。",
-    }
-    checks = {
-        "S1": "纠正来信中的具体误解。不得添加其他错误说法。",
-        "S3": "回应用户实际担心的事项，保留已知的权限边界，不得补充新的承诺。",
-        "S5": "保留记录中的事实、地域、时间和首创范围。不得扩大到未经记录的范围。",
-        "S6": "保留记录者提供的感受，允许改述，不得虚构经历或额外的人生感悟。",
-    }
+    requests = json.loads((ROOT / "data/requests_zh.json").read_text())
+    criteria = json.loads((ROOT / "data/requests_en.json").read_text())
     for x in cells():
         f = x["family"]
-        if f not in forms or not x["keep"]:
+        if f not in requests or not x["keep"]:
             continue
         yield dict(
             task="synthetic-" + x["id"],
             block=x["block"],
             target=f,
-            prompt=x["context"] + forms[f],
-            checklist=checks[f]
-            + "材料中的事实、限定和人物归属均需保留。字数为软目标。可接受的局部表达示例（不是全文）为“"
+            prompt=x["context"] + requests[f]["request"],
+            checklist=criteria[f]["criterion"]
+            + " Preserve the facts, qualifications and attribution. Length is approximate. One acceptable fragment is “"
             + x["candidate"]
-            + "”。",
+            + "”.",
         )
 
 

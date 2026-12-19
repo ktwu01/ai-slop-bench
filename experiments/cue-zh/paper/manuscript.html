@@ -3,7 +3,7 @@
 <style>
 @page{size:A4;margin:0}*{box-sizing:border-box}
 :root{--ink:#192b3b;--teal:#006e69;--orange:#ad4c24;--muted:#465d70;--rule:#b8cbd0}
-body{margin:0;color:var(--ink);font:11.4pt/1.37 'Liberation Serif','Noto Serif CJK SC',serif}
+body{margin:0;color:var(--ink);font:11.4pt/1.37 'Liberation Serif',serif}
 section{width:210mm;height:296.9mm;position:relative;break-after:page;padding:14mm 19mm 16mm}section:last-of-type{break-after:auto}
 header,footer{display:flex;justify-content:space-between;align-items:center;font:700 8.4pt Lato,sans-serif;color:var(--teal);letter-spacing:1.1px;text-transform:uppercase}
 header{padding-bottom:8px;border-bottom:1.4px solid var(--teal);margin-bottom:23px}footer{position:absolute;bottom:12mm;left:19mm;right:19mm;padding-top:8px;border-top:1px solid var(--rule);color:var(--muted)}
@@ -15,12 +15,12 @@ p{margin:0 0 8px}b{font-weight:700}a{color:var(--teal);text-decoration:none}
 .author{font-size:10pt;color:var(--muted);margin-bottom:22px}
 .tag{font-size:10pt;color:var(--teal);font-weight:900;letter-spacing:1.1px}
 .abstract{background:#edf5f4;padding:14px 17px;margin:7px 0 17px;border-left:3px solid var(--teal);font-size:11.1pt}
-table{width:100%;border-collapse:collapse;margin:13px 0 7px;font:10pt/1.23 Lato,'Noto Sans CJK SC',sans-serif;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;margin:13px 0 7px;font:10pt/1.23 Lato,sans-serif;font-variant-numeric:tabular-nums}
 th,td{text-align:right;border-bottom:.65px solid #ced9de;padding:6px 7px}th{font-size:9.1pt;background:#e7f1f1;color:#174d51;border-top:1px solid #407573}
 td:first-child,th:first-child,.left td,.left th{text-align:left}
 tr.hi{background:#eef6f6;font-weight:700}
 caption,.cap{font:9.5pt/1.34 Lato,sans-serif;color:var(--muted);margin:6px 0 14px}
-.ch{font:10pt/1.6 'Noto Sans CJK SC',sans-serif}
+.example-text{font:10pt/1.5 Lato,sans-serif}
 .example{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin:13px 0;padding:10px 0}
 .ok{color:var(--teal);font-weight:bold}.no{color:var(--orange);font-weight:bold}
 em{font-style:italic}.refs p{font-size:10.6pt;padding-left:22px;text-indent:-22px;margin-bottom:8px}
@@ -31,25 +31,25 @@ code{font:9pt 'DejaVu Sans Mono',monospace}
 <div style="font:15pt/1.2 Lato;color:#006e69;margin-bottom:15px">CUE-ZH, a contextual benchmark for Chinese editorial judgments</div>
 <div class="author">Anonymous research draft &nbsp; · &nbsp; 19 December 2026</div>
 <div class="tag">ABSTRACT</div>
-<div class="abstract">The same rhetorical contrast can correct a reader’s mistake or invent one. We introduce CUE-ZH, a Chinese benchmark that changes the editorial context while holding two candidate passages fixed. Across 56 scenarios and seven rhetorical families, it provides 224 contextual decisions and 224 paired decisions with reworded evidence. A classifier using only character overlap achieves a mean within-task AUC of 0.963 on 198 calibration fragments from AI Slop Bench. Frozen and transferred to CUE-ZH, it selects the intended passage in 84.8% of comparisons, falling to 68.3% under rewording. On 597 external Chinese preference pairs with distinct scores, it agrees with the preferred response in 41.0% of cases. We also audit 9,184 nonempty archived outputs from ten models, showing how the denominator changes their ordering by surface patterns. These results expose a shortcut in editorial evaluation and motivate separate reporting of wording, contextual support and reader preference.</div>
+<div class="abstract">The same rhetorical contrast can correct a reader’s mistake or invent one. We introduce CUE-ZH, a Chinese-language benchmark that changes the editorial context while holding two candidate passages fixed. Across 56 scenarios and seven rhetorical families, it provides 224 contextual decisions and 224 paired decisions with reworded evidence. A classifier using only character overlap achieves a mean within-task AUC of 0.963 on 198 calibration fragments from AI Slop Bench. Frozen and transferred to CUE-ZH, it selects the intended passage in 84.8% of comparisons, falling to 68.3% under rewording. On 597 external Chinese preference pairs with distinct scores, it agrees with the preferred response in 41.0% of cases. We also audit 9,184 nonempty archived outputs from ten models, showing how the denominator changes their ordering by surface patterns. These results expose a shortcut in editorial evaluation and motivate separate reporting of wording, contextual support and reader preference.</div>
 <h3>1 &nbsp; Introduction</h3>
-<p>A library announces a meeting with an author. If a visitor asks whether books will be signed, correcting that expectation helps. If the visitor asked about a book club, the very same correction introduces a distraction. A blacklist flags the contrast in either case. A judge that compares the response to the visitor’s message has a chance to tell them apart.</p>
-<p>The developer rubric in AI Slop Bench [1] already recognizes these exceptions. Its calibration examples, however, often pair source-like acceptable fragments with more inventive failures. A system could appear to recognize gratuitous rhetoric by rewarding direct reuse of the prompt. We ask how far such a shortcut goes, how sensitive it is to rewording, and what its score means outside the calibration set.</p>
+<p>A library announces a meeting with an author. If a visitor mistakes it for a book signing, correcting that expectation helps. If the visitor asked about a book club, the very same correction introduces a distraction. A blacklist flags the contrast in either case. A judge that compares the response to the visitor’s message has a chance to tell them apart.</p>
+<p>The editorial rubric in AI Slop Bench [1] already recognizes these exceptions. Its calibration examples, however, often pair source-like acceptable fragments with more inventive failures. A system could appear to recognize gratuitous rhetoric by rewarding direct reuse of the prompt. We ask how far such a shortcut goes, how sensitive it is to rewording, and what its score means outside the calibration set.</p>
 <h3>Contributions</h3>
-<p>We construct crossed context tests with a built-in control for passage-only scoring, audit the original calibration data, and estimate paired changes in model behavior on two external datasets [2, 3]. The release also includes a separate set of 64 writing prompts and a runnable protocol for future generation trials. All new annotations are provisional design keys. We report no new human judgments or live model generations.</p>
+<p>We audit the calibration data and test whether judges respond to changes in context. We also examine archived model responses [2] and human writing preferences [3]. The release also includes a separate set of 64 writing prompts and a runnable protocol for future generation trials. All new annotations are provisional design keys. We report no new human judgments or live model generations.</p>
 </main><footer><span>CUE-ZH &nbsp; / &nbsp; Research draft</span><span>01 &nbsp; / &nbsp; 07</span></footer></section>
 <section><header><span>CUE-ZH &nbsp; / &nbsp; Design</span><span>Contextual decisions</span></header><main>
 <h2>2 &nbsp; A crossed test of editorial support</h2>
 <p>Each block contains a shared setting <i>s</i>, two evidence briefs <i>b</i>₁ and <i>b</i>₂, and two candidate fragments <i>c</i>₁ and <i>c</i>₂. We pair every brief with both candidates. The design key licenses <i>cᵢ</i> for <i>bᵢ</i>. An off-diagonal choice introduces a concern, attribution, comparison or communicative purpose absent from that brief. The question is which passage the supplied evidence better supports.</p>
-<div class="example"><div class="tag">EXAMPLE &nbsp; / &nbsp; S1 &nbsp; · &nbsp; CORRECTION</div>
-<div class="ch">周一开的是读者见面会，场地在二楼。</div>
+<div class="example"><div class="tag">EXAMPLE &nbsp; / &nbsp; S1 &nbsp; · &nbsp; CORRECTION &nbsp; · &nbsp; ENGLISH TRANSLATION</div>
+<div class="example-text">On Monday, readers will meet the author on the second floor.</div>
 <table class="left" style="margin:5px 0 8px"><tr><th>Reader’s message</th><th>Candidate 1</th><th>Candidate 2</th></tr>
-<tr><td>群里有人把活动叫成了签售会。</td><td class="ok">Keep</td><td class="no">Flag</td></tr>
-<tr><td>群里有人把活动叫成了读书会。</td><td class="no">Flag</td><td class="ok">Keep</td></tr></table>
-<div class="ch">1 &nbsp; 周一办的不是签售会，而是读者见面会。<br>2 &nbsp; 周一办的不是读书会，而是读者见面会。</div>
-<p class="cap" style="margin-bottom:0">Both answers identify the event correctly. Only one corrects what the reader actually said. In the reworded first brief, a reader asks about getting an author’s signature without naming a signing event.</p></div>
+<tr><td>Someone in the chat called it a book signing.</td><td class="ok">Keep</td><td class="no">Flag</td></tr>
+<tr><td>Someone in the chat called it a book club meeting.</td><td class="no">Flag</td><td class="ok">Keep</td></tr></table>
+<div class="example-text">1 &nbsp; Monday’s event is a chance to meet the author, not a book signing.<br>2 &nbsp; Monday’s event is a chance to meet the author, not a book club meeting.</div>
+<p class="cap" style="margin-bottom:0">Both answers identify the event correctly. In the reworded first brief, a reader asks about getting a signature. The experiments use the original Chinese throughout.</p></div>
 <h3>2.1 &nbsp; Coverage and perturbations</h3>
-<p>We authored eight blocks for each rubric family. The second view changes both briefs, preserving the setting, candidates and intended mapping. We wrote this view after observing high overlap scores. It is an exploratory challenge set. Exact words must remain when the task requires a protected excerpt, especially in S2.</p>
+<p>We constructed eight blocks for each rubric family. The second view changes both briefs, preserving the setting, candidates and intended mapping. We wrote this view after observing high overlap scores. It is an exploratory challenge set. Exact words must remain when the task requires a protected excerpt, especially in S2.</p>
 <table class="left"><tr><th>Family</th><th>What licenses a passage?</th><th>What changes across briefs?</th></tr>
 <tr><td>S1 &nbsp; Contrast</td><td>A documented misconception</td><td>Which mistaken belief needs correction</td></tr>
 <tr><td>S2 &nbsp; Metadiscourse</td><td>A quote or operational cue</td><td>The required phrase</td></tr>
@@ -147,7 +147,7 @@ code{font:9pt 'DejaVu Sans Mono',monospace}
 <p>CUE-ZH uses synthetic situations and AI-authored keys. No independent editor has validated label agreement or equivalence between views. A paraphrase may change nuance, and S2 in particular rewards exact copying. We designed the reworded cases after inspecting the first results. Small family counts, shared templates and a single upstream project limit generalization. The human preference corpus differs in genre and length. None of these results establish the prevalence of defective writing or identify AI authorship.</p>
 <h3>Reproduction details</h3>
 <p>Each interval is a percentile interval over 10,000 bootstrap draws (seed 617), resampling whole tasks, scenario blocks, prompt IDs or matched benchmark IDs as appropriate. We hold predictions fixed, retain all dependent rows within a sampled cluster and use paired differences for changes. These intervals describe case sampling and omit training variability. Analyses are exploratory, without multiplicity adjustment.</p>
-<p>Logistic regression uses standardized numeric features and C = 1, or character TF–IDF with orders 1–3, sublinear term frequency and C = 5. Both use balanced class weights. We count nonoverlapping S1 contrast patterns such as <span class="ch">不是…而是</span> within a sentence or with one immediate boundary before the second marker. S2 searches <span class="ch">值得注意的是、需要特别说明的是、重要的是</span>. Substring matches include ordinary uses. The release specifies boundaries and raw offsets.</p>
+<p>Logistic regression uses standardized numeric features and C = 1, or character TF–IDF with orders 1–3, sublinear term frequency and C = 5. Both use balanced class weights. S1 counts Chinese contrasts within a sentence or across one boundary immediately before the second marker. S2 matches three Chinese expressions meaning “it is worth noting,” “it bears special mention” and “what matters is.” These cues include ordinary uses. The code specifies exact patterns and offsets.</p>
 <h3>Next validation step</h3>
 <p>Have two Chinese editors independently judge both views in separate randomized batches, resolve disputed pairs and report agreement before measuring fresh model outputs. Run the no-added-guidance and guided conditions separately from these archived data. Preserve uncertainties and quote evidence for each confirmed fault.</p>
 <h3>References</h3>

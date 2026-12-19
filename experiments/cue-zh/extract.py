@@ -15,6 +15,7 @@ from prepare import ROOT, fixtures, tasks, verify
 from signals import stats
 
 OUT = ROOT / "results"
+GENRES = json.loads((ROOT / "data/genre_labels.json").read_text())
 
 
 def gram():
@@ -69,7 +70,7 @@ def howto(path):
                         bench=b,
                         source=r["infer_id"],
                         section=section,
-                        genre=x["sub_task"],
+                        genre=GENRES[x["sub_task"]],
                         model=model,
                         topic=sha(x["basic_instruction"]),
                         reference=sha(x["reference"]),
@@ -135,7 +136,7 @@ def extract(base):
                     role=role,
                     score=x["score"],
                     model=x["model"],
-                    genre=r["tag"],
+                    genre=GENRES[r["tag"]],
                     **features(r["prompt"], t),
                     risk=reg.predict_proba([t])[0, 1],
                 )

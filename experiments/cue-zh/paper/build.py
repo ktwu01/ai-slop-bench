@@ -10,7 +10,6 @@ from reportlab.lib.colors import HexColor as C
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.pdfbase import pdfmetrics as fm
-from reportlab.pdfbase.cidfonts import UnicodeCIDFont
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen.canvas import Canvas
 from reportlab.platypus import Paragraph
@@ -34,7 +33,6 @@ for family, name in [("LS", "Liberation Serif"), ("LT", "Lato"), ("DV", "DejaVu 
         italic=family + "I",
         boldItalic=family + "BI",
     )
-fm.registerFont(UnicodeCIDFont("STSong-Light"))
 ink, teal, sub, rule, accent = map(
     C, ["#192b3b", "#006e69", "#465d70", "#bfd1d5", "#ad4c24"]
 )
@@ -46,9 +44,6 @@ w = W - 2 * X
 def inner(e):
     txt = (e.text or "") + "".join(
         etree.tostring(z, encoding="unicode", method="html") for z in e
-    )
-    txt = re.sub(
-        '<span class="ch">(.*?)</span>', r'<font name="STSong-Light">\1</font>', txt
     )
     txt = (
         txt.replace("<code>", '<font name="DV" size="9">')
@@ -123,14 +118,7 @@ def table(e):
         style = []
         for j, c in enumerate(r):
             s = c.text_content()
-            ch = bool(re.search("[一-龥]", s))
-            f = (
-                "STSong-Light"
-                if ch
-                else "LTB"
-                if not i or r.get("class") == "hi" or c.get("class")
-                else "LT"
-            )
+            f = "LTB" if not i or r.get("class") == "hi" or c.get("class") else "LT"
             if "→" in s:
                 f = "DV"
             size = (9.25 if not i else 9.7) * scale
@@ -228,8 +216,8 @@ def render(e):
                 render(z)
     elif c == "cap":
         para(t, "LT", 9.3, sub, post=8)
-    elif c == "ch":
-        para(t, "STSong-Light", 10.6, lead=1.5)
+    elif c == "example-text":
+        para(t, "LT", 10.2, lead=1.45)
     elif c == "abstract":
         para(t, size=11.1, bg=True, pad=11, post=7)
     elif c == "author":

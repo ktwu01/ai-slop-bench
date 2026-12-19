@@ -13,6 +13,8 @@ from generation import blind, locked, payload, plan, read, sample, synthetic, wr
 from prepare import fixtures, verify
 from signals import spans, stats
 
+CASES = json.loads((ROOT / "data/marker_cases_zh.json").read_text())
+
 
 class Benchmark(unittest.TestCase):
     def test_balance(self):
@@ -68,28 +70,47 @@ class Benchmark(unittest.TestCase):
         self.assertFalse(any(stats(x["prompt"])["hit"] for x in z))
 
     def test_offsets(self):
-        t = "头。不 是 甲。 而是乙！后"
+        t = CASES["offset"]
         z = list(spans(t))
         self.assertEqual(len(z), 1)
         _, i, j = z[0]
-        self.assertEqual(t[i:j], "不 是 甲。 而是")
+        self.assertEqual(t[i:j], CASES["expected"])
 
     def test_boundary(self):
-        for t in [
-            "不是甲。再看。而是乙",
-            "不是甲。乙而是丙",
-            "不是甲！！而是乙",
-            "不只是甲。若更是乙",
-        ]:
+        for t in CASES["negatives"]:
             self.assertEqual(stats(t)["cue"], 0)
-        for t in [
-            "不仅是A，更是B",
-            "不是他\n而是我",
-            "不关乎钱而关乎人",
-            "不只是甲而是乙",
-        ]:
+        for t in CASES["positives"]:
             self.assertEqual(stats(t)["s1"], 1)
-        self.assertEqual(stats("重要的是。值得注意的是。需要特别说明的是")["s2"], 3)
+        self.assertEqual(stats(CASES["prefaces"])["s2"], 3)
+
+    def test_english_materials(self):
+        for glob in [
+            "*.md",
+            "*.py",
+            "paper/*.html",
+            "results/*.csv",
+            "data/*_en.json*",
+            "data/english.psv",
+        ]:
+            for path in ROOT.glob(glob):
+                self.assertNotRegex(path.read_text(), r"[\u3400-\u9fff]", str(path))
+
+    def test_translation_keys(self):
+        from english import translations, writing
+
+        en = list(translations())
+        self.assertEqual(len(en), 448)
+        self.assertEqual(len({x["source_id"] for x in en}), 448)
+        for alt, name in [(False, "base"), (True, "reworded")]:
+            rows = [r for r in en if r["view"] == name]
+            self.assertEqual(
+                [r["source_id"] for r in rows], [c["id"] for c in cells(alt)]
+            )
+            self.assertEqual(len(set(r["context"] for r in rows)), 112)
+        self.assertEqual(list(writing()), read(ROOT / "data/writing_en.jsonl"))
+        self.assertEqual(
+            [x["source_task"] for x in writing()], [x["task"] for x in synthetic()]
+        )
 
     def test_pairs(self):
         p = pd.read_csv(R / "pairs.csv")

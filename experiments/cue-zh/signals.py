@@ -1,20 +1,20 @@
 """Surface nominations only. Half-open offsets into the original string."""
 
+import json
 import re
+from pathlib import Path
 
-B = r"[。！？；!?;\n]"
-BODY = r"[^。！？；!?;\n]*?"
+markers = json.loads(
+    (Path(__file__).resolve().parent / "data/markers_zh.json").read_text()
+)
+B = markers["boundary"]
+BODY = "[^" + B[1:] + "*?"
 S1 = re.compile(
     "|".join(
-        "(?:" + a + ")" + BODY + B + "?(?:" + b + ")"
-        for a, b in [
-            ("不是", "而是"),
-            ("不只是|不仅是", "更是|而是"),
-            ("不关乎", "而关乎"),
-        ]
+        "(?:" + a + ")" + BODY + B + "?(?:" + b + ")" for a, b in markers["contrasts"]
     )
 )
-S2 = re.compile("需要特别说明的是|值得注意的是|重要的是")
+S2 = re.compile("|".join(map(re.escape, markers["prefaces"])))
 
 
 def spans(s):

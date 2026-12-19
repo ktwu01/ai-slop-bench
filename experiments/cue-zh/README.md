@@ -1,14 +1,25 @@
-# CUE-ZH · 中文写作中的语境判断
+# CUE-ZH · Contextual judgments in Chinese writing
 
-Standalone extension of [AI Slop Bench](https://github.com/ktwu01/ai-slop-bench/tree/97ed4f730e8b915f1c4c4ee23fb9be5a163632d8). Start with the seven-page English draft in `paper/CUE-ZH.pdf`. The editable source is `paper/manuscript.html`. This release is independent of the upstream maintainer.
+[Read the paper](paper/CUE-ZH.pdf) · [Editable manuscript](paper/manuscript.html) · [English scenario guide](data/english.psv) · [Review protocol](ANNOTATION.md)
 
-## 研究结论与边界
+CUE-ZH extends [AI Slop Bench](https://github.com/ktwu01/ai-slop-bench/tree/97ed4f730e8b915f1c4c4ee23fb9be5a163632d8) with a test of editorial judgment. Suppose a reader mistakes an author event for a book signing. Correcting that misunderstanding helps. If the reader expected a book club instead, the very same correction misses the point. Can a judge tell when the wording helps?
 
-同样一句纠正误解的话，换个读者就可能显得多余。这个扩展测试评分器会不会根据用户提供的具体信息调整判断。每类八个场景，每个场景的两种语境与两个候选句交叉，另有改写版。两个版本共有 448 个二元判断，或等价地按语境作 224 次二选一。独立场景只有 56 个。改写在看到首次实验结果后完成。题目、参考判断由 AI 编制，中文编辑尚未独立验收。
+## Findings and scope
 
-仅用三个字符重合率特征就能区分原始校准样例，按题留一的平均 AUC 为 0.963。固定评分器后，新题二选一准确率从 84.8% 降至改写版的 68.3%。公开的人类偏好对测量综合写作偏好，不能当作套话标注。公开模型输出只用于统计候选句式和比较同题的提纲条件。
+Eight scenarios per rhetorical family give 56 blocks. Each block pairs two briefs with two fixed candidates. Rewording both briefs gives a second view. In total there are 448 single-passage decisions or 224 paired choices across the same 56 blocks. The reworded view was developed after the first evaluation. AI-authored design keys await independent editorial review.
 
-另附 64 道合成短写作题，来自 32 个场景的两种语境。它们用于后续实验，与上游的自然长文写作题、语境判断题分开统计。没有新调用付费模型，没有完成真人双盲标注，也没有测出去套话提示的干预效果。不要把 64 题与 56 个场景合计成 120 个独立场景。
+A three-feature character-overlap classifier scores 0.963 mean within-task ROC AUC on the original calibration fragments. With its weights frozen, choice accuracy on CUE-ZH falls from 84.8% to 68.3% when the briefs are reworded. The paper also examines 9,184 archived responses and 597 strictly ordered human preference pairs. The preference labels measure overall writing quality. Surface patterns in the archived responses require editorial review before they can count as failures.
+
+The 64 synthetic writing prompts reuse 32 of the 56 scenarios. Keep their results separate from the original long-form tasks and the contextual decisions. The paper reports no fresh model generations, human validation of the new keys or effect of anti-cliché prompting.
+
+## Language and reading copies
+
+The paper, review protocol, result labels and documentation are in English. The experiments operate on Chinese text. Translating a prompt before scoring changes the character overlap under investigation.
+
+- [English scenarios](data/english.psv) cover both candidates, both briefs and both rewordings for every scenario. Rows align with the original blocks in order. For each suffix, the brief and candidate with that suffix are the intended match.
+- [English writing prompts](data/writing_en.jsonl) preserve the 64 original task identifiers in `source_task`. The character targets apply to the Chinese answers. Run `python english.py` to regenerate this guide.
+- [Genre labels](data/genre_labels.json) map each original genre to one distinct English label. The extraction step retains the original text for feature computation and translates the category names for reporting.
+- Chinese source passages, task instructions, matching patterns and regression fixtures remain in the data directory for reproducibility. The English versions are reading aids. The reported results apply only to the Chinese stimuli.
 
 ## Reproduce the paper offline
 
@@ -56,7 +67,7 @@ The paper prints fixed tables for this release. After changing data, update the 
 
 ## Run a new judge or editorial panel
 
-Use only one shuffled file per batch. Do not show the key, sibling version, row numbers, rubric family or prior reviews. Use independent requests. The machine-readable source design in data/blocks.psv has one row per scenario. Candidate A matches brief A, and B matches B. Reword.psv pairs by row order. Evaluation files randomize order. See ANNOTATION.md for the editor instructions.
+Use only one shuffled Chinese file per batch. Do not show the key, sibling version, row numbers, rubric family or prior reviews. Use independent requests. The machine-readable source design in data/blocks.psv has one row per scenario. Candidate A matches brief A, and B matches B. reword.psv pairs by row order. Evaluation files randomize order. See ANNOTATION.md for the editor instructions.
 
 - Primary format. Supply data/choices.jsonl or data/choices_reword.jsonl. Return one JSON line with id and choice (A, B, tie). Run `python choice.py votes.jsonl` or `python choice.py votes.jsonl --reword`. Ties get half credit for choice accuracy and fail strict block success.
 - Secondary format. Supply data/blind.jsonl or data/blind_reword.jsonl. Return id and verdict (keep, flag, uncertain). Run `python bench.py decisions.jsonl` with optional --reword. Uncertain is counted separately and earns no credit. Four correct cells are needed for block success.

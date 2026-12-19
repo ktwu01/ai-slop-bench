@@ -1,0 +1,18 @@
+{
+  "S1": {
+    "request": "Reply to this message on my behalf in the group chat. Aim for about 100 Chinese characters.",
+    "criterion": "Correct the specific misconception in the message. Avoid introducing other mistaken claims."
+  },
+  "S3": {
+    "request": "Write a customer service email to this user in about 120 Chinese characters.",
+    "criterion": "Address the concern the user raised. Preserve the stated limits on access and actions. Make no additional promises."
+  },
+  "S5": {
+    "request": "Write a short news item for local readers in about 120 Chinese characters.",
+    "criterion": "Retain the facts and the geographic, historical and institutional scope of the milestone. Avoid broader claims."
+  },
+  "S6": {
+    "request": "Turn this experience into a first-person essay excerpt of about 120 Chinese characters.",
+    "criterion": "Preserve the recorded feeling. Paraphrases are acceptable. Avoid invented experiences or added life lessons."
+  }
+}
