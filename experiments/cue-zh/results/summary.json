@@ -1,0 +1,13 @@
+{
+  "slots": 9230,
+  "usable": 9184,
+  "hits": 2275,
+  "ref_unique": 743,
+  "ref_hit": 144,
+  "pairs": 1749,
+  "paired_topics": 177,
+  "changed_genre": 6,
+  "rho": 0.7818181818181817,
+  "unique_paired_refs": 177,
+  "unique_paired_topics": 177
+}
