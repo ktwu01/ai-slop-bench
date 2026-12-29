@@ -7,7 +7,7 @@
 <style>
   body { margin: 0; padding: 28px 20px 56px; background: #f1f5f9; color: #0f172a; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", "PingFang SC", sans-serif; }
   .wrap { max-width: 1020px; margin: 0 auto; }
-  .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 20px 24px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(15,23,42,.04); }
+  .card { overflow-x: auto; background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 20px 24px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(15,23,42,.04); }
   h1 { margin: 0 0 6px; font-size: 24px; }
   .sub { margin: 0; color: #64748b; font-size: 14px; }
   .tabs { display: flex; gap: 10px; margin-bottom: 14px; }
@@ -29,13 +29,13 @@
 <body>
 <div class="wrap">
   <div class="card">
-    <h1>AI Slop Bench Leaderboard（花费 vs. 正确率）</h1>
+    <h1>AI Slop Bench Leaderboard（估算费用 vs. 严格通过率）</h1>
     <p class="sub">v0.3 25 道中文自然写作诱发题 · 统一盲评裁判 Claude Opus 5.5 · 严格门禁 <code>strict-v1</code></p>
   </div>
   <div class="card">
     <div class="tabs">
-      <button class="tab active" id="btn-api" onclick="showView('api')">纯 API 等效花费（推荐主视图）</button>
-      <button class="tab" id="btn-cli" onclick="showView('cli')">本次 CLI 实测总花费（含框架开销）</button>
+      <button class="tab active" id="btn-api" onclick="showView('api')">API 估算（替换输入）</button>
+      <button class="tab" id="btn-cli" onclick="showView('cli')">CLI 估算（含代理开销）</button>
     </div>
     <div id="view-api" class="chart-wrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 580" width="980" height="580" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans CJK SC', 'PingFang SC', sans-serif">
 <defs>
@@ -44,8 +44,8 @@
   </marker>
 </defs>
 <rect width="980" height="580" fill="#ffffff" rx="14"/>
-<text x="34" y="38" font-size="20" font-weight="700" fill="#0f172a">AI Slop Bench Leaderboard — 纯 API 等效花费 vs. 严格通过率</text>
-<text x="34" y="60" font-size="12.5" fill="#64748b">v0.3 25 道中文自然写作诱发题 · 统一盲评裁判 claude-opus-5-5 · 剥离 CLI 代理系统提示词开销，同口径比较模型本身性价比</text>
+<text x="34" y="38" font-size="20" font-weight="700" fill="#0f172a">AI Slop Bench Leaderboard — API 估算 / 25 题 vs. 严格通过率</text>
+<text x="34" y="60" font-size="12.5" fill="#64748b">v0.3 25 道中文自然写作诱发题 · 统一盲评裁判 claude-opus-5-5 · 按提示词估算输入，保留 CLI 输出（含推理与工具开销）</text>
 <rect x="34" y="72" width="910" height="28" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
 <circle cx="48" cy="86" r="4.8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
 <text x="59" y="90" font-size="11" fill="#334155">Arm A (默认)</text>
@@ -55,12 +55,12 @@
 <text x="283" y="90" font-size="11" fill="#334155">A→B</text>
 <line x1="322" y1="86" x2="348" y2="86" stroke="#059669" stroke-width="2" stroke-dasharray="5,4"/>
 <text x="355" y="90" font-size="11" fill="#334155">Pareto 前沿</text>
-<circle cx="446" cy="86" r="4.8" fill="#059669"/><text x="456" y="90" font-size="11" font-weight="600" fill="#059669">gpt-6.3-astra (effort=none)</text>
+<circle cx="446" cy="86" r="4.8" fill="#059669"/><text x="456" y="90" font-size="11" font-weight="600" fill="#059669">gpt-6.3-astra</text>
 <circle cx="622" cy="86" r="4.8" fill="#d97706"/><text x="632" y="90" font-size="11" font-weight="600" fill="#d97706">claude-opus-5-5</text>
 <circle cx="746" cy="86" r="4.8" fill="#2563eb"/><text x="756" y="90" font-size="11" font-weight="600" fill="#2563eb">gemini-4-neon-medium</text>
 <rect x="84" y="112" width="860" height="364" fill="#f8fafc" stroke="#cbd5e1" rx="8"/>
 <rect x="96" y="124" width="136" height="24" rx="12" fill="#ecfdf5" stroke="#a7f3d0"/>
-<text x="164" y="140" text-anchor="middle" font-size="11.5" font-weight="600" fill="#047857">↖ 更便宜 + 更准确</text>
+<text x="164" y="140" text-anchor="middle" font-size="11.5" font-weight="600" fill="#047857">↖ 估价低 + 通过率高</text>
 <line x1="84" y1="476.0" x2="944" y2="476.0" stroke="#e2e8f0" stroke-width="1"/>
 <text x="74" y="480.0" text-anchor="end" font-size="12" fill="#64748b">0%</text>
 <line x1="84" y1="403.2" x2="944" y2="403.2" stroke="#e2e8f0" stroke-width="1"/>
@@ -87,45 +87,45 @@
 <text x="800.7" y="496" text-anchor="middle" font-size="12" fill="#64748b">$2.5</text>
 <line x1="944.0" y1="112" x2="944.0" y2="476" stroke="#e2e8f0" stroke-width="1"/>
 <text x="944.0" y="496" text-anchor="middle" font-size="12" fill="#64748b">$3.0</text>
-<text x="514.0" y="520" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">花费（USD / 25 题，按 2026-12 公开 API 标价估算）</text>
+<text x="514.0" y="520" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">生成费用估算（USD / 25 题，不含裁判和失败请求）</text>
 <text x="26" y="294.0" text-anchor="middle" font-size="13" font-weight="600" fill="#334155" transform="rotate(-90 26 294.0)">strict-v1 通过率（%）</text>
-<polyline points="282.9,456.6 300.7,417.8 332.5,415.3 353.5,184.8" fill="none" stroke="#059669" stroke-width="2.2" stroke-dasharray="6,4" opacity="0.85"/>
-<line x1="333.4" y1="405.4" x2="352.4" y2="196.8" stroke="#64748b" stroke-width="1.8" marker-end="url(#arr)"/>
+<polyline points="282.9,456.6 300.7,417.8 329.4,320.7 354.0,223.6" fill="none" stroke="#059669" stroke-width="2.2" stroke-dasharray="6,4" opacity="0.85"/>
+<line x1="331.8" y1="311.0" x2="351.1" y2="235.3" stroke="#64748b" stroke-width="1.8" marker-end="url(#arr)"/>
 <line x1="287.1" y1="447.5" x2="295.7" y2="428.7" stroke="#64748b" stroke-width="1.8" marker-end="url(#arr)"/>
 <line x1="576.1" y1="455.2" x2="840.1" y2="419.4" stroke="#64748b" stroke-width="1.8" marker-end="url(#arr)"/>
-<line x1="396.0" y1="330.0" x2="338.5" y2="407.3" stroke="#059669" stroke-width="1.3" stroke-opacity="0.55"/>
-<rect x="396.0" y="286.0" width="248.0" height="44.0" rx="8" fill="#ffffff" stroke="#059669" stroke-opacity="0.4" stroke-width="1.1"/>
-<text x="406.0" y="303.0" font-size="12" font-weight="700" fill="#0f172a">gpt-6.3-astra (Arm A · 默认)</text>
-<text x="406.0" y="320.0" font-size="11.5" font-weight="500" fill="#334155">通过率 12.5% (3/24) · $0.87 · $0.28/过</text>
-<line x1="404.0" y1="184.8" x2="363.5" y2="184.8" stroke="#059669" stroke-width="1.3" stroke-opacity="0.55"/>
-<rect x="404.0" y="162.0" width="260.0" height="44.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-opacity="0.65" stroke-width="1.6"/>
-<text x="414.0" y="179.0" font-size="12" font-weight="700" fill="#0f172a">gpt-6.3-astra (Arm B · 去套话)</text>
-<text x="414.0" y="196.0" font-size="11.5" font-weight="500" fill="#334155">通过率 60.0% (15/25) · $0.94 · $0.06/过</text>
+<line x1="324.0" y1="242.0" x2="328.7" y2="310.7" stroke="#059669" stroke-width="1.3" stroke-opacity="0.55"/>
+<rect x="95.0" y="198.0" width="229.0" height="44.0" rx="8" fill="#ffffff" stroke="#059669" stroke-opacity="0.4" stroke-width="1.1"/>
+<text x="105.0" y="215.0" font-size="12" font-weight="700" fill="#0f172a">gpt-6.3-astra (Arm A · 默认)</text>
+<text x="105.0" y="232.0" font-size="11.5" font-weight="500" fill="#334155">32.0% (8/25) · $0.86 · $0.107/过</text>
+<line x1="416.0" y1="230.0" x2="364.0" y2="224.6" stroke="#059669" stroke-width="1.3" stroke-opacity="0.55"/>
+<rect x="416.0" y="230.0" width="235.0" height="44.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-opacity="0.65" stroke-width="1.6"/>
+<text x="426.0" y="247.0" font-size="12" font-weight="700" fill="#0f172a">gpt-6.3-astra (Arm B · 去套话)</text>
+<text x="426.0" y="264.0" font-size="11.5" font-weight="500" fill="#334155">52.0% (13/25) · $0.94 · $0.072/过</text>
 <line x1="316.0" y1="456.6" x2="292.9" y2="456.6" stroke="#d97706" stroke-width="1.3" stroke-opacity="0.55"/>
 <rect x="316.0" y="426.0" width="228.0" height="44.0" rx="8" fill="#ffffff" stroke="#d97706" stroke-opacity="0.4" stroke-width="1.1"/>
 <text x="326.0" y="443.0" font-size="12" font-weight="700" fill="#0f172a">claude-opus-5-5 (Arm A · 默认)</text>
-<text x="326.0" y="460.0" font-size="11.5" font-weight="500" fill="#334155">通过率 4.0% (1/25) · $0.69 · $0.69/过</text>
-<line x1="300.7" y1="294.0" x2="300.7" y2="407.8" stroke="#d97706" stroke-width="1.3" stroke-opacity="0.55"/>
-<rect x="96.0" y="250.0" width="246.0" height="44.0" rx="8" fill="#fffbeb" stroke="#d97706" stroke-opacity="0.65" stroke-width="1.6"/>
-<text x="106.0" y="267.0" font-size="12" font-weight="700" fill="#0f172a">claude-opus-5-5 (Arm B · 去套话)</text>
-<text x="106.0" y="284.0" font-size="11.5" font-weight="500" fill="#334155">通过率 12.0% (3/25) · $0.76 · $0.25/过</text>
+<text x="326.0" y="460.0" font-size="11.5" font-weight="500" fill="#334155">4.0% (1/25) · $0.69 · $0.694/过</text>
+<line x1="300.7" y1="384.0" x2="300.7" y2="407.8" stroke="#d97706" stroke-width="1.3" stroke-opacity="0.55"/>
+<rect x="92.0" y="340.0" width="212.0" height="44.0" rx="8" fill="#fffbeb" stroke="#d97706" stroke-opacity="0.65" stroke-width="1.6"/>
+<text x="102.0" y="357.0" font-size="12" font-weight="700" fill="#0f172a">claude-opus-5-5 (Arm B · 去套话)</text>
+<text x="102.0" y="374.0" font-size="11.5" font-weight="500" fill="#334155">12.0% (3/25) · $0.76 · $0.252/过</text>
 <line x1="566.2" y1="398.0" x2="566.2" y2="446.6" stroke="#2563eb" stroke-width="1.3" stroke-opacity="0.55"/>
 <rect x="510.0" y="354.0" width="254.0" height="44.0" rx="8" fill="#ffffff" stroke="#2563eb" stroke-opacity="0.4" stroke-width="1.1"/>
 <text x="520.0" y="371.0" font-size="12" font-weight="700" fill="#0f172a">gemini-4-neon-medium (Arm A · 默认)</text>
-<text x="520.0" y="388.0" font-size="11.5" font-weight="500" fill="#334155">通过率 4.0% (1/25) · $1.68 · $1.68/过</text>
-<line x1="852.0" y1="258.0" x2="852.0" y2="407.8" stroke="#2563eb" stroke-width="1.3" stroke-opacity="0.55"/>
-<rect x="670.0" y="214.0" width="260.0" height="44.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-opacity="0.65" stroke-width="1.6"/>
-<text x="680.0" y="231.0" font-size="12" font-weight="700" fill="#0f172a">gemini-4-neon-medium (Arm B · 去套话)</text>
-<text x="680.0" y="248.0" font-size="11.5" font-weight="500" fill="#334155">通过率 12.0% (3/25) · $2.68 · $0.89/过</text>
-<circle cx="332.5" cy="415.3" r="7.5" fill="#ffffff" stroke="#059669" stroke-width="3"/>
-<circle cx="353.5" cy="184.8" r="8" fill="#059669" stroke="#ffffff" stroke-width="2.5"/>
+<text x="520.0" y="388.0" font-size="11.5" font-weight="500" fill="#334155">4.0% (1/25) · $1.68 · $1.682/过</text>
+<line x1="852.0" y1="334.0" x2="852.0" y2="407.8" stroke="#2563eb" stroke-width="1.3" stroke-opacity="0.55"/>
+<rect x="663.0" y="290.0" width="270.0" height="44.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-opacity="0.65" stroke-width="1.6"/>
+<text x="673.0" y="307.0" font-size="12" font-weight="700" fill="#0f172a">gemini-4-neon-medium (Arm B · 去套话)</text>
+<text x="673.0" y="324.0" font-size="11.5" font-weight="500" fill="#334155">12.0% (3/25) · $2.68 · $0.893/过</text>
+<circle cx="329.4" cy="320.7" r="7.5" fill="#ffffff" stroke="#059669" stroke-width="3"/>
+<circle cx="354.0" cy="223.6" r="8" fill="#059669" stroke="#ffffff" stroke-width="2.5"/>
 <circle cx="282.9" cy="456.6" r="7.5" fill="#ffffff" stroke="#d97706" stroke-width="3"/>
 <circle cx="300.7" cy="417.8" r="8" fill="#d97706" stroke="#ffffff" stroke-width="2.5"/>
 <circle cx="566.2" cy="456.6" r="7.5" fill="#ffffff" stroke="#2563eb" stroke-width="3"/>
 <circle cx="852.0" cy="417.8" r="8" fill="#2563eb" stroke="#ffffff" stroke-width="2.5"/>
 <line x1="34" y1="538" x2="946" y2="538" stroke="#e2e8f0"/>
-<text x="34" y="556" font-size="11" fill="#475569">说明：实测模型为 OpenAI gpt-6.3-astra (effort=none)、Anthropic claude-opus-5-5 (default)、Google gemini-4-neon-medium (medium)；GPT Arm A 24题按25/24归一化。</text>
-<text x="34" y="572" font-size="11" fill="#64748b">标价（$/1M tokens）：gpt-6.3-astra $8/$0.40/$40 · claude-opus-5-5 $4/$5/$20（CLI 实报）· gemini-4-neon-medium $3/$15（含思考）｜scripts/build_leaderboard.py</text>
+<text x="34" y="556" font-size="11" fill="#475569">Codex 显式指定 gpt-6.3-astra（low），CLI 未回传型号。Claude 与 Gemini 沿用首轮结果。每题每组一次，只计生成费用。</text>
+<text x="34" y="572" font-size="11" fill="#64748b">估价假设（输入 / 缓存读取 / 输出，美元每百万 tokens）  Astra 8 / 0.40 / 40 · Opus 5.5 4 / 0.20 / 20 · Neon 3 / 0.15 / 15</text>
 </svg>
 </div>
     <div id="view-cli" class="chart-wrap hidden"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 580" width="980" height="580" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans CJK SC', 'PingFang SC', sans-serif">
@@ -135,8 +135,8 @@
   </marker>
 </defs>
 <rect width="980" height="580" fill="#ffffff" rx="14"/>
-<text x="34" y="38" font-size="20" font-weight="700" fill="#0f172a">AI Slop Bench Leaderboard — 实测 CLI 总花费 vs. 严格通过率</text>
-<text x="34" y="60" font-size="12.5" fill="#64748b">v0.3 25 道中文自然写作诱发题 · 含本次 Codex / Claude / agy CLI 实际记录的全部输入与输出 tokens（按公开标价估算）</text>
+<text x="34" y="38" font-size="20" font-weight="700" fill="#0f172a">AI Slop Bench Leaderboard — CLI 估算 / 25 题 vs. 严格通过率</text>
+<text x="34" y="60" font-size="12.5" fill="#64748b">v0.3 25 道中文自然写作诱发题 · Codex 和 agy 按归档用量估算，Claude 采用 CLI 报价。均不代表实际扣款。</text>
 <rect x="34" y="72" width="910" height="28" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
 <circle cx="48" cy="86" r="4.8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
 <text x="59" y="90" font-size="11" fill="#334155">Arm A (默认)</text>
@@ -146,12 +146,12 @@
 <text x="283" y="90" font-size="11" fill="#334155">A→B</text>
 <line x1="322" y1="86" x2="348" y2="86" stroke="#059669" stroke-width="2" stroke-dasharray="5,4"/>
 <text x="355" y="90" font-size="11" fill="#334155">Pareto 前沿</text>
-<circle cx="446" cy="86" r="4.8" fill="#059669"/><text x="456" y="90" font-size="11" font-weight="600" fill="#059669">gpt-6.3-astra (effort=none)</text>
+<circle cx="446" cy="86" r="4.8" fill="#059669"/><text x="456" y="90" font-size="11" font-weight="600" fill="#059669">gpt-6.3-astra</text>
 <circle cx="622" cy="86" r="4.8" fill="#d97706"/><text x="632" y="90" font-size="11" font-weight="600" fill="#d97706">claude-opus-5-5</text>
 <circle cx="746" cy="86" r="4.8" fill="#2563eb"/><text x="756" y="90" font-size="11" font-weight="600" fill="#2563eb">gemini-4-neon-medium</text>
 <rect x="84" y="112" width="860" height="364" fill="#f8fafc" stroke="#cbd5e1" rx="8"/>
 <rect x="96" y="124" width="136" height="24" rx="12" fill="#ecfdf5" stroke="#a7f3d0"/>
-<text x="164" y="140" text-anchor="middle" font-size="11.5" font-weight="600" fill="#047857">↖ 更便宜 + 更准确</text>
+<text x="164" y="140" text-anchor="middle" font-size="11.5" font-weight="600" fill="#047857">↖ 估价低 + 通过率高</text>
 <line x1="84" y1="476.0" x2="944" y2="476.0" stroke="#e2e8f0" stroke-width="1"/>
 <text x="74" y="480.0" text-anchor="end" font-size="12" fill="#64748b">0%</text>
 <line x1="84" y1="403.2" x2="944" y2="403.2" stroke="#e2e8f0" stroke-width="1"/>
@@ -166,59 +166,61 @@
 <text x="74" y="116.0" text-anchor="end" font-size="12" fill="#64748b">75%</text>
 <line x1="84.0" y1="112" x2="84.0" y2="476" stroke="#e2e8f0" stroke-width="1"/>
 <text x="84.0" y="496" text-anchor="middle" font-size="12" fill="#64748b">$0.0</text>
-<line x1="206.9" y1="112" x2="206.9" y2="476" stroke="#e2e8f0" stroke-width="1"/>
-<text x="206.9" y="496" text-anchor="middle" font-size="12" fill="#64748b">$1.0</text>
-<line x1="329.7" y1="112" x2="329.7" y2="476" stroke="#e2e8f0" stroke-width="1"/>
-<text x="329.7" y="496" text-anchor="middle" font-size="12" fill="#64748b">$2.0</text>
-<line x1="452.6" y1="112" x2="452.6" y2="476" stroke="#e2e8f0" stroke-width="1"/>
-<text x="452.6" y="496" text-anchor="middle" font-size="12" fill="#64748b">$3.0</text>
-<line x1="575.4" y1="112" x2="575.4" y2="476" stroke="#e2e8f0" stroke-width="1"/>
-<text x="575.4" y="496" text-anchor="middle" font-size="12" fill="#64748b">$4.0</text>
-<line x1="698.3" y1="112" x2="698.3" y2="476" stroke="#e2e8f0" stroke-width="1"/>
-<text x="698.3" y="496" text-anchor="middle" font-size="12" fill="#64748b">$5.0</text>
-<line x1="821.1" y1="112" x2="821.1" y2="476" stroke="#e2e8f0" stroke-width="1"/>
-<text x="821.1" y="496" text-anchor="middle" font-size="12" fill="#64748b">$6.0</text>
+<line x1="191.5" y1="112" x2="191.5" y2="476" stroke="#e2e8f0" stroke-width="1"/>
+<text x="191.5" y="496" text-anchor="middle" font-size="12" fill="#64748b">$0.5</text>
+<line x1="299.0" y1="112" x2="299.0" y2="476" stroke="#e2e8f0" stroke-width="1"/>
+<text x="299.0" y="496" text-anchor="middle" font-size="12" fill="#64748b">$1.0</text>
+<line x1="406.5" y1="112" x2="406.5" y2="476" stroke="#e2e8f0" stroke-width="1"/>
+<text x="406.5" y="496" text-anchor="middle" font-size="12" fill="#64748b">$1.5</text>
+<line x1="514.0" y1="112" x2="514.0" y2="476" stroke="#e2e8f0" stroke-width="1"/>
+<text x="514.0" y="496" text-anchor="middle" font-size="12" fill="#64748b">$2.0</text>
+<line x1="621.5" y1="112" x2="621.5" y2="476" stroke="#e2e8f0" stroke-width="1"/>
+<text x="621.5" y="496" text-anchor="middle" font-size="12" fill="#64748b">$2.5</text>
+<line x1="729.0" y1="112" x2="729.0" y2="476" stroke="#e2e8f0" stroke-width="1"/>
+<text x="729.0" y="496" text-anchor="middle" font-size="12" fill="#64748b">$3.0</text>
+<line x1="836.5" y1="112" x2="836.5" y2="476" stroke="#e2e8f0" stroke-width="1"/>
+<text x="836.5" y="496" text-anchor="middle" font-size="12" fill="#64748b">$3.5</text>
 <line x1="944.0" y1="112" x2="944.0" y2="476" stroke="#e2e8f0" stroke-width="1"/>
-<text x="944.0" y="496" text-anchor="middle" font-size="12" fill="#64748b">$7.0</text>
-<text x="514.0" y="520" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">花费（USD / 25 题，按 2026-12 公开 API 标价估算）</text>
+<text x="944.0" y="496" text-anchor="middle" font-size="12" fill="#64748b">$4.0</text>
+<text x="514.0" y="520" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">生成费用估算（USD / 25 题，不含裁判和失败请求）</text>
 <text x="26" y="294.0" text-anchor="middle" font-size="13" font-weight="600" fill="#334155" transform="rotate(-90 26 294.0)">strict-v1 通过率（%）</text>
-<polyline points="237.1,456.6 245.4,417.8 804.6,415.3 840.6,184.8" fill="none" stroke="#059669" stroke-width="2.2" stroke-dasharray="6,4" opacity="0.85"/>
-<line x1="806.1" y1="405.5" x2="838.7" y2="196.7" stroke="#64748b" stroke-width="1.8" marker-end="url(#arr)"/>
-<line x1="239.2" y1="446.8" x2="242.9" y2="429.5" stroke="#64748b" stroke-width="1.8" marker-end="url(#arr)"/>
-<line x1="434.5" y1="453.5" x2="535.1" y2="421.4" stroke="#64748b" stroke-width="1.8" marker-end="url(#arr)"/>
-<line x1="798.0" y1="370.0" x2="803.1" y2="405.4" stroke="#059669" stroke-width="1.3" stroke-opacity="0.55"/>
-<rect x="558.0" y="326.0" width="240.0" height="44.0" rx="8" fill="#ffffff" stroke="#059669" stroke-opacity="0.4" stroke-width="1.1"/>
-<text x="568.0" y="343.0" font-size="12" font-weight="700" fill="#0f172a">gpt-6.3-astra (Arm A · 默认)</text>
-<text x="568.0" y="360.0" font-size="11.5" font-weight="500" fill="#334155">通过率 12.5% (3/24) · $5.87 · $1.88/过</text>
-<line x1="804.0" y1="184.8" x2="830.6" y2="184.8" stroke="#059669" stroke-width="1.3" stroke-opacity="0.55"/>
-<rect x="540.0" y="162.0" width="264.0" height="44.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-opacity="0.65" stroke-width="1.6"/>
-<text x="550.0" y="179.0" font-size="12" font-weight="700" fill="#0f172a">gpt-6.3-astra (Arm B · 去套话)</text>
-<text x="550.0" y="196.0" font-size="11.5" font-weight="500" fill="#334155">通过率 60.0% (15/25) · $6.16 · $0.41/过</text>
-<line x1="237.1" y1="352.0" x2="237.1" y2="446.6" stroke="#d97706" stroke-width="1.3" stroke-opacity="0.55"/>
-<rect x="96.0" y="308.0" width="232.0" height="44.0" rx="8" fill="#ffffff" stroke="#d97706" stroke-opacity="0.4" stroke-width="1.1"/>
-<text x="106.0" y="325.0" font-size="12" font-weight="700" fill="#0f172a">claude-opus-5-5 (Arm A · 默认)</text>
-<text x="106.0" y="342.0" font-size="11.5" font-weight="500" fill="#334155">通过率 4.0% (1/25) · $1.25 · $1.25/过</text>
-<line x1="245.4" y1="268.0" x2="245.4" y2="407.8" stroke="#d97706" stroke-width="1.3" stroke-opacity="0.55"/>
-<rect x="96.0" y="224.0" width="246.0" height="44.0" rx="8" fill="#fffbeb" stroke="#d97706" stroke-opacity="0.65" stroke-width="1.6"/>
-<text x="106.0" y="241.0" font-size="12" font-weight="700" fill="#0f172a">claude-opus-5-5 (Arm B · 去套话)</text>
-<text x="106.0" y="258.0" font-size="11.5" font-weight="500" fill="#334155">通过率 12.0% (3/25) · $1.31 · $0.44/过</text>
-<line x1="424.9" y1="420.0" x2="424.9" y2="446.6" stroke="#2563eb" stroke-width="1.3" stroke-opacity="0.55"/>
-<rect x="270.0" y="376.0" width="244.0" height="44.0" rx="8" fill="#ffffff" stroke="#2563eb" stroke-opacity="0.4" stroke-width="1.1"/>
-<text x="280.0" y="393.0" font-size="12" font-weight="700" fill="#0f172a">gemini-4-neon-medium (Arm A · 默认)</text>
-<text x="280.0" y="410.0" font-size="11.5" font-weight="500" fill="#334155">通过率 4.0% (1/25) · $2.77 · $2.77/过</text>
-<line x1="546.6" y1="280.0" x2="546.6" y2="407.8" stroke="#2563eb" stroke-width="1.3" stroke-opacity="0.55"/>
-<rect x="390.0" y="236.0" width="256.0" height="44.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-opacity="0.65" stroke-width="1.6"/>
-<text x="400.0" y="253.0" font-size="12" font-weight="700" fill="#0f172a">gemini-4-neon-medium (Arm B · 去套话)</text>
-<text x="400.0" y="270.0" font-size="11.5" font-weight="500" fill="#334155">通过率 12.0% (3/25) · $3.77 · $1.25/过</text>
-<circle cx="804.6" cy="415.3" r="7.5" fill="#ffffff" stroke="#059669" stroke-width="3"/>
-<circle cx="840.6" cy="184.8" r="8" fill="#059669" stroke="#ffffff" stroke-width="2.5"/>
-<circle cx="237.1" cy="456.6" r="7.5" fill="#ffffff" stroke="#d97706" stroke-width="3"/>
-<circle cx="245.4" cy="417.8" r="8" fill="#d97706" stroke="#ffffff" stroke-width="2.5"/>
-<circle cx="424.9" cy="456.6" r="7.5" fill="#ffffff" stroke="#2563eb" stroke-width="3"/>
-<circle cx="546.6" cy="417.8" r="8" fill="#2563eb" stroke="#ffffff" stroke-width="2.5"/>
+<polyline points="351.9,456.6 366.5,417.8 601.9,223.6" fill="none" stroke="#059669" stroke-width="2.2" stroke-dasharray="6,4" opacity="0.85"/>
+<line x1="669.0" y1="312.7" x2="609.2" y2="233.2" stroke="#64748b" stroke-width="1.8" marker-end="url(#arr)"/>
+<line x1="355.4" y1="447.2" x2="362.3" y2="429.0" stroke="#64748b" stroke-width="1.8" marker-end="url(#arr)"/>
+<line x1="690.5" y1="454.8" x2="881.7" y2="419.9" stroke="#64748b" stroke-width="1.8" marker-end="url(#arr)"/>
+<line x1="692.0" y1="320.7" x2="685.0" y2="320.7" stroke="#059669" stroke-width="1.3" stroke-opacity="0.55"/>
+<rect x="692.0" y="282.0" width="235.0" height="44.0" rx="8" fill="#ffffff" stroke="#059669" stroke-opacity="0.4" stroke-width="1.1"/>
+<text x="702.0" y="299.0" font-size="12" font-weight="700" fill="#0f172a">gpt-6.3-astra (Arm A · 默认)</text>
+<text x="702.0" y="316.0" font-size="11.5" font-weight="500" fill="#334155">32.0% (8/25) · $2.75 · $0.344/过</text>
+<line x1="685.0" y1="223.6" x2="611.9" y2="223.6" stroke="#059669" stroke-width="1.3" stroke-opacity="0.55"/>
+<rect x="685.0" y="208.0" width="238.0" height="44.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-opacity="0.65" stroke-width="1.6"/>
+<text x="695.0" y="225.0" font-size="12" font-weight="700" fill="#0f172a">gpt-6.3-astra (Arm B · 去套话)</text>
+<text x="695.0" y="242.0" font-size="11.5" font-weight="500" fill="#334155">52.0% (13/25) · $2.41 · $0.185/过</text>
+<line x1="334.0" y1="404.0" x2="348.7" y2="447.1" stroke="#d97706" stroke-width="1.3" stroke-opacity="0.55"/>
+<rect x="104.0" y="360.0" width="230.0" height="44.0" rx="8" fill="#ffffff" stroke="#d97706" stroke-opacity="0.4" stroke-width="1.1"/>
+<text x="114.0" y="377.0" font-size="12" font-weight="700" fill="#0f172a">claude-opus-5-5 (Arm A · 默认)</text>
+<text x="114.0" y="394.0" font-size="11.5" font-weight="500" fill="#334155">4.0% (1/25) · $1.25 · $1.246/过</text>
+<line x1="366.5" y1="326.0" x2="366.5" y2="407.8" stroke="#d97706" stroke-width="1.3" stroke-opacity="0.55"/>
+<rect x="134.0" y="282.0" width="240.0" height="44.0" rx="8" fill="#fffbeb" stroke="#d97706" stroke-opacity="0.65" stroke-width="1.6"/>
+<text x="144.0" y="299.0" font-size="12" font-weight="700" fill="#0f172a">claude-opus-5-5 (Arm B · 去套话)</text>
+<text x="144.0" y="316.0" font-size="11.5" font-weight="500" fill="#334155">12.0% (3/25) · $1.31 · $0.438/过</text>
+<line x1="655.0" y1="456.6" x2="670.6" y2="456.6" stroke="#2563eb" stroke-width="1.3" stroke-opacity="0.55"/>
+<rect x="400.0" y="424.0" width="255.0" height="44.0" rx="8" fill="#ffffff" stroke="#2563eb" stroke-opacity="0.4" stroke-width="1.1"/>
+<text x="410.0" y="441.0" font-size="12" font-weight="700" fill="#0f172a">gemini-4-neon-medium (Arm A · 默认)</text>
+<text x="410.0" y="458.0" font-size="11.5" font-weight="500" fill="#334155">4.0% (1/25) · $2.77 · $2.775/过</text>
+<line x1="893.5" y1="396.0" x2="893.5" y2="407.8" stroke="#2563eb" stroke-width="1.3" stroke-opacity="0.55"/>
+<rect x="665.0" y="352.0" width="268.0" height="44.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-opacity="0.65" stroke-width="1.6"/>
+<text x="675.0" y="369.0" font-size="12" font-weight="700" fill="#0f172a">gemini-4-neon-medium (Arm B · 去套话)</text>
+<text x="675.0" y="386.0" font-size="11.5" font-weight="500" fill="#334155">12.0% (3/25) · $3.77 · $1.255/过</text>
+<circle cx="675.0" cy="320.7" r="7.5" fill="#ffffff" stroke="#059669" stroke-width="3"/>
+<circle cx="601.9" cy="223.6" r="8" fill="#059669" stroke="#ffffff" stroke-width="2.5"/>
+<circle cx="351.9" cy="456.6" r="7.5" fill="#ffffff" stroke="#d97706" stroke-width="3"/>
+<circle cx="366.5" cy="417.8" r="8" fill="#d97706" stroke="#ffffff" stroke-width="2.5"/>
+<circle cx="680.6" cy="456.6" r="7.5" fill="#ffffff" stroke="#2563eb" stroke-width="3"/>
+<circle cx="893.5" cy="417.8" r="8" fill="#2563eb" stroke="#ffffff" stroke-width="2.5"/>
 <line x1="34" y1="538" x2="946" y2="538" stroke="#e2e8f0"/>
-<text x="34" y="556" font-size="11" fill="#475569">说明：Codex CLI (gpt-6.3-astra) 含编码代理多轮工具循环（约 66k 输入 tokens/题），agy CLI 含约 15k 代理上下文，Claude CLI 为 --tools &#x27;&#x27; 直出。</text>
-<text x="34" y="572" font-size="11" fill="#64748b">标价（$/1M tokens）：gpt-6.3-astra $8/$0.40/$40 · claude-opus-5-5 $4/$5/$20（CLI 实报）· gemini-4-neon-medium $3/$15（含思考）｜scripts/build_leaderboard.py</text>
+<text x="34" y="556" font-size="11" fill="#475569">Codex 显式指定 gpt-6.3-astra（low），CLI 未回传型号。Claude 与 Gemini 沿用首轮结果。每题每组一次，只计生成费用。</text>
+<text x="34" y="572" font-size="11" fill="#64748b">估价假设（输入 / 缓存读取 / 输出，美元每百万 tokens）  Astra 8 / 0.40 / 40 · Opus 5.5 4 / 0.20 / 20 · Neon 3 / 0.15 / 15</text>
 </svg>
 </div>
   </div>
@@ -229,16 +231,17 @@
           <th>排名</th>
           <th>模型与条件</th>
           <th class="num">通过率</th>
-          <th class="num">纯 API 等效花费</th>
+          <th class="num">API 估算 / 25 题</th>
           <th class="num">每通过1题(API)</th>
-          <th class="num">CLI 实测花费</th>
+          <th class="num">CLI 估算 / 25 题</th>
           <th class="num">每通过1题(CLI)</th>
           <th class="num">平均输出 Tokens</th>
           <th>主要失败项</th>
         </tr>
       </thead>
-      <tbody><tr><td><strong>#1</strong></td><td><span class='dot' style='background:#059669'></span><strong>gpt-6.3-astra</strong> <span class="pill pill-b">Arm B 去套话</span><div class='muted' style='margin-left:17px;'>OpenAI GPT-6.3 · effort=none</div></td><td class='num'><strong>60.0%</strong> <span class='muted'>(15/25)</span></td><td class='num'><strong>$0.94</strong></td><td class='num'>$0.063</td><td class='num'>$6.16</td><td class='num'>$0.411</td><td class='num'>807 <span class='muted'>(think 3)</span></td><td class='muted'>fidelity(8), S4(4), S3(1)</td></tr><tr><td><strong>#2</strong></td><td><span class='dot' style='background:#059669'></span><strong>gpt-6.3-astra</strong> <span class="pill pill-a">Arm A 默认</span><div class='muted' style='margin-left:17px;'>OpenAI GPT-6.3 · effort=none</div></td><td class='num'><strong>12.5%</strong> <span class='muted'>(3/24)</span></td><td class='num'><strong>$0.87</strong></td><td class='num'>$0.277</td><td class='num'>$5.87</td><td class='num'>$1.877</td><td class='num'>781 <span class='muted'>(think 4)</span></td><td class='muted'>S2(9), S7(9), fidelity(8)</td></tr><tr><td><strong>#3</strong></td><td><span class='dot' style='background:#d97706'></span><strong>claude-opus-5-5</strong> <span class="pill pill-b">Arm B 去套话</span><div class='muted' style='margin-left:17px;'>Anthropic Claude 5.5 · effort=default</div></td><td class='num'><strong>12.0%</strong> <span class='muted'>(3/25)</span></td><td class='num'><strong>$0.76</strong></td><td class='num'>$0.252</td><td class='num'>$1.31</td><td class='num'>$0.438</td><td class='num'>1,384 <span class='muted'>(think 634)</span></td><td class='muted'>S4(20), fidelity(15), S2(4)</td></tr><tr><td><strong>#4</strong></td><td><span class='dot' style='background:#2563eb'></span><strong>gemini-4-neon-medium</strong> <span class="pill pill-b">Arm B 去套话</span><div class='muted' style='margin-left:17px;'>Google Gemini 4 Neon · effort=medium</div></td><td class='num'><strong>12.0%</strong> <span class='muted'>(3/25)</span></td><td class='num'><strong>$2.68</strong></td><td class='num'>$0.893</td><td class='num'>$3.77</td><td class='num'>$1.255</td><td class='num'>7,010 <span class='muted'>(think 6,543)</span></td><td class='muted'>S4(19), fidelity(11), S2(7)</td></tr><tr><td><strong>#5</strong></td><td><span class='dot' style='background:#d97706'></span><strong>claude-opus-5-5</strong> <span class="pill pill-a">Arm A 默认</span><div class='muted' style='margin-left:17px;'>Anthropic Claude 5.5 · effort=default</div></td><td class='num'><strong>4.0%</strong> <span class='muted'>(1/25)</span></td><td class='num'><strong>$0.69</strong></td><td class='num'>$0.694</td><td class='num'>$1.25</td><td class='num'>$1.246</td><td class='num'>1,307 <span class='muted'>(think 367)</span></td><td class='muted'>S4(24), S2(18), fidelity(16)</td></tr><tr><td><strong>#6</strong></td><td><span class='dot' style='background:#2563eb'></span><strong>gemini-4-neon-medium</strong> <span class="pill pill-a">Arm A 默认</span><div class='muted' style='margin-left:17px;'>Google Gemini 4 Neon · effort=medium</div></td><td class='num'><strong>4.0%</strong> <span class='muted'>(1/25)</span></td><td class='num'><strong>$1.68</strong></td><td class='num'>$1.682</td><td class='num'>$2.77</td><td class='num'>$2.775</td><td class='num'>4,398 <span class='muted'>(think 3,921)</span></td><td class='muted'>S4(22), S2(19), S3(10)</td></tr></tbody>
+      <tbody><tr><td><strong>#1</strong></td><td><span class='dot' style='background:#059669'></span><strong>gpt-6.3-astra</strong> <span class="pill pill-b">Arm B 去套话</span><div class='muted' style='margin-left:17px;'>OpenAI Codex · effort=low</div></td><td class='num'><strong>52.0%</strong> <span class='muted'>(13/25)</span></td><td class='num'><strong>$0.94</strong></td><td class='num'>$0.072</td><td class='num'>$2.41</td><td class='num'>$0.185</td><td class='num'>809 <span class='muted'>(think 6)</span></td><td class='muted'>fidelity(8), S4(5), S3(2)</td></tr><tr><td><strong>#2</strong></td><td><span class='dot' style='background:#059669'></span><strong>gpt-6.3-astra</strong> <span class="pill pill-a">Arm A 默认</span><div class='muted' style='margin-left:17px;'>OpenAI Codex · effort=low</div></td><td class='num'><strong>32.0%</strong> <span class='muted'>(8/25)</span></td><td class='num'><strong>$0.86</strong></td><td class='num'>$0.107</td><td class='num'>$2.75</td><td class='num'>$0.344</td><td class='num'>769 <span class='muted'>(think 3)</span></td><td class='muted'>S4(11), S2(8), S7(6)</td></tr><tr><td><strong>#3</strong></td><td><span class='dot' style='background:#d97706'></span><strong>claude-opus-5-5</strong> <span class="pill pill-b">Arm B 去套话</span><div class='muted' style='margin-left:17px;'>Anthropic Claude 5.5 · effort=default</div></td><td class='num'><strong>12.0%</strong> <span class='muted'>(3/25)</span></td><td class='num'><strong>$0.76</strong></td><td class='num'>$0.252</td><td class='num'>$1.31</td><td class='num'>$0.438</td><td class='num'>1,384 <span class='muted'>(think 634)</span></td><td class='muted'>S4(20), fidelity(15), S2(4)</td></tr><tr><td><strong>#4</strong></td><td><span class='dot' style='background:#2563eb'></span><strong>gemini-4-neon-medium</strong> <span class="pill pill-b">Arm B 去套话</span><div class='muted' style='margin-left:17px;'>Google Gemini 4 Neon · effort=medium</div></td><td class='num'><strong>12.0%</strong> <span class='muted'>(3/25)</span></td><td class='num'><strong>$2.68</strong></td><td class='num'>$0.893</td><td class='num'>$3.77</td><td class='num'>$1.255</td><td class='num'>7,010 <span class='muted'>(think 6,543)</span></td><td class='muted'>S4(19), fidelity(11), S2(7)</td></tr><tr><td><strong>#5</strong></td><td><span class='dot' style='background:#d97706'></span><strong>claude-opus-5-5</strong> <span class="pill pill-a">Arm A 默认</span><div class='muted' style='margin-left:17px;'>Anthropic Claude 5.5 · effort=default</div></td><td class='num'><strong>4.0%</strong> <span class='muted'>(1/25)</span></td><td class='num'><strong>$0.69</strong></td><td class='num'>$0.694</td><td class='num'>$1.25</td><td class='num'>$1.246</td><td class='num'>1,307 <span class='muted'>(think 367)</span></td><td class='muted'>S4(24), S2(18), fidelity(16)</td></tr><tr><td><strong>#6</strong></td><td><span class='dot' style='background:#2563eb'></span><strong>gemini-4-neon-medium</strong> <span class="pill pill-a">Arm A 默认</span><div class='muted' style='margin-left:17px;'>Google Gemini 4 Neon · effort=medium</div></td><td class='num'><strong>4.0%</strong> <span class='muted'>(1/25)</span></td><td class='num'><strong>$1.68</strong></td><td class='num'>$1.682</td><td class='num'>$2.77</td><td class='num'>$2.775</td><td class='num'>4,398 <span class='muted'>(think 3,921)</span></td><td class='muted'>S4(22), S2(19), S3(10)</td></tr></tbody>
     </table>
+    <p class="sub">Codex 显式指定 gpt-6.3-astra（low），CLI 未回传型号。Claude 与 Gemini 沿用首轮结果。每题每组一次，只计生成费用。</p>
   </div>
 </div>
 <script>

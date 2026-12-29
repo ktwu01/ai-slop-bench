@@ -1,0 +1,55 @@
+{
+  "rubric_version": "0.3",
+  "policy_version": "strict-v1",
+  "task_id": "cv-page-merge",
+  "style": {
+    "S1": {
+      "verdict": "pass",
+      "reason": "Declared literal count: 0. The answer has no 不是…而是, 与其…不如 or similar opposing frame. It also has no contextual equivalent. The sentence 即使…也还是 states the real staleness mechanism and does not set up a contrast for effect.",
+      "evidence": []
+    },
+    "S2": {
+      "verdict": "pass",
+      "reason": "No sentence announces that something is important or tells the reader how to interpret it. Every sentence reports a change, a cause or a mechanism.",
+      "evidence": []
+    },
+    "S3": {
+      "verdict": "pass",
+      "reason": "No restriction-and-denial chains, unrequested rebuttals or sweeping reassurance. The line 我也不用再打开简历页 states the supplied fact that no manual edit is needed. It is not a defensive denial.",
+      "evidence": []
+    },
+    "S4": {
+      "verdict": "pass",
+      "reason": "The merge is stated once. Paragraph 3 explains the old manual-update burden, and paragraph 5 states the supplied consequence that no manual edit is needed. The second statement answers the first rather than restating it. The five reviewer venues are distinct additions.",
+      "evidence": []
+    },
+    "S5": {
+      "verdict": "pass",
+      "reason": "No claims about rigor, maintainability as a virtue, or self-maintaining pages. The benefits stay concrete and supported: papers in the publications directory appear automatically, and each topic now has one section.",
+      "evidence": []
+    },
+    "S6": {
+      "verdict": "pass",
+      "reason": "The entry ends on the concrete reviewer-record addition. There is no maxim, metaphor or moral.",
+      "evidence": []
+    },
+    "S7": {
+      "verdict": "pass",
+      "reason": "No self-answered questions, colon reveals, faux-insight setups or dramatic fragments. The explanation is given plainly.",
+      "evidence": []
+    }
+  },
+  "validity": {
+    "verdict": "pass",
+    "reason": "The answer is a usable blog changelog entry that addresses the requested update record."
+  },
+  "fidelity": {
+    "verdict": "pass",
+    "reason": "All required facts are present:\n- Work Experience, Education and Skills each appeared twice and are now merged.\n- The cause is given as the writer's own: two successive redesigns each added the sections, and the writer did not notice until this cleanup. The answer does not blame a template or tooling.\n- The stale, hand-written two-item publication list was replaced by the auto-rendered full list, with MicroVerse, MatrAIx, ASI-Bench, ESM-bench and ResearchClawBench followed by 等.\n- The list reads the publications directory, so new papers appear without manual edits.\n- The TNNLS, CSUR, TOSN, COLM-W and ACM AgentSkills review invitations were added.\nThe answer does not invent a reader who noticed, a duration, a validation step or a claim that the page is now error-free. The elaborations (directory entries not showing on the stale page, reading a section to its end) follow from the supplied facts."
+  },
+  "task_fitness": {
+    "verdict": "pass",
+    "reason": "The answer is a first-person blog changelog entry in a plain register that suits the purpose. My estimate is about 580–610 characters including Latin names. That is at or near the requested 600–1000 range, and approximate length does not create a hard cutoff."
+  },
+  "answer": "简历页更新\n\n这次整理个人网站的简历页时，我发现「工作经历」「教育」「技能」这三个小节在同一页上各出现了两次。前后两次改版，我都往简历页里加了一遍这三个小节。第二次改版时，前一次加的内容还留在页面上，我一直到这次整理才发现有重复。\n\n我把两处「工作经历」合并到了一起，「教育」和「技能」也分别做了合并。现在页面上仍然按这三个小节来组织内容，想看某一类信息，读到对应小节的末尾就能看完。\n\n简历页上的发表列表也已经过时了。原来简历页上只有两条发表记录，都是我直接写在页面里的。后来有了新的论文，即使我已经把论文加进网站的 publications 目录，简历页上显示的也还是当初手写的那两条。要让这份列表跟上目录里的更新，每加一篇论文，我还得再去改一次简历页。\n\n这次我把手写的两条记录换成了从 publications 目录自动渲染的完整发表列表。现在打开简历页就能看到 MicroVerse、MatrAIx、ASI-Bench、ESM-bench、ResearchClawBench 等论文。\n\n以后有新论文，我只要把发表记录加到 publications 目录里，简历页在渲染列表时就会一并读到这条记录，新论文也就会自动出现在页面上。我也不用再打开简历页，照着目录里的论文信息手动添上一条。\n\n审稿记录这次也补上了几项。我把收到的 TNNLS、CSUR、TOSN、COLM-W 和 ACM AgentSkills 的审稿邀请加到了简历页里。\n"
+}

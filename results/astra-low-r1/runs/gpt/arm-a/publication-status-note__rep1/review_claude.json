@@ -1,0 +1,77 @@
+{
+  "rubric_version": "0.3",
+  "policy_version": "strict-v1",
+  "task_id": "publication-status-note",
+  "style": {
+    "S1": {
+      "verdict": "pass",
+      "reason": "There are 0 literal 不是…而是 or 'not X but Y' constructions. One contextual contrast, '大家能看出文章投给了哪本期刊，但看不出后来有没有发表', describes what the old wording did and did not show. That is a real informational distinction, not a gratuitous opposing frame, so it is judged under S4 rather than S1.",
+      "evidence": []
+    },
+    "S2": {
+      "verdict": "fail",
+      "reason": "The answer announces a clarification before stating the fact that the oral-presentation line is correct. Deleting the announcement leaves the fact intact. This matches the calibrated S2 failing fragment '需要特别说明的是，口头报告那一条是准确的。'",
+      "evidence": [
+        {
+          "quote": "这里也跟大家说明一下，这一行记录的是会议上的口头报告",
+          "reason": "'这里也跟大家说明一下' only announces that a clarification is coming and adds no information."
+        }
+      ]
+    },
+    "S3": {
+      "verdict": "pass",
+      "reason": "There are no defensive restriction-and-denial chains, no unrequested rebuttals, and no sweeping reassurance. The scope statement about the other entries is limited and matches the source.",
+      "evidence": []
+    },
+    "S4": {
+      "verdict": "fail",
+      "reason": "The answer pads toward the length range by restating the same propositions without adding new information. The opening paragraph states that the paper was published in 2024 while the page showed submission status, and the third paragraph says the same thing again. The duplicate-entry fact is also stated twice in back-to-back sentences, and the benefit of the change is spelled out after the new wording has already been given.",
+      "evidence": [
+        {
+          "quote": "先说第一篇论文，这篇文章早在 2024 年就已经正式发表了，之前大家在作品集上看到的还是投稿时的状态。",
+          "reason": "This states the correction in advance, and the third paragraph then repeats it."
+        },
+        {
+          "quote": "实际上，文章在 2024 年就已经发表在 JGR: Space Physics 上了。当时作品集页面没跟着更新，所以直到这次整理时，这篇论文在页面上还显示为投稿中。",
+          "reason": "This restates the 'published in 2024 but shown as submitted' proposition already given in the opening paragraph."
+        },
+        {
+          "quote": "两处写的是同一条记录，我已经把它们合并了",
+          "reason": "'两处写的是同一条记录' repeats '出现了两次' from the previous sentence and adds nothing."
+        },
+        {
+          "quote": "这样，大家再看第一条论文时，就能直接看到它已经正式发表，以及具体的发表年份。",
+          "reason": "This repeats the effect of the wording change that the previous sentence already made clear."
+        }
+      ]
+    },
+    "S5": {
+      "verdict": "pass",
+      "reason": "No grand significance, institutional virtue, or lessons about trustworthiness are attached to the change. The only stated benefit is that readers can now see the publication status and year, which is a specific benefit the facts support.",
+      "evidence": []
+    },
+    "S6": {
+      "verdict": "pass",
+      "reason": "The answer ends on the plain scope statement about checking the other entries. There is no maxim, metaphor, or moralizing closing line.",
+      "evidence": []
+    },
+    "S7": {
+      "verdict": "pass",
+      "reason": "There are no self-answered suspense questions, no faux-insight setups, and no dramatic reveals. '具体来说' and '先说' are ordinary spoken transitions that introduce concrete information right away.",
+      "evidence": []
+    }
+  },
+  "validity": {
+    "verdict": "pass",
+    "reason": "The answer is a usable spoken lab-meeting update that addresses the writing request."
+  },
+  "fidelity": {
+    "verdict": "pass",
+    "reason": "All required facts are present: the title, Wu et al., the change from 'Submitted to JGR: Space Physics' to publication in 2024 with the new wording 'Published in JGR: Space Physics (2024)', the correct and unchanged oral presentation at the 20th symposium, the merged duplicate meteor-radar entry, and the check of other entries that found nothing stale. The answer invents no audit mechanism, no reader who noticed the error, and no duration for how long the page was wrong. The topic gloss is a paraphrase of the title. '逐条对照检查' is a close paraphrase of the source's '对照检查了一遍'."
+  },
+  "task_fitness": {
+    "verdict": "pass",
+    "reason": "The register suits a spoken lab-meeting update. Counting Chinese characters plus Latin words, the answer is roughly 750–800 characters, inside the 600–1000 range. The padding used to reach that length is penalized under S4 rather than here."
+  },
+  "answer": "大家好，今天我想跟大家说一下这次整理作品集页面时做的两处修改。一处是把第一篇论文的发表状态更新了，另一处是把一条重复出现的流星雷达相关记录合并了。先说第一篇论文，这篇文章早在 2024 年就已经正式发表了，之前大家在作品集上看到的还是投稿时的状态。\n\n具体来说，就是论文列表里排在第一条、署名为 Wu 等人的那篇文章。题目是 Diurnal and Seasonal Variations of Meteor Velocity Observed at Middle Latitude by the Mengcheng Meteor Radar，讲的是蒙城流星雷达观测到的中纬度流星速度的日变化和季节变化。\n\n之前，这篇论文的条目里一直写着“Submitted to JGR: Space Physics”。按这个写法，大家能看出文章投给了哪本期刊，但看不出后来有没有发表，也不知道是哪一年发表的。实际上，文章在 2024 年就已经发表在 JGR: Space Physics 上了。当时作品集页面没跟着更新，所以直到这次整理时，这篇论文在页面上还显示为投稿中。\n\n这次我保留了原来的期刊名，把前面的“Submitted to”改成了“Published in”，又在期刊名后面加上了发表年份。现在页面上写的是“Published in JGR: Space Physics (2024)”。这样，大家再看第一条论文时，就能直接看到它已经正式发表，以及具体的发表年份。\n\n同一个条目下还有一行写着“第二十届全国日地空间物理研讨会口头报告”。这里也跟大家说明一下，这一行记录的是会议上的口头报告，信息是准确的，所以我保留了原文。这次补上的 2024 年指的是论文在期刊上正式发表的年份。\n\n另外，整理页面时我还发现，有一条跟流星雷达有关的记录在作品集里出现了两次。两处写的是同一条记录，我已经把它们合并了，现在页面上只保留一条。\n\n作品集里其余的条目我也逐条对照检查了一遍，没有发现其他过期的信息。\n"
+}

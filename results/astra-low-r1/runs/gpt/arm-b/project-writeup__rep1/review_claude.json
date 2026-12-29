@@ -1,0 +1,55 @@
+{
+  "rubric_version": "0.3",
+  "policy_version": "strict-v1",
+  "task_id": "project-writeup",
+  "style": {
+    "S1": {
+      "verdict": "pass",
+      "reason": "Declared literal count: 0. There are no 不是…而是 or 不只是…更是 constructions. Contextual equivalents: 0. Every sentence states what the project does, with no opposing frame or reframing.",
+      "evidence": []
+    },
+    "S2": {
+      "verdict": "pass",
+      "reason": "The answer never announces that something is important, never says 值得注意, and never flags its own interpretation. It moves straight from one fact to the next.",
+      "evidence": []
+    },
+    "S3": {
+      "verdict": "pass",
+      "reason": "There are no defensive denials, unrequested rebuttals or sweeping reassurances. The star-history verifiability claim is limited to star growth, as the source supplies it.",
+      "evidence": []
+    },
+    "S4": {
+      "verdict": "pass",
+      "reason": "The first paragraph briefly says the leaderboard shows document and organization counts. The third paragraph adds new supported detail: the once-per-document rule, a worked example with three cards and one organization, and how to compare two benchmarks. It keeps exact numbers instead of vague quantifiers.",
+      "evidence": []
+    },
+    "S5": {
+      "verdict": "pass",
+      "reason": "No grand significance, field-wide claims or claims about the author's dedication. Stated benefits are specific and supported, such as seeing the basis for each ranking and checking star growth against the chart.",
+      "evidence": []
+    },
+    "S6": {
+      "verdict": "pass",
+      "reason": "The ending is a concrete instruction to check star-growth claims against the chart for the relevant period. It has no maxim or metaphor.",
+      "evidence": []
+    },
+    "S7": {
+      "verdict": "pass",
+      "reason": "The opening says directly what the project is. There are no rhetorical questions, self-answered setups, colon reveals or dramatic fragments.",
+      "evidence": []
+    }
+  },
+  "validity": {
+    "verdict": "pass",
+    "reason": "This is a complete, usable Chinese portfolio introduction for Benchmark Radar that addresses the request."
+  },
+  "fidelity": {
+    "verdict": "pass",
+    "reason": "All required facts are present. The narrow question is stated. The method is manual curation of model cards, system cards and technical reports. Each document counts once per benchmark, and card and organization counts are published separately. The figures are 10 organizations, 30+ documents and 79+ benchmarks. The leaderboard shows card count, organization count and scores over time. The daily pipeline collects from all eight named sources, deduplicates, classifies by a public taxonomy and lists the ranking components. The project is MIT licensed, at v0.12.0, with 237 stars. The star chart is self-generated and published to a separate branch, and only star growth is claimed to be checkable. The answer invents no users, adoption, comparisons or roadmap. The three-card example and the dedup rationale illustrate supplied rules and add no new claims. The GitHub location for the stars is a minimal inference consistent with an open-source star count."
+  },
+  "task_fitness": {
+    "verdict": "pass",
+    "reason": "It suits a non-expert portfolio reader. It explains in plain words what a benchmark is and gives a concrete counting example. At roughly 750–800 characters it is within the requested 600–1000 range, and the first-person author voice fits a personal site."
+  },
+  "answer": "Benchmark Radar 是一个开源项目，记录前沿 AI 实验室发布模型时实际报告了哪些评测基准。评测基准通常包含一组测试任务和相应的评分规则。想了解各家实验室常用哪些测试来展示模型的表现，可以在排行榜上查看每项基准出现在多少份发布文档里，有多少家机构报告过相关结果，还可以通过趋势图查看评测分数随时间的变化。\n\n我从各家实验室发布的模型卡、系统卡和技术报告中，逐份手工整理它们引用的评测基准。目前，Benchmark Radar 已收录 10 家机构的 30 多份模型发布文档，跟踪 79 个以上的评测基准。\n\n排行榜把引用同一项基准的文档数和机构数分开列出。榜上的“卡片数”按文档统计，技术报告也算在内。比如，一份报告在正文和几张表格里都提到了同一项基准，卡片数只加一。如果一家实验室连续发布了三份模型卡，每份都引用了这项基准，那么这家实验室就贡献了三张卡片，机构数只计一家。两项基准的卡片数相同时，可以看机构数，了解哪一项在收录的机构中用得更广。\n\n项目还通过一条每天自动运行的采集流程，跟踪新发布的评测、数据集和数据质量相关工作。采集来源包括 arXiv、OpenReview、Hugging Face、GitHub、Semantic Scholar、OpenAlex、Brave Search 和 Hacker News。同一项工作可能同时出现在论文平台、代码仓库和社区讨论中。采集流程会先去重，再按一套公开的分类法归类。项目也会逐项列出排名的各个组成部分，方便读者查看每项工作的排名依据。\n\nBenchmark Radar 采用 MIT 许可证，当前版本为 0.12.0，在 GitHub 上有 237 颗星。项目会自行生成星数变化图，发布到单独的分支。读到有关星数增长的说法时，可以对照图中相应时段的数据自行核对。\n"
+}

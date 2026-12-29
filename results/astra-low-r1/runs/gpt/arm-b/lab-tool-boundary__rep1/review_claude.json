@@ -1,0 +1,69 @@
+{
+  "rubric_version": "0.3",
+  "policy_version": "strict-v1",
+  "task_id": "lab-tool-boundary",
+  "style": {
+    "S1": {
+      "verdict": "pass",
+      "reason": "Declared literal count: 0 (no 不是…而是 or similar literal contrast frame). Contextual equivalents: none. The sentence about the 01 experiment on Thursday separates groups by date, which the task supports, and it does not set up a false contrast.",
+      "evidence": []
+    },
+    "S2": {
+      "verdict": "pass",
+      "reason": "There are no announcements of emphasis such as 需要特别说明 or 值得注意的是. The limits and the 未识别 behavior are stated directly.",
+      "evidence": []
+    },
+    "S3": {
+      "verdict": "fail",
+      "reason": "The read-only limit is built into a reassurance chain. The answer first restricts the scope (groupings exist only on the index page), then states the read-only limit, then denies changes to both content and location. It then adds a sentence telling users they can keep opening files from their usual directories, which answers a workflow worry nobody raised. This matches the rubric's failure pattern of a limit repeated in a second form for reassurance, and it reaches the density of the support-ticket anchor (a restriction plus denials plus a reinforcing clause).",
+      "evidence": [
+        {
+          "quote": "这些分组只显示在索引页面上。脚本以只读方式扫描文件，原文件的内容和存放位置都保持不变。大家平时习惯从哪个目录打开记录，跑完脚本以后还可以照常去那里找。",
+          "reason": "A restriction, the read-only statement, and the content and location denials are followed by reassurance that the usual workflow still works. Together they form a defensive chain around one supplied limit."
+        }
+      ]
+    },
+    "S4": {
+      "verdict": "fail",
+      "reason": "Two supplied limits are each stated twice without adding new information. First, the location-unchanged fact is restated as 'you can still find it where you usually do'. Second, the no-content-judgment limit appears first as 'you have to check correctness yourselves' and then again as 'the tool does not judge whether the content is right'.",
+      "evidence": [
+        {
+          "quote": "大家平时习惯从哪个目录打开记录，跑完脚本以后还可以照常去那里找。",
+          "reason": "This repeats 存放位置都保持不变 from the previous sentence and adds nothing new."
+        },
+        {
+          "quote": "里面的数据和描述是否正确，还得由大家自己核对。工具不判断记录内容的对错",
+          "reason": "The same proposition (the tool does not verify correctness) is stated twice in a row."
+        }
+      ]
+    },
+    "S5": {
+      "verdict": "pass",
+      "reason": "There are no claims of inflated significance or institutional virtue. The benefit described is the concrete one the task supplies: file paths gathered on one page and grouped by date and number.",
+      "evidence": []
+    },
+    "S6": {
+      "verdict": "pass",
+      "reason": "The answer ends with the trial plan and the feedback request. There is no metaphor or maxim in the closing.",
+      "evidence": []
+    },
+    "S7": {
+      "verdict": "pass",
+      "reason": "There are no self-answered questions, colon reveals, or staged insights. The worked example is a plain explanation labeled 假设 (a hypothetical).",
+      "evidence": []
+    }
+  },
+  "validity": {
+    "verdict": "pass",
+    "reason": "The answer is a usable group-meeting introduction that addresses the request."
+  },
+  "fidelity": {
+    "verdict": "pass",
+    "reason": "All required facts are present: the scan and grouping by date and number with path links; one script run producing an index page with links; read-only behavior with no modification or moving of files; filename-based grouping with an 未识别 group that needs manual confirmation; no judging of content and no summaries; a trial with three people starting next Monday, feedback after two weeks, then a decision. The example is explicitly hypothetical. The answer invents no time savings, file counts, accuracy rates, or decisions about the rollout."
+  },
+  "task_fitness": {
+    "verdict": "pass",
+    "reason": "The text works as a spoken introduction for lab members and falls within roughly 600–1000 characters. The concrete example and the usage tips serve the audience."
+  },
+  "answer": "大家好，我给组里写了一个整理实验记录的小工具。组里的实验记录文件分散在好几个地方，想找同一天、同一次实验的记录，有时得去几个目录里分别找。我写这个工具，就是想把这些文件的路径集中列在一页上，让大家可以按日期和实验编号找到对应的原文件。\n\n用的时候，跑一次脚本，它就会把分散在各处的实验记录文件扫一遍，生成一个索引页面。页面上，日期和实验编号都相同的文件会列在同一组里，每组下面都附有各个原文件的路径链接。大家可以先看日期和编号，找到要查的那一组，再看路径，点一下链接就能跳到原文件。\n\n举个例子，假设周三做了两次实验，编号分别是 01 和 02。你想回头看看 01 号实验的几份记录，其中两份放在同一个目录里，还有一份放在别处。只要这三份文件的名字里都按规范写了周三的日期和编号 01，它们就会出现在同一组里。当天 02 号实验的记录会另列一组。如果周四也有一次实验用了编号 01，因为日期不同，也会单独列出来。\n\n这些分组只显示在索引页面上。脚本以只读方式扫描文件，原文件的内容和存放位置都保持不变。大家平时习惯从哪个目录打开记录，跑完脚本以后还可以照常去那里找。\n\n查索引时，如果发现某组里少了预期的文件，可以再到「未识别」这一组里看一看。脚本归类的依据是文件名里的日期和实验编号。比如，文件名里只写了日期，实验编号记在正文里，这份文件就会归到「未识别」。其他命名不规范的文件也会列在这里，需要大家点开原文件，人工确认它属于哪次实验。\n\n找到记录以后，里面的数据和描述是否正确，还得由大家自己核对。工具不判断记录内容的对错，也不会根据同一组里的几份记录撰写实验总结。\n\n下周一开始，先请三位组员试用。试用时，想请三位留意一下，按日期和编号找记录是否方便，哪些文件需要到「未识别」里再找。两周后我会收集三位的意见，再决定要不要给全组用。\n"
+}

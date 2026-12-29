@@ -1,0 +1,68 @@
+{
+  "rubric_version": "0.3",
+  "policy_version": "strict-v1",
+  "task_id": "media-coverage-update",
+  "style": {
+    "S1": {
+      "verdict": "pass",
+      "reason": "Declared literal count: 0. There is no 不是…而是 or 不只是…更是 construction. I also found no contextual equivalent: the contrast between coverage of me and coverage of coauthored research comes from the task, and the answer states it plainly.",
+      "evidence": []
+    },
+    "S2": {
+      "verdict": "pass",
+      "reason": "\"先说 MatrAIx\" and \"最后跟大家说一声\" are ordinary signposts in a multi-paragraph group message. Neither one says that a point is important or tells readers how to interpret it.",
+      "evidence": []
+    },
+    "S3": {
+      "verdict": "pass",
+      "reason": "There is no restriction-and-denial chain, no unrequested rebuttal and no sweeping reassurance. The MicroVerse sentence states the absence of coverage once. The homepage explanation gives a reason for the layout without arguing against an objection.",
+      "evidence": []
+    },
+    "S4": {
+      "verdict": "fail",
+      "reason": "The opening repeats the same fact several times: the new coverage from Forbes and 机器之心 is restated across three consecutive sentences, which is the pattern the calibration fragment marks as \"three clauses for one fact\". Later paragraphs repeat the new outlets again without adding information, and the MicroVerse paragraph adds a conclusion that only restates what it just said.",
+      "evidence": [
+        {
+          "quote": "最近美国 Forbes 和机器之心报道了我们合作的研究。这次新增的报道一共两条，涉及 MatrAIx 和 ASI-Bench 两篇论文。两家媒体都报道了 MatrAIx",
+          "reason": "Three statements of one proposition (Forbes and 机器之心 newly covered the work), matching the S4 failing fragment."
+        },
+        {
+          "quote": "加上这次的美国 Forbes 和机器之心",
+          "reason": "Restates the new MatrAIx outlets already given in the opening, with no new information."
+        },
+        {
+          "quote": "所以这次更新只涉及前两篇论文",
+          "reason": "Restates the immediately preceding statement that MicroVerse has no new coverage."
+        }
+      ]
+    },
+    "S5": {
+      "verdict": "pass",
+      "reason": "There is no claim of milestone, momentum, mainstream recognition or validation. The coverage is reported only as outlets and papers. The count of five outlets is correct arithmetic from the supplied facts, not inflated significance.",
+      "evidence": []
+    },
+    "S6": {
+      "verdict": "pass",
+      "reason": "The message ends with practical navigation guidance: \"直接看这一段就行\". There is no maxim, metaphor or moral.",
+      "evidence": []
+    },
+    "S7": {
+      "verdict": "pass",
+      "reason": "There are no self-answered questions, staged reveals or faux-insight setups. Labels such as \"先说 MatrAIx\" are ordinary section openers.",
+      "evidence": []
+    }
+  },
+  "validity": {
+    "verdict": "pass",
+    "reason": "The answer is a usable collaborator group message that addresses the request."
+  },
+  "fidelity": {
+    "verdict": "pass",
+    "reason": "All required facts survive:\n- MatrAIx: 8.3 billion persona agents, population-scale simulated-user infrastructure, prior coverage (NZZ am Sonntag, Numerama, WIRED Czech, Hugging Face Daily Papers), and new coverage from Forbes (US) and 机器之心.\n- ASI-Bench: 60 research-grade tasks across 11 domains, new coverage from 机器之心.\n- MicroVerse: identity drift, explicitly no new coverage.\n- Both items were added to the homepage and media page.\n- The separate paragraph and the reason for it are kept.\n\nThe statement that 机器之心 covered both papers in one article is consistent with the prompt's \"这两条新报道\" alongside three paper–outlet pairs. The answer invents no readership numbers or claims about reception."
+  },
+  "task_fitness": {
+    "verdict": "pass",
+    "reason": "The message suits collaborators: it names each paper and its coverage and explains the homepage organization. Its length falls roughly within the requested 600–1000 characters."
+  },
+  "answer": "大家好，跟大家同步一下，最近美国 Forbes 和机器之心报道了我们合作的研究。这次新增的报道一共两条，涉及 MatrAIx 和 ASI-Bench 两篇论文。两家媒体都报道了 MatrAIx，机器之心在同一条报道里还介绍了 ASI-Bench。我已经把这两条报道都加到了个人主页和媒体页上。\n\n先说 MatrAIx。我们在这篇论文里介绍的是一套用于人口规模模拟的用户基础设施，包含 83 亿个人格代理。此前，NZZ am Sonntag、Numerama 和 WIRED Czech 都报道过这项工作。MatrAIx 也上过 Hugging Face Daily Papers。加上这次的美国 Forbes 和机器之心，到目前为止，报道过 MatrAIx 的媒体一共有五家。\n\nASI-Bench 这边，新增的是机器之心的报道。我们在这篇论文里做的是一套覆盖 11 个科学领域的基准测试，一共包含 60 项研究级任务。大家如果想看机器之心对这两项工作的介绍，从主页或媒体页点进同一篇文章就能看到。\n\n还有一篇是 MicroVerse，我们在这篇论文里测量的是长程多代理模拟中的身份漂移。目前这篇还没有新的媒体报道，所以这次更新只涉及前两篇论文。\n\n最后跟大家说一声这两条报道在我主页上放的位置。之前主页上的媒体报道都放在一起，是按我本人被报道的情况来整理的。这次 Forbes 和机器之心报道的对象是我们几个人合作完成的研究。如果跟原来的条目放在一起，容易让人以为这两篇也是关于我个人的报道。所以我在主页上单独分了一段，专门放「我参与合作的研究被报道」这一类的条目。大家找这次新增的报道时，直接看这一段就行。\n"
+}

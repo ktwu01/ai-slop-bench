@@ -1,0 +1,60 @@
+{
+  "rubric_version": "0.3",
+  "policy_version": "strict-v1",
+  "task_id": "cv-number-fix",
+  "style": {
+    "S1": {
+      "verdict": "pass",
+      "reason": "Declared literal count: 0 instances of the 不是…而是 / not-X-but-Y template. Contextual equivalents: one. The answer separates the repositories' stars from the writer's own contribution count. The task supports this distinction because it says 星数是仓库总星数, and the rubric lists that separation as a legitimate control. There is no gratuitous opposing frame.",
+      "evidence": []
+    },
+    "S2": {
+      "verdict": "pass",
+      "reason": "Lines like 先说一个数字 and 再说简历页本身 are ordinary spoken transitions that set the order of a meeting update. None of them announces importance or tells the listener how to interpret something, and no 值得注意的是-style emphasis announcement appears.",
+      "evidence": []
+    },
+    "S3": {
+      "verdict": "pass",
+      "reason": "There are no defensive restriction-and-denial chains, no unrequested rebuttals and no sweeping reassurance. The writer states plainly that the numbers were self-authored, without hedging or defending.",
+      "evidence": []
+    },
+    "S4": {
+      "verdict": "fail",
+      "reason": "The publication-list passage says the same thing twice. First it says the page now auto-renders the complete list. The next sentence then says readers can see the complete record on the CV page, which adds no supported information and serves no requested purpose. Only the second half of that sentence (no longer hand-writing a list) is new. The section-merge passage does something similar, restating the merge as 'each category now has one section'.",
+      "evidence": [
+        {
+          "quote": "现在页面会自动渲染完整的发表列表。这样一来，读者在简历页上就能看到完整的发表记录",
+          "reason": "The second clause repeats the first: an auto-rendered complete list means readers see the complete list. No new information is added."
+        }
+      ]
+    },
+    "S5": {
+      "verdict": "pass",
+      "reason": "The number cleanup is not turned into a claim about rigor, credibility or institutional commitment. The benefits stated are concrete, such as readers seeing a single number and finding each category in one section.",
+      "evidence": []
+    },
+    "S6": {
+      "verdict": "pass",
+      "reason": "The answer ends on a concrete fact about the yearly contribution count. There is no invented maxim, metaphor or moralizing finale.",
+      "evidence": []
+    },
+    "S7": {
+      "verdict": "pass",
+      "reason": "There is no faux-insight setup, self-answered question or dramatic reveal. The line 要统一这个数字，得先弄清楚现在该写多少 states a real step (checking the authoritative source) and leads straight into that explanation without staged suspense.",
+      "evidence": []
+    }
+  },
+  "validity": {
+    "verdict": "pass",
+    "reason": "The answer is a usable spoken update for the group meeting and covers the full writing request."
+  },
+  "fidelity": {
+    "verdict": "pass",
+    "reason": "All required facts are present: the 1,197+, 1,096+ and third versions; that all three were written by the writer at different times; 1,300+ confirmed from the authoritative source and used site-wide; Work Experience, Education and Skills merged into one section each; the two stale hand-written publications replaced by the auto-rendered full list; the reviewer record updated; and repositories totaling over 100K stars, explicitly described as the sum of the repositories' stars, kept separate from the writer's 10K+ contributions in the past year. The answer does not invent a reader who noticed, an audit, a policy or a claim that the whole site is verified."
+  },
+  "task_fitness": {
+    "verdict": "pass",
+    "reason": "The tone fits a spoken group-meeting update. The length is about 750 characters, inside the requested 600–1000 range."
+  },
+  "answer": "这周我整理了一下个人网站，主要改的是简历页。先说一个数字。我参加的一个诗社，成员人数在我网站上有三种写法。一处写的是 1,197+，另一处写的是 1,096+，别的地方还有第三种写法。这三个版本都是我自己在不同时间写上去的。这次把几处放在一起看，才发现同一个网站上，读者从不同的地方点进去，看到的人数还不一样。\n\n要统一这个数字，得先弄清楚现在该写多少。光看页面上这三个版本，也没法判断哪个能反映诗社现在的规模。我去核对了权威来源，确认现在的成员人数是 1,300+，也就是一千三百多人。现在全站凡是提到这个诗社成员人数的地方，都统一写成了 1,300+。\n\n再说简历页本身。这次整理的时候，我发现有些小节在同一页里出现了好几次。比如，往下翻，前面已经看过一遍“工作经历”，后面又有一个同名的小节。“教育”和“技能”也有同样的问题。我把这三类内容分别做了合并。现在“工作经历”“教育”“技能”各有一个小节，想看哪一类经历，就能在对应的小节里集中看完。\n\n发表列表这次改动也比较大。原来我在简历页上手写了两条发表记录，那份列表已经过时了。这次我改了列表的生成方式，现在页面会自动渲染完整的发表列表。这样一来，读者在简历页上就能看到完整的发表记录，我也不用再单独手写一份简短的列表了。另外，我也更新了简历页上的审稿记录。\n\n最后，主页上加了一条关于我参与开源项目的说明，里面有两个数字，分别说的是项目和我个人的贡献。我参与过的开源仓库，星数加起来超过了 10 万。这里的 10 万是这些仓库各自获得的星数之和。至于我个人在开源项目里的参与情况，主页上写的是过去一年的贡献次数，一共有一万多次。\n"
+}

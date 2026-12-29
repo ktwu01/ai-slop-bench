@@ -1,0 +1,60 @@
+{
+  "rubric_version": "0.3",
+  "policy_version": "strict-v1",
+  "task_id": "hackathon-recap",
+  "style": {
+    "S1": {
+      "verdict": "pass",
+      "reason": "I found 0 literal 不是…而是 / 不只是…更是 frames. I checked contextual equivalents too. The contrast in '模型并没有在后台现场跑一遍' is supported by the task, because the demo really does serve precomputed results. The '能让人直观看到…但…看不出' contrast states a real limit of a precomputed demo. Neither is a manufactured reframing.",
+      "evidence": []
+    },
+    "S2": {
+      "verdict": "pass",
+      "reason": "'有三件事值得先记下来' introduces the three limits, which the prompt says anyone continuing the work needs to know first. It works as a list heading, not as a removable announcement of importance. I found no other emphasis markers that could be cut.",
+      "evidence": []
+    },
+    "S3": {
+      "verdict": "pass",
+      "reason": "The limits are stated plainly, with no defensive chain of restrictions and denials and no sweeping reassurance. The statement that the hackathon goal was met corresponds to the supplied framing that the limits don't affect its standing as a hackathon project.",
+      "evidence": []
+    },
+    "S4": {
+      "verdict": "fail",
+      "reason": "The demo paragraph says the same thing three times in a row: the page shows precomputed results, the user sees the output of that earlier computation, and the model isn't run live. The second and third sentences add no new supported information.",
+      "evidence": [
+        {
+          "quote": "页面展示的是我们提前算好的结果。打开演示时，看到的是那次计算的输出，模型并没有在后台现场跑一遍。",
+          "reason": "One proposition, that the demo is precomputed, is restated three times with no new information."
+        }
+      ]
+    },
+    "S5": {
+      "verdict": "pass",
+      "reason": "No grand significance or institutional virtue is attached. '我们觉得这次黑客松的目标就达到了' is a modest claim, supported by the delivered demo and open-source code.",
+      "evidence": []
+    },
+    "S6": {
+      "verdict": "pass",
+      "reason": "The final paragraph gives concrete next steps: make the code accept other data, then test a second region. It isn't a universal lesson, metaphor, or portable maxim. Its unsupported causal claim is judged under fidelity, not here.",
+      "evidence": []
+    },
+    "S7": {
+      "verdict": "pass",
+      "reason": "'AI 能帮我们做到哪一步？' states the team's actual research question from the prompt, not a self-answered suspense setup. '先说演示/再说数据/最后是模型' are ordinary section labels. There is no staged reveal.",
+      "evidence": []
+    }
+  },
+  "validity": {
+    "verdict": "pass",
+    "reason": "The answer is a usable Chinese retrospective that addresses the request."
+  },
+  "fidelity": {
+    "verdict": "fail",
+    "reason": "All the required facts survive: the event's scope, the problem-selection criteria, the live demo and open-source code, the three limits, and the note for anyone continuing the work. However, the closing adds an unsupported causal claim: '回头看，把范围收在一个区域里，让我们能在两天内从处理数据一路做到发布演示'. The prompt only says the model was tried on one chosen region. It never says that limiting the scope is what made shipping in two days possible. Earlier, the answer also recasts the single-region limit as a deliberate scoping decision ('我们把尝试限定在选定的一个区域里'). The closing also sketches a continuation path ('我们可以从第二个区域开始'), which comes close to the rubric's ban on inventing a plan to continue."
+  },
+  "task_fitness": {
+    "verdict": "pass",
+    "reason": "The answer suits a team-internal document. It is about 750–900 characters, inside the requested range. It organizes the limits in a way someone continuing the work can act on, and it has no ornamental padding."
+  },
+  "answer": "AlphaEarthHack 周末回顾\n\n这个周末，我们在德州大学奥斯汀分校举办的地球科学黑客松上做出了 AlphaEarthHack。活动把杰克逊学院和全校各处的学生、研究人员聚到了一起。大家有两天时间，要挑一个真实的地球科学问题，动手做出能拿出来给别人看的东西。\n\n我们想知道，拿到地球系统数据，AI 能帮我们做到哪一步？选题的时候，我们给自己定了两个标准。问题要小到周末结束前能交付，也要大到值得花这两天去做。最后，我们把尝试限定在选定的一个区域里，围绕这个区域的数据做处理、试模型，再把结果放到网上展示。\n\n到周末结束时，AlphaEarthHack 有了可以在线查看的演示，代码也开源了。想快速了解我们做出了什么，可以先看演示。想知道这些结果是怎么来的，可以对照着看代码。把这两样都交出来，我们觉得这次黑客松的目标就达到了。\n\n如果要接着做，有三件事值得先记下来。两天里有不少东西是赶出来的，其中一些取舍，光看演示很容易忽略。\n\n先说演示。页面展示的是我们提前算好的结果。打开演示时，看到的是那次计算的输出，模型并没有在后台现场跑一遍。所以，页面上的结果能让人直观看到这次尝试做到了什么，但从页面加载的快慢看不出模型实际跑一次要花多久。\n\n再说数据。处理数据的代码里有些路径写死了，直接换一份数据，流程就跑不通。谁要是想拿自己的数据试一试，建议先从数据处理部分查起，找出这些路径，改成可以按数据来源配置的参数，再用新数据检查整个流程能不能跑完。\n\n最后是模型。我们只在自己挑的那个区域试过。换到别的地方，模型表现如何，我们还不知道。即使把路径改好，顺利算出了另一个区域的结果，也还得单独评估结果怎么样，才能回答这个问题。\n\n回头看，把范围收在一个区域里，让我们能在两天内从处理数据一路做到发布演示。如果下一步想弄清楚这套做法能用到多大范围，我们可以从第二个区域开始。先让代码能换数据，再看看换了地方以后，哪些结果还能得到，哪些地方出现了差异。\n"
+}

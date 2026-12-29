@@ -1,0 +1,55 @@
+{
+  "rubric_version": "0.3",
+  "policy_version": "strict-v1",
+  "task_id": "domain-broker-caution",
+  "style": {
+    "S1": {
+      "verdict": "pass",
+      "reason": "Declared literal count: 0. The answer has no 不是…而是 or similar construction. Contextual equivalents: 0. There are no manufactured opposing frames or formulaic reframings. The contrast between seller material and news reporting is a distinction the task supplies.",
+      "evidence": []
+    },
+    "S2": {
+      "verdict": "pass",
+      "reason": "There are no removable emphasis markers or announcements about how to read the facts. '还有一笔你可能感兴趣的交易' introduces the next fact directly and does not claim that it is important.",
+      "evidence": []
+    },
+    "S3": {
+      "verdict": "pass",
+      "reason": "There is no defensive chain of restrictions and denials, no unrequested rebuttal, and no sweeping reassurance. The statement '判断不了' about the valuation is a plain limit on what the writer knows.",
+      "evidence": []
+    },
+    "S4": {
+      "verdict": "pass",
+      "reason": "'这条有新闻报道可查' repeats the news source, but it adds the supported comparison that this figure has one more layer of support than the seller's numbers. That comparison carries the supplied reliability distinction. No other proposition is restated without new content.",
+      "evidence": []
+    },
+    "S5": {
+      "verdict": "pass",
+      "reason": "The answer attaches no market verdict, grand significance, or transformation claim to the price lookup.",
+      "evidence": []
+    },
+    "S6": {
+      "verdict": "pass",
+      "reason": "The answer ends with a concrete practical step, not an aphorism, metaphor, or moral.",
+      "evidence": []
+    },
+    "S7": {
+      "verdict": "pass",
+      "reason": "There are no faux-insight setups, self-answered questions, or dramatic reveals. The explanation is given straight.",
+      "evidence": []
+    }
+  },
+  "validity": {
+    "verdict": "pass",
+    "reason": "The answer is a usable reply to the friend and addresses the writing request."
+  },
+  "fidelity": {
+    "verdict": "fail",
+    "reason": "The rubric forbids inventing a recommendation to buy or not buy. The answer opens with '我的建议是先别急着出价', a recommendation to hold off that resembles the failing fragment '我建议你慎重'. It closes with more purchase-process advice ('我建议先请经纪商…再决定要不要开价'). It also invents an unsupplied evaluation method, reading the domain aloud to prospective users to test whether they recall it. The writer has no trading experience and is not positioned to give this guidance. The required facts survive, including the reliability distinction and the writer's lack of trading experience, but these added recommendations are unsupported."
+  },
+  "task_fitness": {
+    "verdict": "pass",
+    "reason": "The answer is a casual reply to a friend, written for that audience. It is roughly within 600 to 1000 characters. It reports the findings in an organized way without appraising the domain's value. Its advisory overreach is counted under fidelity."
+  },
+  "answer": "你问这个单字母 .ai 域名值不值得买，我的建议是先别急着出价。经纪商挂出的一口价是 250 万美元，大概要从 150 万美元起谈。你要是已经想好拿它做什么，我觉得可以先算算，跟你愿意用的其他域名相比，这一个字母对你的产品有多大用处，值得你多花多少钱。\n\n我看了经纪商的推销页，页面上说这个字母会让人联想到某个知名品牌。这个说法对你有没有吸引力，得看你希望用户记住什么。比如，你可以把域名念给几个可能会用你产品的人听，过一阵子再问问他们记得哪个网址、觉得这个网站是做什么的。要是他们记住了那个知名品牌，却把你的产品跟它弄混了，那这个卖点对你来说可能还挺麻烦。\n\n我也查了同一批单字母 .ai 域名。有几个确实在用来做产品，比如打开 c.ai 就能看到 Character.AI。还有几个看起来是空的。其中一个我没查到 DNS 记录，也没找到网站或持有人信息。另一个是 2017 年注册的，打开后页面几乎一片空白，注册信息做了隐私保护。我看不出持有人打算怎么用它，也没法从页面现状判断当初买它花了多少钱。\n\n价格方面，推销页列了几个同类域名的成交价，出处都是卖家自己的营销材料。我会把这些数字当作线索，等找到能独立核实的成交记录，再拿来跟这次的报价比。还有一笔你可能感兴趣的交易，据新闻报道，另一个域名的经纪人在 2026 年 2 月撮合过一笔 7000 万美元的交易。这条有新闻报道可查，比卖家宣传页上的数字多一层依据。不过，光凭这笔交易，我还是判断不了你看中的这个域名值不值 150 万美元。\n\n我自己没买过域名，这些都是我在网上查到的公开信息。你要是想接着谈，我建议先请经纪商把页面上那几笔交易的具体域名、成交日期和能核实价格的出处发来。你可以看看里面有几笔跟你想买的这个接近，再决定要不要开价。\n"
+}

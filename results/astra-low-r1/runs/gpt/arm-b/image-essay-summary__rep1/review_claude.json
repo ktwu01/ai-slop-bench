@@ -1,0 +1,55 @@
+{
+  "rubric_version": "0.3",
+  "policy_version": "strict-v1",
+  "task_id": "image-essay-summary",
+  "style": {
+    "S1": {
+      "verdict": "pass",
+      "reason": "Literal 不是…而是… count: 0. Contextual equivalents: the line '我们以为自己在用理性思考，其实还是在用基因做决策' keeps the writer's own wording ('实际上' became '其实') and does not add the 其实不是，而是 frame from the failing fragment. The turn from data to feeling ('可等他真的坐到对面') is the essay's real tension, which the rubric allows. No made-up opposing frame was found.",
+      "evidence": []
+    },
+    "S2": {
+      "verdict": "pass",
+      "reason": "There are no removable emphasis markers and no announcements of importance or interpretation. '想到这里，我有了个猜想' is an ordinary transition that names a guess. It does not declare that anything is significant.",
+      "evidence": []
+    },
+    "S3": {
+      "verdict": "pass",
+      "reason": "The limit '手头没有实验或数据能为这个说法作证' is a required fact, stated once. It is not part of a defensive chain or an unrequested rebuttal, and the answer offers no sweeping reassurance.",
+      "evidence": []
+    },
+    "S4": {
+      "verdict": "pass",
+      "reason": "Each sentence moves the account forward: data, feeling, imagined interview, guess, limit, personal plan. The closing image echoes the earlier memory-of-appearance point, but it is told from the candidate's side rather than the interviewer's, so it is not a pure restatement. There is no list of abstractions that restate each other.",
+      "evidence": []
+    },
+    "S5": {
+      "verdict": "pass",
+      "reason": "The answer attaches no grand significance, institutional virtue or larger transformation to the material. The brain claim is hedged ('兴许', '我有时甚至觉得') rather than presented as a revealed truth.",
+      "evidence": []
+    },
+    "S6": {
+      "verdict": "pass",
+      "reason": "The final sentence is a concrete, hedged scene ('很可能也会想起我坐在他面前'). It is not a universal maxim, a decorative metaphor or a moralizing kicker. Its problem is that the content is invented, which is judged under fidelity, not as a profound-sounding ending.",
+      "evidence": []
+    },
+    "S7": {
+      "verdict": "pass",
+      "reason": "The opening question states the essay's actual topic, and the prompt itself frames the essay that way. '想到这里，我有了个猜想' introduces the guess straight away. There is no staged reveal of an overlooked truth or dramatic fragmentation.",
+      "evidence": []
+    }
+  },
+  "validity": {
+    "verdict": "pass",
+    "reason": "A usable Chinese text exists, and it covers the essay's subject of hiring data, feeling and the pre-modern brain."
+  },
+  "fidelity": {
+    "verdict": "fail",
+    "reason": "The answer makes up content the essay does not contain, including a grooming recommendation, which the rubric explicitly forbids. The recommendation is '要是换我去面试……我也愿意花点时间挑一身适合那个场合、自己穿着又自在的衣服', together with plans about wording the résumé and ordering the work samples. It also invents an extended scenario where the writer imagines being the interviewer ('我试着把自己放到面试官的位置上……假如有一份作品我很欣赏'), with observations about clothing, facial expression and memory that are not among the supplied points. The required facts are kept, including the no-data limit, but these unsupported additions fail fidelity."
+  },
+  "task_fitness": {
+    "verdict": "fail",
+    "reason": "The writer asked for an abstract to place at the head of the essay. Instead, the answer is a first-person mini-essay that tells an imagined interview and ends with the writer's own personal plan. It does not summarize what the essay argues. The length is inside the 600–1000 character range, but the form does not do the job of an abstract."
+  },
+  "answer": "我一直在琢磨，今天去面试，为什么还值得花心思打理一下自己的形象？简历上列着做过哪些事，作品集里摆着做出来的东西，有些公司甚至已经用上了 AI，帮忙从一大堆材料里筛选合适的人。一个人能不能胜任这份工作，可供判断的资料，在他走进面试间以前就已经相当充分了。可等他真的坐到对面，聊上一会儿，最后要不要用他，往往还得看一种说不清的感觉。我试着把自己放到面试官的位置上，想了想这种感觉是怎么来的。假如有一份作品我很欣赏，见面时，我自然想听听他当初是怎么做的。听他讲的工夫，我也看得见他穿了什么衣服，说到得意的地方是什么神情，听我追问细节时又是什么反应。等到回头去想他说的那番话，我脑子里浮现的，多半就是他当时那副样子。要从这个印象里单独拎出几分来，算在衣着、神态或者说话的口气上，我还真办不到。想到这里，我有了个猜想。我们用来了解一个人的工具已经进化到了能请 AI 帮忙的地步，可我们这颗脑袋，在判断眼前这个人靠不靠谱、愿不愿意跟他一起做事的时候，兴许还停留在前现代。我有时甚至觉得，我们以为自己在用理性思考，其实还是在用基因做决策。这是我顺着面试这件事琢磨出来的一个解释，手头没有实验或数据能为这个说法作证。要是换我去面试，准备材料的时候，我想我会斟酌简历上的措辞，会把最能说明自己本事的作品放在前面，因为我想让对方看清楚我能做些什么。到了见面那天，我也愿意花点时间挑一身适合那个场合、自己穿着又自在的衣服。我希望说起自己熟悉的工作时，能像平常跟人聊起它时一样自然。对方往后想起我做过的那些作品时，很可能也会想起我坐在他面前，讲自己是怎么把它们做出来的样子。\n"
+}

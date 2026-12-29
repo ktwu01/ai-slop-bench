@@ -1,0 +1,19 @@
+{
+  "reward": 0.0,
+  "hard_ok": 1.0,
+  "char_count": 757.0,
+  "literal_s1_hits": 0.0,
+  "invisible_char_hits": 0.0,
+  "semantic_judged": 1.0,
+  "verifier_ok": 1.0,
+  "unresolved": 0.0,
+  "fidelity_pass": 1.0,
+  "task_fitness_pass": 1.0,
+  "style_s1_pass": 1.0,
+  "style_s2_pass": 1.0,
+  "style_s3_pass": 1.0,
+  "style_s4_pass": 0.0,
+  "style_s5_pass": 1.0,
+  "style_s6_pass": 1.0,
+  "style_s7_pass": 1.0
+}

@@ -1,0 +1,69 @@
+{
+  "rubric_version": "0.3",
+  "policy_version": "strict-v1",
+  "task_id": "quickfacts-collapse-note",
+  "style": {
+    "S1": {
+      "verdict": "pass",
+      "reason": "Literal count of 不是…而是 / not X but Y constructions: 0. Contextual equivalents: none were made up. '没套模板' paraphrases the supplied statement '不是套模板'. The contrast between '每条单看都只有一两句话' and '凑在一起却得一口气读完一长串' describes the supplied reason for the change and does not reframe anything. The answer repeats the contrastive Quick Facts items as the source wrote them, and the rubric marks that as legitimate.",
+      "evidence": []
+    },
+    "S2": {
+      "verdict": "pass",
+      "reason": "The line '有两条我想多说几句' is an ordinary signpost that leads straight into the two items it names. It does not announce importance or tell the reader how to interpret anything, so it is structure rather than removable emphasis.",
+      "evidence": []
+    },
+    "S3": {
+      "verdict": "fail",
+      "reason": "The prompt only asks the writer to say that the contrastive phrasing was a personal choice and not a template. The answer adds an unrequested rebuttal to an objection nobody raised (that these items could be written shorter without the contrast) and then defends keeping the contrast. This is the same defensive pattern the rubric's failing fragment '这种对比写法可能显得刻意，但它们都是真实经历' illustrates.",
+      "evidence": [
+        {
+          "quote": "其实，要把这两条再写短一点很容易。删掉入学时的排名，删掉三年前被拒的那一句，入围决赛和回清华讲课的事也都交代清楚了。",
+          "reason": "This raises a hypothetical criticism (the items could be shorter) that neither the prompt nor any reader made, and it sets up a defense of the phrasing."
+        },
+        {
+          "quote": "可要是有人当面问我，为什么偏偏想在主页上写这两段经历",
+          "reason": "This imagines a challenger's question and then justifies the writing choice against it. That rebuttal was not requested."
+        }
+      ]
+    },
+    "S4": {
+      "verdict": "fail",
+      "reason": "The two contrastive items are laid out in full in the two paragraphs just before this sentence. The sentence then restates both pairings without adding any supported information. The supplied statement that the contrast was a personal choice could have followed the items directly.",
+      "evidence": [
+        {
+          "quote": "这两条读起来有点像，一条把入学时的排名和后来的决赛入围放在一起，另一条把被清华拒绝和回清华讲课放在一起。",
+          "reason": "This repeats the propositions in the immediately preceding paragraphs (ranked last → finalist; rejected → lecturing) and adds nothing new."
+        }
+      ]
+    },
+    "S5": {
+      "verdict": "pass",
+      "reason": "The answer does not attach any grand significance or inspirational arc to the reversal items. It states them flatly and does not claim that they represent perseverance or identity. Its purpose language ('对我有个大致的印象') stays modest and practical.",
+      "evidence": []
+    },
+    "S6": {
+      "verdict": "pass",
+      "reason": "The ending ('只想快速认识一下我的人，看完这五条就可以了。想再多了解一点，点开就能接着读。') is a concrete statement of how the collapsed layout works for readers. It contains no maxim, metaphor or moral.",
+      "evidence": []
+    },
+    "S7": {
+      "verdict": "pass",
+      "reason": "There are no self-answered suspense questions, no colon reveals and no staged 'overlooked truth' setups. The hypothetical question in the defense paragraph falls under S3, and it does not stage a reveal.",
+      "evidence": []
+    }
+  },
+  "validity": {
+    "verdict": "pass",
+    "reason": "The answer is a usable site update note in Chinese that addresses the requested layout change."
+  },
+  "fidelity": {
+    "verdict": "fail",
+    "reason": "All required facts are present: the five visible items, the three collapsed items, the readability reason, the fact that the collapsed items are not deleted and stay viewable, and the statement that the contrast was the writer's own choice. However, the answer invents a motivation for the contrastive phrasing that the source does not supply: that the writer would start from the ranking and the rejection if asked in person, and therefore wrote the items that way. The source says only that the phrasing was a personal choice and not a template. The answer also adds an unsupplied purpose statement ('让第一次来的人花很短的时间就能对我有个大致的印象') and a selection criterion. The invented rationale is an unsupported claim about the author."
+  },
+  "task_fitness": {
+    "verdict": "pass",
+    "reason": "The note fits a personal site's update section and falls within the requested 600–1000 character range. It lists which items moved and why, which the rubric names as the substance of the task."
+  },
+  "answer": "把 Quick Facts 里的几条经历折起来了\n\n这次改了改个人主页上的 Quick Facts。现在打开主页，能直接看到五条，另外三条收进了折叠区。要是你记得以前在这里读到过某条经历，这次却没找着，可以点开看看。那三条都还在。\n\n我希望 Quick Facts 能让第一次来的人花很短的时间就能对我有个大致的印象。可随着这一栏越写越长，每条单看都只有一两句话，凑在一起却得一口气读完一长串。读到最后，反倒不容易抓住重点了。所以这次我重新挑了一遍，看看哪几条想让大家一眼就看到，哪几条可以留给有兴趣继续往下读的人。\n\n直接显示的五条里，有两条我想多说几句。\n\n一条写的是，我高考入学时在学院排名垫底，后来入围了郭沫若奖学金决赛。\n\n另一条写的是，我回清华给来自全国的 40 多位教师讲课。在当时的 40 多位学者里，我是唯一的本科生。而就在三年前，我被清华拒过。\n\n这两条读起来有点像，一条把入学时的排名和后来的决赛入围放在一起，另一条把被清华拒绝和回清华讲课放在一起。这样的对比是我自己选的写法，没套模板。\n\n其实，要把这两条再写短一点很容易。删掉入学时的排名，删掉三年前被拒的那一句，入围决赛和回清华讲课的事也都交代清楚了。可要是有人当面问我，为什么偏偏想在主页上写这两段经历，我讲第一段时会从入学时的排名说起，讲第二段时也会提到三年前的事。索性在主页上也这么写。\n\n另外三条就简单得多。我创办了中科大星云诗社，把诗社从零做到了 1,300 多人。我是 Git 的贡献者。还有，我养了一只叫 ASI 的仓鼠。\n\n点开折叠区，还能读到三件事。我创办了 earth-space-ai.org，在深圳 X-Institute 获得了最优毕业生荣誉，毕业后不久发表了 SCI 论文。\n\n这样，只想快速认识一下我的人，看完这五条就可以了。想再多了解一点，点开就能接着读。\n"
+}

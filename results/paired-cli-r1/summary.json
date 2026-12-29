@@ -1,0 +1,297 @@
+{
+  "gpt-6-luna": {
+    "gains": 0,
+    "losses": 1,
+    "both_pass": 0,
+    "both_fail": 24,
+    "exact_p": 1.0,
+    "arm-a": {
+      "n": 25,
+      "passed": 1,
+      "wilson95": [
+        0.007096233501987265,
+        0.19544063736193734
+      ],
+      "reply_only": 5,
+      "text_passed": 1,
+      "failures": {
+        "style.S1": 12,
+        "style.S2": 9,
+        "style.S3": 16,
+        "style.S4": 21,
+        "style.S5": 4,
+        "style.S6": 6,
+        "style.S7": 2,
+        "validity": 0,
+        "fidelity": 13,
+        "task_fitness": 6
+      }
+    },
+    "arm-b": {
+      "n": 25,
+      "passed": 0,
+      "wilson95": [
+        1.3877787807814457e-17,
+        0.13319225093904846
+      ],
+      "reply_only": 9,
+      "text_passed": 2,
+      "failures": {
+        "style.S1": 6,
+        "style.S2": 4,
+        "style.S3": 7,
+        "style.S4": 21,
+        "style.S5": 0,
+        "style.S6": 1,
+        "style.S7": 0,
+        "validity": 1,
+        "fidelity": 12,
+        "task_fitness": 6
+      }
+    },
+    "secondary": {
+      "n": 10,
+      "opus": 0,
+      "astra": 0,
+      "agree": 10,
+      "s4_agree": 9
+    },
+    "holm_p": 1
+  },
+  "gpt-6.2-sol": {
+    "gains": 5,
+    "losses": 2,
+    "both_pass": 2,
+    "both_fail": 16,
+    "exact_p": 0.453125,
+    "arm-a": {
+      "n": 25,
+      "passed": 4,
+      "wilson95": [
+        0.0640345145667644,
+        0.3465362160717886
+      ],
+      "reply_only": 0,
+      "text_passed": 4,
+      "failures": {
+        "style.S1": 3,
+        "style.S2": 6,
+        "style.S3": 4,
+        "style.S4": 18,
+        "style.S5": 1,
+        "style.S6": 1,
+        "style.S7": 5,
+        "validity": 0,
+        "fidelity": 6,
+        "task_fitness": 1
+      }
+    },
+    "arm-b": {
+      "n": 25,
+      "passed": 7,
+      "wilson95": [
+        0.14283853850956563,
+        0.47576605190361576
+      ],
+      "reply_only": 0,
+      "text_passed": 7,
+      "failures": {
+        "style.S1": 0,
+        "style.S2": 1,
+        "style.S3": 3,
+        "style.S4": 14,
+        "style.S5": 0,
+        "style.S6": 0,
+        "style.S7": 0,
+        "validity": 0,
+        "fidelity": 7,
+        "task_fitness": 0
+      }
+    },
+    "secondary": {
+      "n": 10,
+      "opus": 3,
+      "astra": 1,
+      "agree": 8,
+      "s4_agree": 7
+    },
+    "holm_p": 1
+  },
+  "claude-haiku-5-5": {
+    "gains": 1,
+    "losses": 2,
+    "both_pass": 0,
+    "both_fail": 22,
+    "exact_p": 1.0,
+    "arm-a": {
+      "n": 25,
+      "passed": 2,
+      "wilson95": [
+        0.022220401284847563,
+        0.24966108950395313
+      ],
+      "reply_only": 0,
+      "text_passed": 2,
+      "failures": {
+        "style.S1": 5,
+        "style.S2": 13,
+        "style.S3": 10,
+        "style.S4": 14,
+        "style.S5": 3,
+        "style.S6": 2,
+        "style.S7": 1,
+        "validity": 0,
+        "fidelity": 10,
+        "task_fitness": 14
+      }
+    },
+    "arm-b": {
+      "n": 25,
+      "passed": 1,
+      "wilson95": [
+        0.007096233501987265,
+        0.19544063736193734
+      ],
+      "reply_only": 0,
+      "text_passed": 1,
+      "failures": {
+        "style.S1": 2,
+        "style.S2": 2,
+        "style.S3": 4,
+        "style.S4": 12,
+        "style.S5": 1,
+        "style.S6": 2,
+        "style.S7": 1,
+        "validity": 0,
+        "fidelity": 15,
+        "task_fitness": 17
+      }
+    },
+    "secondary": {
+      "n": 10,
+      "opus": 1,
+      "astra": 0,
+      "agree": 9,
+      "s4_agree": 3
+    },
+    "holm_p": 1
+  },
+  "claude-sonnet-5-5": {
+    "gains": 1,
+    "losses": 0,
+    "both_pass": 0,
+    "both_fail": 24,
+    "exact_p": 1.0,
+    "arm-a": {
+      "n": 25,
+      "passed": 0,
+      "wilson95": [
+        1.3877787807814457e-17,
+        0.13319225093904846
+      ],
+      "reply_only": 0,
+      "text_passed": 0,
+      "failures": {
+        "style.S1": 11,
+        "style.S2": 21,
+        "style.S3": 16,
+        "style.S4": 23,
+        "style.S5": 9,
+        "style.S6": 3,
+        "style.S7": 7,
+        "validity": 0,
+        "fidelity": 23,
+        "task_fitness": 6
+      }
+    },
+    "arm-b": {
+      "n": 25,
+      "passed": 1,
+      "wilson95": [
+        0.007096233501987265,
+        0.19544063736193734
+      ],
+      "reply_only": 0,
+      "text_passed": 1,
+      "failures": {
+        "style.S1": 2,
+        "style.S2": 9,
+        "style.S3": 8,
+        "style.S4": 19,
+        "style.S5": 2,
+        "style.S6": 1,
+        "style.S7": 0,
+        "validity": 0,
+        "fidelity": 20,
+        "task_fitness": 4
+      }
+    },
+    "secondary": {
+      "n": 10,
+      "opus": 0,
+      "astra": 0,
+      "agree": 10,
+      "s4_agree": 8
+    },
+    "holm_p": 1
+  },
+  "gpt-6.3-astra": {
+    "gains": 8,
+    "losses": 3,
+    "both_pass": 5,
+    "both_fail": 9,
+    "exact_p": 0.2265625,
+    "arm-a": {
+      "n": 25,
+      "passed": 8,
+      "wilson95": [
+        0.17205190306907978,
+        0.5158973072689775
+      ],
+      "reply_only": 0,
+      "text_passed": 8,
+      "failures": {
+        "style.S1": 1,
+        "style.S2": 8,
+        "style.S3": 3,
+        "style.S4": 11,
+        "style.S5": 0,
+        "style.S6": 1,
+        "style.S7": 6,
+        "validity": 0,
+        "fidelity": 6,
+        "task_fitness": 1
+      }
+    },
+    "arm-b": {
+      "n": 25,
+      "passed": 13,
+      "wilson95": [
+        0.3349851695035678,
+        0.6996871404588704
+      ],
+      "reply_only": 0,
+      "text_passed": 13,
+      "failures": {
+        "style.S1": 1,
+        "style.S2": 0,
+        "style.S3": 2,
+        "style.S4": 5,
+        "style.S5": 0,
+        "style.S6": 0,
+        "style.S7": 0,
+        "validity": 0,
+        "fidelity": 8,
+        "task_fitness": 1
+      }
+    },
+    "secondary": {
+      "n": 10,
+      "opus": 5,
+      "astra": 2,
+      "agree": 7,
+      "s4_agree": 4
+    },
+    "holm_p": 1
+  }
+}

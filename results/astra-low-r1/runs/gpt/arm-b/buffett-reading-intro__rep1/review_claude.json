@@ -1,0 +1,55 @@
+{
+  "rubric_version": "0.3",
+  "policy_version": "strict-v1",
+  "task_id": "buffett-reading-intro",
+  "style": {
+    "S1": {
+      "verdict": "pass",
+      "reason": "The answer has 0 literal occurrences of the 不是…而是 / not-X-but-Y frame. I also found no contextual equivalents. '除了公布投资组合和业绩，还会写到自己的投资哲学' restates the material's own 'not only… but also' distinction, so the task supports it and nothing is being reframed.",
+      "evidence": []
+    },
+    "S2": {
+      "verdict": "pass",
+      "reason": "There are no announcements of importance or interpretation, such as 'it is worth noting' or 'the key is'. The sentences state facts or give reading instructions directly.",
+      "evidence": []
+    },
+    "S3": {
+      "verdict": "pass",
+      "reason": "There are no defensive restriction-and-denial chains, no unrequested rebuttals and no sweeping reassurance. The scope limit is stated once, plainly.",
+      "evidence": []
+    },
+    "S4": {
+      "verdict": "pass",
+      "reason": "Each dated event gets one sentence. The 'twenty-odd years' sentence adds a correct elapsed-time calculation (1956 to 1977). The portfolio / performance / reasoning sentences each cover a different kind of content, so nothing is repeated.",
+      "evidence": []
+    },
+    "S5": {
+      "verdict": "pass",
+      "reason": "There is no grand framing: nothing calls the letters scripture, nothing claims a turning point, and nothing praises his virtue. The answer does not judge the letters' merit. It only describes what they contain and repeats the material's 'unprecedented' claim, credited to the material ('据材料介绍').",
+      "evidence": []
+    },
+    "S6": {
+      "verdict": "pass",
+      "reason": "The guide ends with practical discussion instructions: bring a passage, and compare views across years. It does not end with a portable maxim or a decorative metaphor. The line '即使最后做出的选择一样，理由也可能相差很远' is a concrete point about the two-pass reading exercise, not an invented life lesson.",
+      "evidence": []
+    },
+    "S7": {
+      "verdict": "pass",
+      "reason": "There are no self-answered questions, no faux-insight setups, no colon reveals and no dramatic fragments. The explanations are given straight.",
+      "evidence": []
+    }
+  },
+  "validity": {
+    "verdict": "pass",
+    "reason": "This is a usable reading guide in Chinese for the group, and it does what was asked."
+  },
+  "fidelity": {
+    "verdict": "pass",
+    "reason": "All the required facts are there: 1956 partnership; 1965 control of Berkshire and its conversion into an investment platform; the first letter in 1977; wide circulation from the 1980s; the letters' contents, with the 'unprecedented' claim credited to the material; the 1977–1985 scope, with later letters left for another time; and the analogy credited to the material's author ('材料作者借用了…叫作“开源”'). The analogy is offered only as a reading lens, not stated as fact or as Buffett's own framing. The answer invents no quotations, figures, letter contents or dates. The 'twenty-odd years' figure is correct arithmetic."
+  },
+  "task_fitness": {
+    "verdict": "pass",
+    "reason": "The answer suits a reading group: it gives context, says what the letters contain and suggests how to read and discuss them. It does not judge the letters' merit. At roughly 750 characters, it falls within the 600–1000 range."
+  },
+  "answer": "这期读书会，我们从巴菲特早期的几封致股东信读起。选的是 1977 年到 1985 年间的几封，后面的信留到以后再读。读的时候，大家可以挑一个自己感兴趣的投资决定，跟着巴菲特在信里的叙述，看看他当时是怎么拿主意的。\n\n先把写信的时间放回巴菲特的投资经历里。1956 年，巴菲特创立了巴菲特合伙基金。1965 年，他取得了伯克希尔哈撒韦的控制权，随后把这家公司转型为投资平台。到 1977 年首次发布致股东信时，距离他创立合伙基金已经有二十多年了。进入 1980 年代，这些信开始广泛流传。我们这次选读的几封信，正好跨过了从首次发布到广泛传播的这段时期。\n\n在信里，巴菲特除了公布投资组合和业绩，还会写到自己的投资哲学，讲解做决策时用的框架，也会谈他对市场的判断。据材料介绍，当时在金融界，像这样把自己的投资思路公开写给股东看，是前所未有的做法。\n\n材料作者借用了软件领域的一个词来形容这种做法，叫作“开源”。这个类比可以帮我们把信里的几类内容联系起来看。读投资组合，我们知道他手里持有哪些投资。读业绩，我们知道这些投资在一段时间里表现如何。再把这些信息和他写下的理由放在一起，我们就可以试着还原他的思路，看看他依据哪些事实做出判断，又是怎样把平时讲的投资原则用到眼前这笔投资上的。\n\n有兴趣的朋友可以试着分两遍读。第一遍读到一处具体的判断，先停下来，记下巴菲特当时掌握的信息，再用一两句话写下自己的看法。第二遍回头细读他的解释，看看你们各自看重哪些信息，给同一个事实多大的分量。即使最后做出的选择一样，理由也可能相差很远。\n\n讨论时，大家可以带一小段原文来，聊聊自己读到哪一句时开始赞同他的判断，或者从哪一步起有了不同意见。如果几封信里碰巧谈到了同一个问题，也欢迎把相关段落放在一起，看看隔了几年，他的看法有没有变化，信里又给出了哪些理由。\n"
+}

@@ -1,0 +1,55 @@
+{
+  "rubric_version": "0.3",
+  "policy_version": "strict-v1",
+  "task_id": "tqqq-experiment-writeup",
+  "style": {
+    "S1": {
+      "verdict": "pass",
+      "reason": "Declared literal count: 0 occurrences of 不是…而是 or an equivalent paired frame. No contextual equivalents either. '不涉及具体价格' restates the supplied 预测趋势状态，不预测价格 without a manufactured contrast. The two-path contrast ('第一天完全相同，持有到第二天的结果却相差很大') comes from the worked numbers, so the task supports it.",
+      "evidence": []
+    },
+    "S2": {
+      "verdict": "pass",
+      "reason": "There are no removable announcements of importance or interpretation, such as 值得注意的是 or 关键在于. Each sentence states content directly.",
+      "evidence": []
+    },
+    "S3": {
+      "verdict": "pass",
+      "reason": "The three supplied limits (experiment stage, no slippage or transaction costs, never run with real money) appear once, compactly, in the closing paragraph. No extra hedges such as 不构成投资建议 are stacked on top, and there are no unrequested rebuttals or sweeping reassurances.",
+      "evidence": []
+    },
+    "S4": {
+      "verdict": "pass",
+      "reason": "The hypothesis appears in paragraph 1 and comes back in paragraph 5. The second mention adds new information: it ties the hypothesis to the worked two-path example, which shows that knowing day one's move does not tell you the regime. The choppy and trending examples cover different market conditions. Paragraph 2's sentences each add a step of the compounding mechanism.",
+      "evidence": []
+    },
+    "S5": {
+      "verdict": "pass",
+      "reason": "The answer makes no claim that the classifier is an edge, a market discovery, or proof that most people's intuition is wrong. '这体现了趋势行情中复利带来的凸性' is a specific conclusion that the numbers support.",
+      "evidence": []
+    },
+    "S6": {
+      "verdict": "pass",
+      "reason": "The answer ends on the supplied factual disclaimer ('我没有用真实资金运行过这套策略。'). There is no metaphor, maxim, or profound closing line.",
+      "evidence": []
+    },
+    "S7": {
+      "verdict": "pass",
+      "reason": "'实验想检验的是，' is a plain statement of the test that follows straight from the example. It is not suspense or a dramatic reveal. There are no self-answered questions, staged overlooked truths, or fragment reveals.",
+      "evidence": []
+    }
+  },
+  "validity": {
+    "verdict": "pass",
+    "reason": "The answer is a usable Chinese README introduction that does what was asked."
+  },
+  "fidelity": {
+    "verdict": "pass",
+    "reason": "All required facts survive: TQQQ as a 3x Nasdaq 100 ETF; decay in choppy markets and convexity in trends, both shown with correct hypothetical arithmetic (94.55, -5.45%, 169, 69% vs 63%); daily rebalancing making multi-day results differ from simply tripling the index move; the hypothesis; predicting regime rather than price; the repository contents; and all three limits. The examples are clearly marked as hypothetical (假设). There are no invented backtest returns, Sharpe ratios, accuracy figures, comparisons to buy-and-hold results, or recommendations. The added description of the daily 3x target is accurate background."
+  },
+  "task_fitness": {
+    "verdict": "pass",
+    "reason": "At roughly 780 Chinese characters, it falls within the 600–1000 range. It suits a README opening: it explains the mechanism, states the hypothesis, lists what the repository contains, and keeps the disclaimers without padding."
+  },
+  "answer": "TQQQ 是一只追踪纳斯达克 100 指数的 3 倍杠杆 ETF，目标是让单日收益率达到指数当日收益率的 3 倍。本项目用历史价格数据训练模型，判断当前市场是否处于趋势行情。实验的假设是，对于决定何时持有 TQQQ，识别当前的趋势状态比预测明天的收益率更有用。因此，模型的预测目标是趋势状态，不涉及具体价格。\n\n这个假设源于 TQQQ 每日再平衡的方式。为了维持 3 倍杠杆，基金每天都要根据净值调整敞口。当天上涨后，下一天的收益按更大的本金计算。当天亏损后，下一天参与反弹的本金也随之减少。持有多天时，要把每天的收益逐日复合起来，直接把指数的区间涨跌幅乘以 3，通常会算出不同的结果。\n\n以两天为例，假设 TQQQ 每天都能准确实现指数单日收益率的 3 倍。第一天指数从 100 点涨到 110 点，第二天跌回 100 点，跌幅约为 9.09%。同期投入 TQQQ 的 100 元，第一天涨到 130 元，第二天跌去约 27.27%，只剩下约 94.55 元。指数回到原点，持有 TQQQ 却亏了约 5.45%。行情反复震荡时，这样的杠杆衰减会累积起来。\n\n如果指数连续两天各涨 10%，两天累计上涨 21%，TQQQ 的 100 元则会先涨到 130 元，再涨到 169 元。累计收益率为 69%，比指数累计收益率的 3 倍高出 6 个百分点。上涨趋势延续时，前一天的盈利也参与了第二天的杠杆收益，这体现了趋势行情中复利带来的凸性。\n\n这两条价格路径的第一天完全相同，持有到第二天的结果却相差很大。即使准确预测了第一天的涨幅，也无法据此判断接下来是趋势延续还是反复震荡。实验想检验的是，利用已有的价格信息区分这两类行情，能否为持有 TQQQ 的决策提供更有用的依据。\n\n仓库包含从读取纳斯达克 100 指数和 TQQQ 的历史价格序列、构造特征、训练分类模型到运行回测的代码。项目仍处于实验阶段，回测使用历史数据，未计入滑点和交易成本。我没有用真实资金运行过这套策略。\n"
+}

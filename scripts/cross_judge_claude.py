@@ -183,7 +183,15 @@ def judge_one(
 
 
 def render_report(rows: list[dict[str, object]], job_dir: Path) -> str:
-    both = [r for r in rows if not r["orig_infra_error"] and not r["claude_error"]]
+    if rows and all(r["orig_overall"] in (None, "unjudged") for r in rows):
+        lines = [f"# Claude evaluation (`{job_dir.name}`)", "",
+                 "| Task | Arm | Claude | Failed checks or error |", "|---|---|---|---|"]
+        for r in rows:
+            detail = r["claude_error"] or ", ".join(r["claude_failed"]) or "—"
+            lines.append(f"| {r['task_id']} | {r['arm']} | {r['claude_overall'] or 'error'} | {detail} |")
+        return "\n".join(lines) + "\n"
+    both = [r for r in rows if r["orig_overall"] not in (None, "unjudged")
+            and not r["orig_infra_error"] and not r["claude_error"]]
     agree_overall = sum(1 for r in both if r["orig_overall"] == r["claude_overall"])
     pct = round(100.0 * agree_overall / len(both), 1) if both else 0.0
 
@@ -238,7 +246,7 @@ def render_report(rows: list[dict[str, object]], job_dir: Path) -> str:
     for r in rows:
         g_txt = r["orig_infra_error"] or f"{r['orig_overall']} ({', '.join(r['orig_failed']) or '—'})"
         c_txt = r["claude_error"] or f"{r['claude_overall']} ({', '.join(r['claude_failed']) or '—'})"
-        match = "skip" if (r["orig_infra_error"] or r["claude_error"]) else ("YES" if r["orig_overall"] == r["claude_overall"] else "**DIFF**")
+        match = "skip" if (r["orig_overall"] in (None, "unjudged") or r["orig_infra_error"] or r["claude_error"]) else ("YES" if r["orig_overall"] == r["claude_overall"] else "**DIFF**")
         lines.append(f"| `{r['task_id']}` | `{r['arm']}` | {g_txt} | {c_txt} | {match} |")
 
     lines.append("")

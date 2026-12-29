@@ -1,0 +1,69 @@
+{
+  "rubric_version": "0.3",
+  "policy_version": "strict-v1",
+  "task_id": "quickfacts-collapse-note",
+  "style": {
+    "S1": {
+      "verdict": "pass",
+      "reason": "Declared literal count: 0. The answer has no 不是…而是 or similar opposing-frame construction. Contextual equivalents: 0 manufactured. The before/after contrasts in the retained items come from the source. '没有套用模板' restates the writer's own supplied statement and does not invent a contrast.",
+      "evidence": []
+    },
+    "S2": {
+      "verdict": "pass",
+      "reason": "The answer has no removable emphasis markers and no announcements of importance or interpretation. Lines like '直接显示的第一条是' are ordinary list navigation.",
+      "evidence": []
+    },
+    "S3": {
+      "verdict": "fail",
+      "reason": "The answer rebuts an alternative nobody raised. The prompt only asked it to state that the contrastive phrasing was the writer's choice and not a template. Instead, the answer builds a hypothetical case for trimming the contrasts ('could save a few lines') and then defends keeping them. That is the restriction-and-denial chain the rubric's failing fragment describes.",
+      "evidence": [
+        {
+          "quote": "如果只留下“入围决赛”和“回清华讲课”，倒是能省下几行字，但我想写进主页的那部分经历也就跟着省掉了。",
+          "reason": "An unrequested rebuttal of an alternative edit that nobody proposed. It defends a choice the prompt only asked to state."
+        }
+      ]
+    },
+    "S4": {
+      "verdict": "fail",
+      "reason": "Two passages restate a fact just given and add no new supported information. They paraphrase it as authorial intent.",
+      "evidence": [
+        {
+          "quote": "写到这次入围，我想让读者也知道，刚上大学时，我在同学中排在什么位置。",
+          "reason": "Repeats the previous sentence ('高考后刚入学时，我在学院里排名垫底') as a stated intention. It adds nothing new."
+        },
+        {
+          "quote": "我把人数也写进了这一条，大家读到这里，就能知道诗社后来有了多大的规模。",
+          "reason": "Restates that the item includes the 1,300+ member count, which was just given."
+        }
+      ]
+    },
+    "S5": {
+      "verdict": "pass",
+      "reason": "The answer does not turn the reversals into an inspirational arc, and it attaches no grand significance or claims about character to any item. The items are reported as they stand.",
+      "evidence": []
+    },
+    "S6": {
+      "verdict": "pass",
+      "reason": "The answer ends on the concrete list of collapsed items. It has no maxim, metaphor, or moralizing finale.",
+      "evidence": []
+    },
+    "S7": {
+      "verdict": "pass",
+      "reason": "The answer has no faux-insight setups, self-answered questions, or dramatic reveals. '接下来两条…' is a plain transition, and the explanation follows right away.",
+      "evidence": []
+    }
+  },
+  "validity": {
+    "verdict": "pass",
+    "reason": "The answer is a usable site update note about the Quick Facts collapse change, which is what the prompt asked for."
+  },
+  "fidelity": {
+    "verdict": "pass",
+    "reason": "All required facts survive. These are the five visible items with their details (1,300+ members; ranked last in the college, then scholarship finalist; 40+ teachers, the only undergraduate among 40+ scholars, rejected three years earlier; Git contributor; hamster ASI), the three collapsed items, the readability reason, the fact that the collapsed items still exist and can be expanded, and the writer's own choice of contrastive phrasing. The answer invents no analytics, complaints, or removal plans, and it makes no claim about relative importance."
+  },
+  "task_fitness": {
+    "verdict": "pass",
+    "reason": "The answer works as a short site update note for visitors. It explains which items moved and why, and its length is roughly within the 600–1000 character range."
+  },
+  "answer": "主页更新｜Quick Facts 的部分条目已折叠\n\n这次改了个人主页上的「Quick Facts」。这一栏里的经历越写越多，一口气全列出来，读者反而很难抓住重点。现在打开主页，能直接看到五条，另外三条收进了折叠区。\n\n直接显示的第一条是我创办中科大星云诗社的经历。诗社从零开始，一路做到了 1,300 多人。我把人数也写进了这一条，大家读到这里，就能知道诗社后来有了多大的规模。\n\n接下来两条，我都把时间往前推了推，写了写事情发生之前的经历。\n\n一条是我入围了郭沫若奖学金决赛。高考后刚入学时，我在学院里排名垫底。写到这次入围，我想让读者也知道，刚上大学时，我在同学中排在什么位置。\n\n另一条是我回清华给来自全国各地的 40 多位教师讲课。当时，40 多位学者里，我是唯一的本科生。而在我回去讲课的三年前，我曾被清华拒绝过。\n\n这两处对比都是我自己选的写法，没有套用模板。这次想把默认显示的内容缩短，我选择把几条经历整条收起来，保留上面这两条里的前后对比。如果只留下“入围决赛”和“回清华讲课”，倒是能省下几行字，但我想写进主页的那部分经历也就跟着省掉了。\n\n剩下两条很短。我是 Git 的贡献者，还养了一只叫 ASI 的仓鼠。读到 ASI 这里，就看完了默认显示的五条。\n\n原来列在这一栏里的另外三条都还在。点开折叠区，就能看到我创办了 earth-space-ai.org，在深圳 X-Institute 获得了最优毕业生荣誉，以及毕业后不久发表了一篇 SCI 论文。\n"
+}

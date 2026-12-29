@@ -1,0 +1,64 @@
+{
+  "rubric_version": "0.3",
+  "policy_version": "strict-v1",
+  "task_id": "conference-abstract-cut",
+  "style": {
+    "S1": {
+      "verdict": "pass",
+      "reason": "Declared literal count: 0. There is no 不是…而是 or similar literal construction. Two contextual contrasts appear, and the task supports both. The first is '站点有多长的历史和这次分析用了多长时间的观测资料是两回事', which explains why the observation period stayed when the site history went. The second is '虽然也涉及前人的工作，但对比得出的结论属于本次研究的结果', which explains why the literature review was cut but the model comparison was kept. Neither is a gratuitous reframe.",
+      "evidence": []
+    },
+    "S2": {
+      "verdict": "pass",
+      "reason": "There is no removable announcement such as 需要特别说明的是. '最让我犹豫的是' introduces the hesitation the user supplied, so it carries content. '尤其是时间信息' leads straight into a concrete distinction rather than just announcing importance.",
+      "evidence": []
+    },
+    "S3": {
+      "verdict": "pass",
+      "reason": "There are no defensive denial chains, unrequested rebuttals or sweeping reassurances. Each cut gets a plain reason.",
+      "evidence": []
+    },
+    "S4": {
+      "verdict": "fail",
+      "reason": "The uncertainty retention is stated three times. '最后决定保留' says it was kept. The next sentence restates the reason that was already given ('直接关系到结果中数值范围的含义'). The closing sentence then says again that the sentence stayed in the abstract. The final restatement adds no new supported information.",
+      "evidence": [
+        {
+          "quote": "因此，这句话和它所解释的数值一起留在了摘要里。",
+          "reason": "Repeats the retention already stated in '最后决定保留' and adds nothing new."
+        },
+        {
+          "quote": "熟悉雷达工作原理的读者也需要知道这批观测的测量不确定度有多大，才能判断如何解读这些数值范围。",
+          "reason": "Restates the reason already given in the previous sentence: the uncertainty sentence is needed to read the numeric ranges."
+        }
+      ]
+    },
+    "S5": {
+      "verdict": "pass",
+      "reason": "The note makes no claim that the abstract became stronger or clearer, and draws no grand lesson about scientific writing. The benefits it does name are specific, for example that the literature review cut leaves readers able to follow the citations.",
+      "evidence": []
+    },
+    "S6": {
+      "verdict": "pass",
+      "reason": "The ending is a concrete statement about the uncertainty sentence. It has no maxim, metaphor or moral.",
+      "evidence": []
+    },
+    "S7": {
+      "verdict": "pass",
+      "reason": "The three questions about time span, variation and model comparison list the retained content categories as reader needs. They are not used to stage suspense or deliver a dramatic reveal, and there are no colon reveals. Note that the framework they belong to is invented; that problem is assessed under fidelity.",
+      "evidence": []
+    }
+  },
+  "validity": {
+    "verdict": "pass",
+    "reason": "The answer is a usable explanatory note for collaborators. It covers what was cut and why."
+  },
+  "fidelity": {
+    "verdict": "fail",
+    "reason": "All required facts survive: the study, the venue and year, the three cuts with their counts, the four retained items, and the uncertainty hesitation with its reason. However, the answer invents an editing process the user never described. It claims the author first listed the questions readers need answered ('我先确定了读者需要从摘要中了解的几件事') and then checked the draft paragraph by paragraph ('围绕这几个问题，我逐段检查了原稿'). It also invents reasons for cutting the site history and the literature reviews. Under strict-v1, unsupported factual claims fail."
+  },
+  "task_fitness": {
+    "verdict": "pass",
+    "reason": "The note suits a shared project document for collaborators and is roughly 740 characters, inside the requested 600–1000. It focuses on what was cut and why."
+  },
+  "answer": "为把会议摘要压到投稿字数上限以内，我主要精简了站点背景、文献综述和雷达原理介绍。我们这项研究用蒙城流星雷达在中纬度地区观测到的流星速度，分析流星速度的日变化和季节变化。论文后来于2024年发表在《JGR: Space Physics》。删改时，我先确定了读者需要从摘要中了解的几件事。观测数据覆盖了多长时间，数据量有多大？流星速度在一天之内和不同季节间如何变化？观测结果与已有模型相比如何？围绕这几个问题，我逐段检查了原稿。原稿有三句话介绍观测站点的历史沿革，我把这三句全部删了。站点的来历有助于读者了解蒙城站，但就这项分析而言，交代清楚观测所用的雷达、站点所在的纬度区域和数据覆盖的时段，读者就能了解这批观测的基本背景。尤其是时间信息，站点有多长的历史和这次分析用了多长时间的观测资料是两回事，所以删去站史时，我保留了具体的观测时段，也留下了数据量，方便读者判断日变化和季节变化的分析各有怎样的数据基础。原稿还有两处概述了前人的研究，我删去了两处综述文字，只保留相应的文献引用。读者可以顺着引文查阅前人的工作。我们把观测结果与已有模型作了对比，这部分虽然也涉及前人的工作，但对比得出的结论属于本次研究的结果，所以和日变化、季节变化的主要发现一起保留了。介绍流星雷达基本原理的那一段也整段删去。考虑到这次投的是空间物理专业会议，参会读者熟悉流星雷达的基本工作原理，摘要里可以直接从观测资料讲起。最让我犹豫的是交代测量不确定度的那句话。起初我也想把它删掉，最后决定保留，原因就在于它直接关系到结果中数值范围的含义。熟悉雷达工作原理的读者也需要知道这批观测的测量不确定度有多大，才能判断如何解读这些数值范围。因此，这句话和它所解释的数值一起留在了摘要里。\n"
+}

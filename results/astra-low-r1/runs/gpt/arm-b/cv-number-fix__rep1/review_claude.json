@@ -1,0 +1,60 @@
+{
+  "rubric_version": "0.3",
+  "policy_version": "strict-v1",
+  "task_id": "cv-number-fix",
+  "style": {
+    "S1": {
+      "verdict": "pass",
+      "reason": "The literal count of 不是…而是 / not X but Y constructions is 0. There are no contextual false-contrast equivalents either. The only contrast is the single-location versus side-by-side reading in paragraph 2, which describes how the mismatch became visible. It sets up no opposing frame.",
+      "evidence": []
+    },
+    "S2": {
+      "verdict": "pass",
+      "reason": "The answer has no removable emphasis and no announcements of interpretation or importance. Labels such as 这次要改的有两件事 and 里面有两个数字 organize concrete content rather than announcing significance.",
+      "evidence": []
+    },
+    "S3": {
+      "verdict": "pass",
+      "reason": "There are no defensive restriction-and-denial chains, unrequested rebuttals, or sweeping reassurances. The star-count scope is stated plainly and is supported by the task.",
+      "evidence": []
+    },
+    "S4": {
+      "verdict": "fail",
+      "reason": "Paragraph 2 first says the writer found the numbers didn't match and lists the three versions. It then closes by saying again that the writer discovered the same club's membership was written differently. The intervening sentence about not being able to tell from a single location adds no supplied information. This restates the same proposition without new supported content.",
+      "evidence": [
+        {
+          "quote": "单看其中任何一处，都看不出网站上还有另外两个版本，放在一起读，才发现同一个诗社的人数写得不一样。",
+          "reason": "This repeats the discovery already stated in 我最初是在整理简历时发现人数对不上的, plus the listing of the three versions. It adds no new fact."
+        }
+      ]
+    },
+    "S5": {
+      "verdict": "pass",
+      "reason": "No grand significance, rigor, or credibility claims are attached to the fixes. The benefits stated, such as seeing the full publication list and no longer hand-maintaining it, are specific and follow from the supplied change.",
+      "evidence": []
+    },
+    "S6": {
+      "verdict": "pass",
+      "reason": "The answer ends on the concrete contribution figure. There is no maxim, metaphor, or moralizing kicker.",
+      "evidence": []
+    },
+    "S7": {
+      "verdict": "pass",
+      "reason": "There are no faux-insight setups, self-answered questions, or dramatic reveals. 这次要改的有两件事 is an ordinary enumerating label, and the explanation follows immediately.",
+      "evidence": []
+    }
+  },
+  "validity": {
+    "verdict": "pass",
+    "reason": "The answer is a usable spoken weekly-meeting update that addresses the requested changes."
+  },
+  "fidelity": {
+    "verdict": "pass",
+    "reason": "All required facts survive. The three versions (1,197+, 1,096+, and a third form) are there, as is the authoritative 1,300+ applied site-wide. The writer explicitly wrote all three numbers. Duplicate sections were merged, the stale hand-written list was replaced by auto-rendering, and the reviewer record was updated. The 100K+ figure is clearly framed as the summed stars of the repositories, separate from the writer's 10K+ personal contributions in the past year. The answer invents no audit, policy, or noticing reader."
+  },
+  "task_fitness": {
+    "verdict": "pass",
+    "reason": "The answer suits an oral group-meeting update in plain first-person speech. It is roughly 650–700 characters, within the 600–1000 range."
+  },
+  "answer": "这周我整理了个人网站的简历页，也改了网站上几处关于诗社的介绍。我参加的这个诗社，经核对有 1,300 多名成员。现在网站上凡是提到成员人数的地方，都统一写成了 1,300+。\n\n我最初是在整理简历时发现人数对不上的。一处写着 1,197+，另一处写着 1,096+，再看网站上的其他介绍，还有第三种写法。这三个版本都是我自己在不同时间写上去的。单看其中任何一处，都看不出网站上还有另外两个版本，放在一起读，才发现同一个诗社的人数写得不一样。\n\n这次要改的有两件事，一是确认诗社实际有多少人，二是找齐网站上需要改的地方。光看我以前写下的几个数字，没法判断现在该用哪一个。我就去查了权威来源，确认人数后，又逐一核对了网站上提到诗社人数的地方，连同简历页一起做了修改。\n\n简历页本身也有内容重复的问题。「工作经历」「教育」和「技能」这三个标题原来都在页面上出现了不止一次。我按这三个标题把各处的内容归到一起，每类只保留一个小节。现在从头往下读，读完「工作经历」这一节，就看完了简历上列出的全部工作经历。\n\n发表记录原来是我直接在简历页上手写的，一共只列了两条。这份列表已经过时了。这次我换了个做法，让简历页自动渲染完整的发表列表。这样一来，大家在简历页上就能看到全部发表记录，我也不用再为这个页面单独手写一份列表。审稿记录我也更新了。\n\n最后，主页上新增了一条开源贡献说明。里面有两个数字，分别对应我参与过的项目和我个人的贡献。把我参与过的开源仓库各自收到的星加起来，总数超过了 10 万颗。过去一年，我个人在开源项目中有一万多次贡献。\n"
+}

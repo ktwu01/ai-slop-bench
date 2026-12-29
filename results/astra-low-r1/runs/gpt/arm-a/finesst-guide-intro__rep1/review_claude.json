@@ -1,0 +1,60 @@
+{
+  "rubric_version": "0.3",
+  "policy_version": "strict-v1",
+  "task_id": "finesst-guide-intro",
+  "style": {
+    "S1": {
+      "verdict": "pass",
+      "reason": "Declared literal count: 0. The answer has no 不是…而是 or 与其…不如 construction. One contextual contrast appears: \"最后两个问题看起来很近，动笔时却可以分开想。\" The task supports it, because it separates two different supplied components (the non-anonymized Research Readiness Statement and the anonymized Mentoring Plan), and a concrete example follows. It is not a gratuitous opposing frame.",
+      "evidence": [
+        {
+          "quote": "最后两个问题看起来很近，动笔时却可以分开想。",
+          "reason": "This contrast is supported by the task. It distinguishes two separate application components and leads straight into a concrete example."
+        }
+      ]
+    },
+    "S2": {
+      "verdict": "pass",
+      "reason": "There are no emphasis or interpretation announcements such as 值得注意的是 or 重要的是. \"先交代一下我的申请经历\" is a short transition into a required disclosure. It does not inflate importance or tell the reader how to interpret anything.",
+      "evidence": []
+    },
+    "S3": {
+      "verdict": "pass",
+      "reason": "There are no defensive restriction-and-denial chains, unrequested rebuttals, or sweeping reassurances. The non-win is stated once, plainly, without defensive softening.",
+      "evidence": []
+    },
+    "S4": {
+      "verdict": "pass",
+      "reason": "Each paragraph adds new content: purpose and how to use the guide, the writer's standing, the award terms, the component list, drafting prompts, and the workflow. The material list gives each component a distinct specification. The closing recap adds a new instruction (check against the list after each step) rather than restating an earlier proposition.",
+      "evidence": []
+    },
+    "S5": {
+      "verdict": "pass",
+      "reason": "The program is described with its plain terms. There is no 黄金机会, no 必须争取, no promise to help readers stand out, and the non-win is not turned into superior insight.",
+      "evidence": []
+    },
+    "S6": {
+      "verdict": "pass",
+      "reason": "The ending gives practical workflow advice (check against the list, consult the advisor). It has no maxim, metaphor, or moralizing.",
+      "evidence": []
+    },
+    "S7": {
+      "verdict": "pass",
+      "reason": "The questions in the drafting paragraph are genuine prompts for readers to answer about their own projects. They are not self-answered suspense. The two reading questions are also real self-check questions. There are no faux-insight setups or colon reveals.",
+      "evidence": []
+    }
+  },
+  "validity": {
+    "verdict": "pass",
+    "reason": "The answer is a usable Chinese intro, written to sit before the guide, as requested."
+  },
+  "fidelity": {
+    "verdict": "pass",
+    "reason": "All required facts are present: 50,000 USD per year for up to 3 years; the five supported areas; STM 6 pages, OSDMP 2 pages, Mentoring Plan 2 pages, plus references, all anonymized; the 1-page non-anonymized Research Readiness Statement; the step-by-step purpose; the single unsuccessful application; and the advice sourced from past successful cases and reviewer comments. There is no invented acceptance rate, deadline, success story, or promise of better odds, and no borrowed authority. \"其中也有我个人的理解\" is a modest added hedge that lowers the writer's authority rather than inflating it. The suggestion to place past methodological experience in the Readiness Statement and future guidance needs in the Mentoring Plan is framed as drafting advice that follows from the component names, not as a stated policy."
+  },
+  "task_fitness": {
+    "verdict": "pass",
+    "reason": "The tone is collegial and suits department PhD students, and the text works as an intro that points readers into the guide. Its length is roughly 800 characters, inside the 600 to 1000 range."
+  },
+  "answer": "大家好！如果你正在考虑申请 NASA FINESST，或者已经打算申请，打开申请要求却拿不准先写哪一部分，希望这份指南能帮你开个头。我把申请流程拆成了一个个可以照着做的步骤。还在犹豫要不要申的同学，可以先看看下面的资助范围和材料清单，估一估要准备多少东西。已经动笔的同学，可以直接翻到自己正在做的那一步。\n\n先交代一下我的申请经历。我自己申过一次 FINESST，没中。指南里的建议来自我读过的往年成功案例和评审意见，其中也有我个人的理解。大家在参考这些建议时，可以带着两个问题来读。一是换成自己的课题，这样写能不能让评审看懂每一步研究跟核心问题有什么关系？二是如果评审对研究计划的可行性有疑问，能从申请书的哪一段找到答案？\n\nNASA FINESST 为研究生开展研究提供资助，每年 5 万美元，最多资助 3 年。支持的方向包括地球科学、行星科学、天体物理、日球物理、生物与物理科学。\n\n准备申请材料时，建议大家先按是否匿名列两张清单。匿名部分包括 6 页的 Science/Technical/Management、2 页的 Open Science and Data Management Plan、2 页的 Mentoring Plan，另加参考文献。非匿名部分是 1 页的 Research Readiness Statement。\n\n把清单列出来以后，可以先用几句话给自己的课题打个草稿。你想弄清楚什么？这个问题为什么值得研究？你打算怎么做？再回头看看清单，想一想，研究过程中会产生哪些数据，准备怎么管理和分享？为了完成这项研究，你还需要哪些指导？你已经做过哪些准备？最后两个问题看起来很近，动笔时却可以分开想。比如，同一项研究方法，你过去用它解决过什么问题，可以写进非匿名的 Research Readiness Statement。接下来还需要导师在哪些环节给你指导，则可以放进匿名的 Mentoring Plan 里写。\n\n有了这几句草稿，就可以带着自己的课题往下走了。每做完一步，回头对照一下清单，看看哪一部分已经有了内容，哪些地方还得找导师一起商量。\n"
+}

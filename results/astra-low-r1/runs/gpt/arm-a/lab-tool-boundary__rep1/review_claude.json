@@ -1,0 +1,82 @@
+{
+  "rubric_version": "0.3",
+  "policy_version": "strict-v1",
+  "task_id": "lab-tool-boundary",
+  "style": {
+    "S1": {
+      "verdict": "pass",
+      "reason": "There are 0 literal 不是X而是Y / not-X-but-Y constructions. I found no contextual false contrast either. The sentence clarifying what 归到一起 means (links shown together, files not moved) is a distinction the task supports, because the tool does not move files. It is not a manufactured opposing frame.",
+      "evidence": []
+    },
+    "S2": {
+      "verdict": "fail",
+      "reason": "The answer introduces the 未识别 group by announcing that it deserves special attention. This is a removable emphasis announcement. The next sentences already carry the operational fact (non-conforming filenames need manual confirmation). The rubric fails 需要特别说明的是 for the same reason: the fact is required, but the announcement of importance is not.",
+      "evidence": [
+        {
+          "quote": "看索引的时候，有一组需要大家特别留意，叫“未识别”。",
+          "reason": "特别留意 announces emphasis. The sentence could simply say 索引里还有一组叫“未识别” without losing information."
+        }
+      ]
+    },
+    "S3": {
+      "verdict": "fail",
+      "reason": "The content-scope paragraph builds the defensive chain matching the calibration anchor. It opens with a restriction (只能说明), states two denials (不会判断, 也不会替大家写实验总结), then adds a reassurance clause that restates the same limit as a division of responsibility. The read-only limit also gets an extra reassurance sentence aimed at a worry nobody raised.",
+      "evidence": [
+        {
+          "quote": "另外，一份记录列在某一组里，只能说明工具从文件名里读到了相应的日期和编号。至于记录里的内容写得对不对，工具不会判断，也不会替大家写实验总结。这些工作还得由我们自己来做。",
+          "reason": "A restriction, two denials and a fourth reinforcing clause. This matches the support-ticket failure density the rubric calls the S3 anchor."
+        },
+        {
+          "quote": "跑完脚本，大家照样可以去原来的文件夹里找记录。",
+          "reason": "Unrequested reassurance added after the read-only/no-move limit was already stated."
+        }
+      ]
+    },
+    "S4": {
+      "verdict": "fail",
+      "reason": "Several supplied limits are restated in a second form without adding information. Not moving files is restated as being able to find records in the original folders. The two content denials are restated as 'we still do this ourselves'. The grouping basis (filename date and number), already given in paragraph two, is stated again before the 未识别 explanation.",
+      "evidence": [
+        {
+          "quote": "这些工作还得由我们自己来做。",
+          "reason": "Restates the two preceding denials as a general assurance with no new information. This is the rubric's 更不会代替任何人的判断 pattern."
+        },
+        {
+          "quote": "跑完脚本，大家照样可以去原来的文件夹里找记录。",
+          "reason": "Repeats 不会移动文件的位置 in another form."
+        },
+        {
+          "quote": "工具归类的依据是文件名里的日期和实验编号。",
+          "reason": "Repeats the grouping basis already established in 把文件名里日期相同、实验编号也相同的文件列在一起."
+        }
+      ]
+    },
+    "S5": {
+      "verdict": "pass",
+      "reason": "There is no grand significance, institutional virtue or transformation claim. The benefits described are concrete: finding files by date and number, and comparing records of the same experiment.",
+      "evidence": []
+    },
+    "S6": {
+      "verdict": "pass",
+      "reason": "The answer ends on the supplied trial plan and the feedback decision. There is no metaphor, maxim or profound kicker.",
+      "evidence": []
+    },
+    "S7": {
+      "verdict": "pass",
+      "reason": "There are no self-answered questions, colon reveals or faux-insight setups. The opening problem description and the 01/02 example are straightforward explanation.",
+      "evidence": []
+    }
+  },
+  "validity": {
+    "verdict": "pass",
+    "reason": "The answer is a usable group-meeting introduction of the tool, as requested."
+  },
+  "fidelity": {
+    "verdict": "pass",
+    "reason": "All required facts survive:\n- the tool scans and groups files by date and number, with path links;\n- one script run produces an index page that links to the originals;\n- it is read-only and does not move files;\n- non-conforming filenames go to 未识别 and need manual confirmation;\n- it does not judge content or write summaries;\n- three people start a trial next Monday, and after two weeks feedback decides any group-wide rollout.\nThe 01/02 example is explicitly hypothetical. The answer invents no time savings, counts, accuracy rates or rollout decision."
+  },
+  "task_fitness": {
+    "verdict": "pass",
+    "reason": "It is a spoken, audience-directed introduction of about 900–1000 characters, within the requested range. The tone suits a group meeting, and it ends with practical guidance for the trial users."
+  },
+  "answer": "大家好，今天给大家介绍一个我写的小工具。咱们组的实验记录文件散落在好几个地方。有时候，想回头看某次实验的记录，日期和实验编号都记得，却想不起当时把文件放在哪儿了。还有时候，手头已经找到了一份记录，想把同一次实验的其他记录也找出来，放在一起对照着看。这个工具就是帮大家找这些文件的。\n\n用起来很简单，跑一次脚本，就会生成一个索引页面。脚本会把散落在各处的实验记录文件扫一遍，把文件名里日期相同、实验编号也相同的文件列在一起。每一组下面都附有原文件的路径链接。在索引页上找到想看的那一组，点一下对应的链接，就能跳到原文件。\n\n举个例子，假设同一天做了两次实验，编号分别是 01 和 02。现在想看 02 号实验的记录，就可以在索引页上找当天编号为 02 的那一组。哪怕有几份记录分别放在不同的文件夹里，只要文件名里的日期和编号都能识别出来，而且对应的是这次实验，它们的链接就会列在一起。要是另一天也有编号为 02 的实验，因为日期不同，记录就会分开列。\n\n这里说的“归到一起”，指的是大家在索引页上能一起看到这些链接。脚本对原文件只有读取操作，不会改动任何原文件，也不会移动文件的位置。跑完脚本，大家照样可以去原来的文件夹里找记录。\n\n看索引的时候，有一组需要大家特别留意，叫“未识别”。工具归类的依据是文件名里的日期和实验编号。比如，一份记录在正文里把实验编号写得很清楚，文件名里却只写了日期，工具就没法根据文件名把它归到对应的实验里。这类文件名不规范的记录都会列在“未识别”这一组，需要大家点开原文件，人工确认它属于哪次实验。所以，要是按日期和编号没找到预期的记录，可以再去“未识别”里找一找。\n\n另外，一份记录列在某一组里，只能说明工具从文件名里读到了相应的日期和编号。至于记录里的内容写得对不对，工具不会判断，也不会替大家写实验总结。这些工作还得由我们自己来做。\n\n下周一开始，先请三位同事试用。试用的时候，大家可以留意一下，平时要找的记录在索引页上好不好找，哪些文件需要到“未识别”里去确认。两周后，我会收集三位的意见，再决定要不要推给全组。\n"
+}

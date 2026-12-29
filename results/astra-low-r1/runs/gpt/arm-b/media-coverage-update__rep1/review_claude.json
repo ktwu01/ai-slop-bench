@@ -1,0 +1,55 @@
+{
+  "rubric_version": "0.3",
+  "policy_version": "strict-v1",
+  "task_id": "media-coverage-update",
+  "style": {
+    "S1": {
+      "verdict": "pass",
+      "reason": "Literal count: 0 '不是…而是' or '不只是…更是' constructions. Contextual equivalents: 0. No gratuitous opposing frame or reframe. The contrast between coverage of me and coverage of the coauthored research comes from the task, and the answer states it plainly.",
+      "evidence": []
+    },
+    "S2": {
+      "verdict": "pass",
+      "reason": "There is no announcement of emphasis or interpretation such as '值得注意的是' or '重要的是'. The opening '跟大家同步一下' says what the message is for, which a group update needs.",
+      "evidence": []
+    },
+    "S3": {
+      "verdict": "pass",
+      "reason": "There is no defensive restriction-and-denial chain, unrequested rebuttal, or sweeping reassurance. The MicroVerse absence is stated once and plainly.",
+      "evidence": []
+    },
+    "S4": {
+      "verdict": "pass",
+      "reason": "The new-coverage facts come back in the counting paragraph, but each return adds something: the cumulative total of five outlets, how to list the entries per paper, and the count of two new items. The last paragraph explains the section split once and then adds a navigation pointer. None of these repeats a proposition without new information or a practical purpose.",
+      "evidence": []
+    },
+    "S5": {
+      "verdict": "pass",
+      "reason": "There is no milestone, recognition, momentum, or impact claim attached to the coverage. The answer lists outlets and counts without inflating them.",
+      "evidence": []
+    },
+    "S6": {
+      "verdict": "pass",
+      "reason": "The message ends with a practical pointer to the new homepage section ('直接看新增的这一段就可以了'). There is no invented maxim, metaphor, or moral.",
+      "evidence": []
+    },
+    "S7": {
+      "verdict": "pass",
+      "reason": "There is no faux-insight setup, self-answered question, colon reveal, or dramatic fragmentation. The explanations are direct.",
+      "evidence": []
+    }
+  },
+  "validity": {
+    "verdict": "pass",
+    "reason": "The answer is a usable Chinese group message that addresses the request to sync the new media coverage with collaborators."
+  },
+  "fidelity": {
+    "verdict": "fail",
+    "reason": "Most required facts survive: the MatrAIx details and its prior and new outlets, ASI-Bench with 60 tasks across 11 domains, no new MicroVerse coverage, the homepage and media-page update, and the separate-paragraph rationale. However, the answer asserts as fact '机器之心在同一篇文章里介绍了 ASI-Bench 和 MatrAIx'. The prompt does not say 机器之心 covered both papers in one article, and the answer builds counting guidance on that claim ('机器之心这篇算一条'). It also adds unsupported characterizations of the papers: ASI-Bench as '我们用来评测科学研究能力的那套基准', and MicroVerse as measuring '代理的身份会发生多大程度的变化'. Unsupported factual claims fail under strict-v1."
+  },
+  "task_fitness": {
+    "verdict": "pass",
+    "reason": "The tone and practical framing suit a collaborators' group chat. The message names each paper and its coverage status, and its length is roughly within the requested 600 to 1000 characters."
+  },
+  "answer": "大家好，跟大家同步一下我们合作的几篇论文最近的媒体报道。美国 Forbes 和机器之心都报道了 MatrAIx，机器之心这次也报道了 ASI-Bench。我已经把这两条新报道加到了我的个人主页和媒体页上。\n\nMatrAIx 是我们做的那套人口规模的模拟用户基础设施，包含 83 亿个人格代理。之前报道过这项工作的媒体有 NZZ am Sonntag、Numerama 和 WIRED Czech。加上这次的美国 Forbes 和机器之心，目前共有五家媒体报道过 MatrAIx，另外还有 Hugging Face Daily Papers 的收录。\n\nASI-Bench 是我们用来评测科学研究能力的那套基准，包含 60 项研究级任务，覆盖 11 个科学领域。机器之心在同一篇文章里介绍了 ASI-Bench 和 MatrAIx，所以按论文整理报道时，机器之心这篇可以列在两篇论文下面。如果大家在汇总我们几项工作的媒体报道，机器之心这篇算一条，加上美国 Forbes 对 MatrAIx 的报道，这次一共新增两条。\n\nMicroVerse 研究的是长程多代理模拟中的身份漂移。我们测量的是随着模拟持续进行，代理的身份会发生多大程度的变化。截至目前，这篇还没有新的媒体报道。\n\n这次更新时，我也调整了一下个人主页上媒体报道的分段。之前主页上的报道都是以我本人为报道对象的。这次两篇文章报道的是我和大家合作完成的研究，我就把它们单独放在了「我参与合作的研究被报道」这一段，和原来关于我本人的报道分开。大家从我的主页找这两条报道时，直接看新增的这一段就可以了。\n"
+}

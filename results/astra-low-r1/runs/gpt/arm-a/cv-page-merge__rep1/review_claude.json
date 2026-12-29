@@ -1,0 +1,70 @@
+{
+  "rubric_version": "0.3",
+  "policy_version": "strict-v1",
+  "task_id": "cv-page-merge",
+  "style": {
+    "S1": {
+      "verdict": "fail",
+      "reason": "Literal count of the declared pattern (不是X而是Y and similar): 0. There is one contextual equivalent. The answer sets up an opposition: duplicated sections are 'more' and the publication list is 'less'. That opposition is only a framing device for moving to the next change. The task gives no relation between the two changes.",
+      "evidence": [
+        {
+          "quote": "跟这三个小节正好相反，简历页上列出来的论文比实际发表的少了不少。",
+          "reason": "This is a gratuitous opposing frame. It joins two unrelated changes by casting one as the reverse of the other, instead of simply reporting the publication-list change."
+        }
+      ]
+    },
+    "S2": {
+      "verdict": "fail",
+      "reason": "The answer announces that an observation is interesting before stating it. The announcement can be removed and adds nothing.",
+      "evidence": [
+        {
+          "quote": "这次整理下来，挺有意思的一点是，",
+          "reason": "This is a removable interpretation announcement. It flags the next sentence as noteworthy instead of just stating the content."
+        }
+      ]
+    },
+    "S3": {
+      "verdict": "pass",
+      "reason": "There are no defensive restriction-and-denial chains, unrequested rebuttals, or sweeping reassurances. The sentence about forgetting an update describes the problem with the hand-written list. It does not defend against a critic.",
+      "evidence": []
+    },
+    "S4": {
+      "verdict": "pass",
+      "reason": "The merge is described once with an added detail (one place to edit in future). The closing analysis paragraph partly restates earlier facts, but it does so to build its comparison, which is judged under S7. The five reviewer-invitation venues are distinct additions.",
+      "evidence": []
+    },
+    "S5": {
+      "verdict": "pass",
+      "reason": "The stated benefits are specific and come from the supplied mechanism: 'one less thing that is easy to forget' and not having to maintain paper info in two places. The answer makes no grand claim about rigor, maintainability as an identity, or self-maintenance.",
+      "evidence": []
+    },
+    "S6": {
+      "verdict": "pass",
+      "reason": "The entry ends with a plain factual sentence about the reviewer-record update. There is no maxim, metaphor, or moralizing finale.",
+      "evidence": []
+    },
+    "S7": {
+      "verdict": "fail",
+      "reason": "The answer stages an insight the source does not supply. It claims that both the extra sections and the missing papers come from 'writing the same thing twice', then explains this as a reveal. The concrete explanation (the hand-written list went stale) had already been given, so this paragraph replaces plain reporting with manufactured insight.",
+      "evidence": [
+        {
+          "quote": "同一页上，多出来的和少了的内容都跟我把同样的东西写了两遍有关。",
+          "reason": "This is a faux-insight setup that unifies the two changes into an overlooked pattern. The source never supplies this connection."
+        }
+      ]
+    }
+  },
+  "validity": {
+    "verdict": "pass",
+    "reason": "The answer is a usable blog changelog entry that covers the requested CV-page update."
+  },
+  "fidelity": {
+    "verdict": "pass",
+    "reason": "All required facts are present: the three sections each appeared twice and were merged; the stale two-item hand-written list was replaced by the auto-rendered list, with MicroVerse, MatrAIx, ASI-Bench, ESM-bench and ResearchClawBench named; the reviewer record adds TNNLS, CSUR, TOSN, COLM-W and ACM AgentSkills; the list reads the publications directory, so new papers appear automatically. The cause is stated as the writer's own: each of the two redesigns added the sections and the writer never noticed. The answer does not blame tooling, invent a reader who noticed, state a duration, or claim the page is now error-free. Minor inferences, such as headings keeping their original titles, do not contradict the source."
+  },
+  "task_fitness": {
+    "verdict": "pass",
+    "reason": "It is written in the first person, in Chinese, as a blog changelog entry. Its length is roughly within the 600–1000 character range, and it suits a blog-reader audience."
+  },
+  "answer": "整理了一下个人网站的简历页\n\n这次整理简历页，才发现我把自己的工作经历写了两遍。再往下看，「教育」和「技能」也各有两份。前后两次给网站改版，我每次都在简历页加了一遍这三个小节，之后一直没发现它们在同一页上出现了两次。\n\n这回我把两份「工作经历」合在了一起，「教育」和「技能」也分别做了合并。三个小节还各自保留着原来的标题，只是现在从头读到尾，每个标题都只会碰到一次。以后要改哪段工作经历，或者更新一下技能，改一处就够了。\n\n跟这三个小节正好相反，简历页上列出来的论文比实际发表的少了不少。原来的发表列表是我直接写在页面里的，总共只有两条。后来有了新的论文，这份手写的列表却一直停在那两条，早就过期了。\n\n这次我把手写的两条换成了自动渲染的完整发表列表。现在打开简历页，就能在列表里看到 MicroVerse、MatrAIx、ASI-Bench、ESM-bench、ResearchClawBench 等工作。\n\n之所以连列表的生成方式也一起改了，是因为手写的列表有个麻烦。要是沿用原来的写法，这次把缺的论文一篇篇补齐，等下一篇发表时，我还是得记着回来改简历页。只要漏掉一次，页面上就又少了一篇。\n\n现在简历页直接从网站的 publications 目录读取论文信息，再根据目录里的内容生成发表列表。以后有了新论文，我只要把它加到 publications 目录里，它就会自动出现在简历页上。对我来说，少了一件容易忘的事，也省去了在两处维护同一份论文信息的麻烦。\n\n这次整理下来，挺有意思的一点是，同一页上，多出来的和少了的内容都跟我把同样的东西写了两遍有关。工作经历写了两遍，两份都显示在页面上，很容易看出重复。论文信息分开写在两个地方，简历上少了几篇，单看这一页却看不出来。\n\n最后，我也更新了简历页上的审稿记录，把来自 TNNLS、CSUR、TOSN、COLM-W 和 ACM AgentSkills 的审稿邀请补了进去。\n"
+}

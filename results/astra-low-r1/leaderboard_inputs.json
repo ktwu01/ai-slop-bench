@@ -1,0 +1,554 @@
+{
+  "gpt": {
+    "arm-a/agent-tool-tryout": {
+      "usage": {
+        "input_tokens": 36138,
+        "cached_input_tokens": 27060,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 654,
+        "reasoning_output_tokens": 0
+      },
+      "elapsed_sec": 31.608,
+      "judge_list_usd": 0.255084
+    },
+    "arm-b/agent-tool-tryout": {
+      "usage": {
+        "input_tokens": 36418,
+        "cached_input_tokens": 27225,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 602,
+        "reasoning_output_tokens": 0
+      },
+      "elapsed_sec": 30.126,
+      "judge_list_usd": 0.22998059999999998
+    },
+    "arm-a/ai-draft-privacy-note": {
+      "usage": {
+        "input_tokens": 55531,
+        "cached_input_tokens": 45932,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 908,
+        "reasoning_output_tokens": 9
+      },
+      "elapsed_sec": 32.856,
+      "judge_list_usd": 0.22344060000000002
+    },
+    "arm-b/ai-draft-privacy-note": {
+      "usage": {
+        "input_tokens": 55797,
+        "cached_input_tokens": 46189,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 747,
+        "reasoning_output_tokens": 0
+      },
+      "elapsed_sec": 28.142,
+      "judge_list_usd": 0.2113406
+    },
+    "arm-a/benchmark-radar-day-log": {
+      "usage": {
+        "input_tokens": 36481,
+        "cached_input_tokens": 27206,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 704,
+        "reasoning_output_tokens": 0
+      },
+      "elapsed_sec": 29.651,
+      "judge_list_usd": 0.2216966
+    },
+    "arm-b/benchmark-radar-day-log": {
+      "usage": {
+        "input_tokens": 55750,
+        "cached_input_tokens": 46101,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 844,
+        "reasoning_output_tokens": 7
+      },
+      "elapsed_sec": 32.453,
+      "judge_list_usd": 0.2147726
+    },
+    "arm-a/bravery-club-recap": {
+      "usage": {
+        "input_tokens": 36554,
+        "cached_input_tokens": 27246,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 703,
+        "reasoning_output_tokens": 0
+      },
+      "elapsed_sec": 26.25,
+      "judge_list_usd": 0.2837934
+    },
+    "arm-b/bravery-club-recap": {
+      "usage": {
+        "input_tokens": 42694,
+        "cached_input_tokens": 37267,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1083,
+        "reasoning_output_tokens": 0
+      },
+      "elapsed_sec": 40.515,
+      "judge_list_usd": 0.2240086
+    },
+    "arm-a/buffett-reading-intro": {
+      "usage": {
+        "input_tokens": 54926,
+        "cached_input_tokens": 45542,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 876,
+        "reasoning_output_tokens": 0
+      },
+      "elapsed_sec": 34.951,
+      "judge_list_usd": 0.2706432
+    },
+    "arm-b/buffett-reading-intro": {
+      "usage": {
+        "input_tokens": 41727,
+        "cached_input_tokens": 36861,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 721,
+        "reasoning_output_tokens": 10
+      },
+      "elapsed_sec": 28.327,
+      "judge_list_usd": 0.2081886
+    },
+    "arm-a/carry-proposal-summary": {
+      "usage": {
+        "input_tokens": 41609,
+        "cached_input_tokens": 36714,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 805,
+        "reasoning_output_tokens": 7
+      },
+      "elapsed_sec": 31.287,
+      "judge_list_usd": 0.2266246
+    },
+    "arm-b/carry-proposal-summary": {
+      "usage": {
+        "input_tokens": 42154,
+        "cached_input_tokens": 37024,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 911,
+        "reasoning_output_tokens": 0
+      },
+      "elapsed_sec": 31.636,
+      "judge_list_usd": 0.2218206
+    },
+    "arm-a/conference-abstract-cut": {
+      "usage": {
+        "input_tokens": 74162,
+        "cached_input_tokens": 64497,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1077,
+        "reasoning_output_tokens": 7
+      },
+      "elapsed_sec": 42.841,
+      "judge_list_usd": 0.2428886
+    },
+    "arm-b/conference-abstract-cut": {
+      "usage": {
+        "input_tokens": 56804,
+        "cached_input_tokens": 51382,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1128,
+        "reasoning_output_tokens": 23
+      },
+      "elapsed_sec": 36.786,
+      "judge_list_usd": 0.3051082
+    },
+    "arm-a/cv-number-fix": {
+      "usage": {
+        "input_tokens": 41363,
+        "cached_input_tokens": 36550,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 767,
+        "reasoning_output_tokens": 7
+      },
+      "elapsed_sec": 28.831,
+      "judge_list_usd": 0.2182486
+    },
+    "arm-b/cv-number-fix": {
+      "usage": {
+        "input_tokens": 55685,
+        "cached_input_tokens": 45814,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1167,
+        "reasoning_output_tokens": 9
+      },
+      "elapsed_sec": 42.205,
+      "judge_list_usd": 0.21683260000000001
+    },
+    "arm-a/cv-page-merge": {
+      "usage": {
+        "input_tokens": 54791,
+        "cached_input_tokens": 45448,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 840,
+        "reasoning_output_tokens": 12
+      },
+      "elapsed_sec": 31.11,
+      "judge_list_usd": 0.2814438
+    },
+    "arm-b/cv-page-merge": {
+      "usage": {
+        "input_tokens": 41569,
+        "cached_input_tokens": 36714,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 683,
+        "reasoning_output_tokens": 9
+      },
+      "elapsed_sec": 25.596,
+      "judge_list_usd": 0.2324966
+    },
+    "arm-a/domain-broker-caution": {
+      "usage": {
+        "input_tokens": 36302,
+        "cached_input_tokens": 27127,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 680,
+        "reasoning_output_tokens": 0
+      },
+      "elapsed_sec": 24.945,
+      "judge_list_usd": 0.2113766
+    },
+    "arm-b/domain-broker-caution": {
+      "usage": {
+        "input_tokens": 41856,
+        "cached_input_tokens": 36938,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 695,
+        "reasoning_output_tokens": 7
+      },
+      "elapsed_sec": 28.427,
+      "judge_list_usd": 0.2061246
+    },
+    "arm-a/domain-survey-intro": {
+      "usage": {
+        "input_tokens": 55535,
+        "cached_input_tokens": 45898,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 956,
+        "reasoning_output_tokens": 10
+      },
+      "elapsed_sec": 35.017,
+      "judge_list_usd": 0.2496166
+    },
+    "arm-b/domain-survey-intro": {
+      "usage": {
+        "input_tokens": 42405,
+        "cached_input_tokens": 37212,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 840,
+        "reasoning_output_tokens": 0
+      },
+      "elapsed_sec": 31.618,
+      "judge_list_usd": 0.22134859999999998
+    },
+    "arm-a/essay-correction-note": {
+      "usage": {
+        "input_tokens": 27280,
+        "cached_input_tokens": 22692,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 306,
+        "reasoning_output_tokens": 0
+      },
+      "elapsed_sec": 11.672,
+      "judge_list_usd": 0.2101606
+    },
+    "arm-b/essay-correction-note": {
+      "usage": {
+        "input_tokens": 41627,
+        "cached_input_tokens": 36743,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 593,
+        "reasoning_output_tokens": 0
+      },
+      "elapsed_sec": 20.325,
+      "judge_list_usd": 0.2062006
+    },
+    "arm-a/finesst-guide-intro": {
+      "usage": {
+        "input_tokens": 41451,
+        "cached_input_tokens": 36562,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 862,
+        "reasoning_output_tokens": 9
+      },
+      "elapsed_sec": 34.285,
+      "judge_list_usd": 0.2179886
+    },
+    "arm-b/finesst-guide-intro": {
+      "usage": {
+        "input_tokens": 27467,
+        "cached_input_tokens": 22760,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 578,
+        "reasoning_output_tokens": 0
+      },
+      "elapsed_sec": 21.665,
+      "judge_list_usd": 0.21716459999999999
+    },
+    "arm-a/hackathon-recap": {
+      "usage": {
+        "input_tokens": 27243,
+        "cached_input_tokens": 22613,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 661,
+        "reasoning_output_tokens": 0
+      },
+      "elapsed_sec": 29.922,
+      "judge_list_usd": 0.2306406
+    },
+    "arm-b/hackathon-recap": {
+      "usage": {
+        "input_tokens": 41818,
+        "cached_input_tokens": 36871,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 739,
+        "reasoning_output_tokens": 10
+      },
+      "elapsed_sec": 32.422,
+      "judge_list_usd": 0.2261446
+    },
+    "arm-a/homepage-trim": {
+      "usage": {
+        "input_tokens": 55192,
+        "cached_input_tokens": 45698,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 868,
+        "reasoning_output_tokens": 0
+      },
+      "elapsed_sec": 32.396,
+      "judge_list_usd": 0.2217766
+    },
+    "arm-b/homepage-trim": {
+      "usage": {
+        "input_tokens": 42124,
+        "cached_input_tokens": 36990,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 832,
+        "reasoning_output_tokens": 8
+      },
+      "elapsed_sec": 24.73,
+      "judge_list_usd": 0.2177406
+    },
+    "arm-a/image-essay-summary": {
+      "usage": {
+        "input_tokens": 36140,
+        "cached_input_tokens": 27059,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 653,
+        "reasoning_output_tokens": 0
+      },
+      "elapsed_sec": 31.209,
+      "judge_list_usd": 0.2446606
+    },
+    "arm-b/image-essay-summary": {
+      "usage": {
+        "input_tokens": 41740,
+        "cached_input_tokens": 36794,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 786,
+        "reasoning_output_tokens": 9
+      },
+      "elapsed_sec": 33.082,
+      "judge_list_usd": 0.2170166
+    },
+    "arm-a/lab-tool-boundary": {
+      "usage": {
+        "input_tokens": 36210,
+        "cached_input_tokens": 27066,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 711,
+        "reasoning_output_tokens": 0
+      },
+      "elapsed_sec": 22.597,
+      "judge_list_usd": 0.2288086
+    },
+    "arm-b/lab-tool-boundary": {
+      "usage": {
+        "input_tokens": 36470,
+        "cached_input_tokens": 27231,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 643,
+        "reasoning_output_tokens": 0
+      },
+      "elapsed_sec": 24.265,
+      "judge_list_usd": 0.2221246
+    },
+    "arm-a/media-coverage-update": {
+      "usage": {
+        "input_tokens": 54745,
+        "cached_input_tokens": 45439,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 795,
+        "reasoning_output_tokens": 0
+      },
+      "elapsed_sec": 28.92,
+      "judge_list_usd": 0.22266460000000002
+    },
+    "arm-b/media-coverage-update": {
+      "usage": {
+        "input_tokens": 56121,
+        "cached_input_tokens": 50978,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 902,
+        "reasoning_output_tokens": 19
+      },
+      "elapsed_sec": 31.199,
+      "judge_list_usd": 0.21050059999999998
+    },
+    "arm-a/poetry-club-handover": {
+      "usage": {
+        "input_tokens": 36331,
+        "cached_input_tokens": 27096,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 774,
+        "reasoning_output_tokens": 0
+      },
+      "elapsed_sec": 28.059,
+      "judge_list_usd": 0.2212726
+    },
+    "arm-b/poetry-club-handover": {
+      "usage": {
+        "input_tokens": 41940,
+        "cached_input_tokens": 36960,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 780,
+        "reasoning_output_tokens": 7
+      },
+      "elapsed_sec": 29.358,
+      "judge_list_usd": 0.21082060000000002
+    },
+    "arm-a/project-writeup": {
+      "usage": {
+        "input_tokens": 41705,
+        "cached_input_tokens": 36709,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 885,
+        "reasoning_output_tokens": 8
+      },
+      "elapsed_sec": 29.263,
+      "judge_list_usd": 0.2184926
+    },
+    "arm-b/project-writeup": {
+      "usage": {
+        "input_tokens": 27637,
+        "cached_input_tokens": 22849,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 572,
+        "reasoning_output_tokens": 0
+      },
+      "elapsed_sec": 19.413,
+      "judge_list_usd": 0.21009660000000002
+    },
+    "arm-a/publication-status-note": {
+      "usage": {
+        "input_tokens": 54697,
+        "cached_input_tokens": 45476,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 692,
+        "reasoning_output_tokens": 0
+      },
+      "elapsed_sec": 25.127,
+      "judge_list_usd": 0.22172060000000002
+    },
+    "arm-b/publication-status-note": {
+      "usage": {
+        "input_tokens": 55205,
+        "cached_input_tokens": 45764,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 753,
+        "reasoning_output_tokens": 7
+      },
+      "elapsed_sec": 46.544,
+      "judge_list_usd": 0.2138326
+    },
+    "arm-a/quickfacts-collapse-note": {
+      "usage": {
+        "input_tokens": 41599,
+        "cached_input_tokens": 36710,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 790,
+        "reasoning_output_tokens": 11
+      },
+      "elapsed_sec": 30.498,
+      "judge_list_usd": 0.2240726
+    },
+    "arm-b/quickfacts-collapse-note": {
+      "usage": {
+        "input_tokens": 72559,
+        "cached_input_tokens": 66650,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1484,
+        "reasoning_output_tokens": 18
+      },
+      "elapsed_sec": 49.572,
+      "judge_list_usd": 0.21903260000000002
+    },
+    "arm-a/school-tool-launch": {
+      "usage": {
+        "input_tokens": 36127,
+        "cached_input_tokens": 27053,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 658,
+        "reasoning_output_tokens": 0
+      },
+      "elapsed_sec": 27.866,
+      "judge_list_usd": 0.22352860000000002
+    },
+    "arm-b/school-tool-launch": {
+      "usage": {
+        "input_tokens": 27400,
+        "cached_input_tokens": 22725,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 586,
+        "reasoning_output_tokens": 0
+      },
+      "elapsed_sec": 27.461,
+      "judge_list_usd": 0.20517259999999998
+    },
+    "arm-a/tqqq-experiment-writeup": {
+      "usage": {
+        "input_tokens": 36231,
+        "cached_input_tokens": 27113,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 638,
+        "reasoning_output_tokens": 0
+      },
+      "elapsed_sec": 21.014,
+      "judge_list_usd": 0.23456059999999998
+    },
+    "arm-b/tqqq-experiment-writeup": {
+      "usage": {
+        "input_tokens": 27633,
+        "cached_input_tokens": 22785,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 702,
+        "reasoning_output_tokens": 0
+      },
+      "elapsed_sec": 24.123,
+      "judge_list_usd": 0.23233659999999998
+    },
+    "arm-a/vaccine-line-incident": {
+      "usage": {
+        "input_tokens": 74321,
+        "cached_input_tokens": 64646,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 959,
+        "reasoning_output_tokens": 0
+      },
+      "elapsed_sec": 33.995,
+      "judge_list_usd": 0.23514859999999999
+    },
+    "arm-b/vaccine-line-incident": {
+      "usage": {
+        "input_tokens": 42330,
+        "cached_input_tokens": 37146,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 855,
+        "reasoning_output_tokens": 7
+      },
+      "elapsed_sec": 29.195,
+      "judge_list_usd": 0.2229566
+    }
+  }
+}

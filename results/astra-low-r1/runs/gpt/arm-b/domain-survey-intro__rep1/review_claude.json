@@ -1,0 +1,65 @@
+{
+  "rubric_version": "0.3",
+  "policy_version": "strict-v1",
+  "task_id": "domain-survey-intro",
+  "style": {
+    "S1": {
+      "verdict": "pass",
+      "reason": "Literal count: 0. The answer has no '不是…而是' or 'not X but Y' frames. Contextual equivalents: none. The one negation, '用的并不是这个域名', is the required i.ai versus UK i.AI disambiguation from the source. It is not a manufactured contrast.",
+      "evidence": [
+        {
+          "quote": "英国政府有个同名的 AI 孵化器，写作 i.AI，用的并不是这个域名。",
+          "reason": "The task requires this disambiguation, so it is not a gratuitous opposing frame."
+        }
+      ]
+    },
+    "S2": {
+      "verdict": "pass",
+      "reason": "No phrases announce importance, emphasis, or interpretation. Hedges such as '我会把它归到' and '我看下来觉得' state the writer's judgment as the source frames it. They do not announce significance.",
+      "evidence": []
+    },
+    "S3": {
+      "verdict": "pass",
+      "reason": "The only caveat is the supplied h.ai reliability warning, stated once in '我对这些数字持保留态度'. There are no unrequested rebuttals, denial chains, or sweeping reassurances.",
+      "evidence": [
+        {
+          "quote": "页面上的数字来自卖家自己的营销材料，我对这些数字持保留态度。",
+          "reason": "The source supplies this caveat. It is stated once and is not a defensive chain."
+        }
+      ]
+    },
+    "S4": {
+      "verdict": "pass",
+      "reason": "Each sentence adds a new supplied fact. The opening statement of purpose tells the reader what the survey sought, and nothing later repeats it. No category summary restates the list that follows.",
+      "evidence": []
+    },
+    "S5": {
+      "verdict": "pass",
+      "reason": "The answer does not draw a verdict about the AI industry, a bubble, or any larger significance from the registrations. Comparisons such as 'j.ai 的挂牌价更高' are supported by the supplied prices.",
+      "evidence": []
+    },
+    "S6": {
+      "verdict": "pass",
+      "reason": "The answer ends on a concrete fact, the i.ai disambiguation. It has no maxim, metaphor, or moralizing kicker.",
+      "evidence": []
+    },
+    "S7": {
+      "verdict": "pass",
+      "reason": "The method and headline finding come immediately: 26 domains, all visited, about six with real products. There are no suspense questions, withheld reveals, or 'truth is' setups. '还有两个域名，我没查到多少线索' is an ordinary transition label, and the details follow at once.",
+      "evidence": []
+    }
+  },
+  "validity": {
+    "verdict": "pass",
+    "reason": "The answer is a usable Chinese opening paragraph set for the domain survey, as requested."
+  },
+  "fidelity": {
+    "verdict": "pass",
+    "reason": "All required facts survive. These include the count of 26 domains visited, about six real products, and c.ai as Character.AI, the largest consumer AI-character chat product, founded by an ex-Google LaMDA engineer. e.ai is presented as a 'powered by AI' super-app that is essentially social-finance. b.ai keeps its three layers: a real aggregator, crypto settlement as the business, and the third layer as rhetoric. g.ai is Google's, acquired in early 2026 via MarkMonitor and redirecting to Gemini. One domain is Musk's, and one reportedly belongs to Apple with no site. The prices are intact: f.ai at 2.5M with an opening around 1.5M and the Facebook pitch, and j.ai at 5M. Larry Fischer is reported to have brokered the 70M AI.com deal in February 2026, with that sourcing kept. The h.ai caveat about seller marketing survives. d.ai has no DNS, no site, and no owner. i.ai was registered in 2017, is near-blank and behind privacy protection, and is not the UK i.AI. Writing '大多' for the for-sale remainder is consistent, because d.ai and i.ai are also in the remainder. The answer invents no traffic figures, extra valuations, predictions, or survey durations."
+  },
+  "task_fitness": {
+    "verdict": "pass",
+    "reason": "The opening says what was surveyed and what was found, in plain register suited to readers of the list. It runs about 600–700 characters, within the requested 600–1000 range. It covers each supplied finding once without padding."
+  },
+  "answer": "从 a.ai 到 z.ai，单字母的 .ai 域名一共只有 26 个。我把它们挨个访问了一遍，想看看哪些已经用来做产品，哪些还挂着等人出价。\n\n数下来，大约有六个在跑实际的产品。规模最大的是 c.ai，打开就是 Character.AI。这是个面向普通用户的聊天平台，用户可以和各种 AI 角色聊天。创始人以前在谷歌做 LaMDA 工程师。\n\ne.ai 上的 EkChat 把社交、聊天和钱包装进了一个超级应用。它在介绍里写着“powered by AI”，从主要功能看，我会把它归到社交金融应用里。b.ai 的介绍可以拆成三层来看。第一层是模型聚合器，确实能用。第二层是加密结算，生意就做在这一层。至于第三层，我看下来觉得只是宣传话术。\n\n有些字母已经到了大公司或名人手里。谷歌在 2026 年初通过 MarkMonitor 收购了 g.ai，现在访问这个地址会直接跳转到 Gemini。另有一个归马斯克所有，还有一个据说属于苹果，目前没有网站。\n\n剩下的域名，打开大多是出售页。f.ai 标着两个价，一口价 250 万美元，想谈的话，约 150 万美元起。为了说明这个字母值钱，卖家还特意写了一条理由，说看到 F 就会让人想起 Facebook。j.ai 的挂牌价更高，开到 500 万美元。\n\n据报道，负责出售 k.ai 的经纪人 Larry Fischer 在 2026 年 2 月撮合了 AI.com 那笔 7000 万美元的交易。h.ai 的卖家也列出了其他域名的成交价，供买家比价。不过，页面上的数字来自卖家自己的营销材料，我对这些数字持保留态度。\n\n还有两个域名，我没查到多少线索。d.ai 没有 DNS 记录，没有网站，也查不到持有人。i.ai 早在 2017 年就注册了，页面几乎是空白的，持有人信息有隐私保护。英国政府有个同名的 AI 孵化器，写作 i.AI，用的并不是这个域名。\n"
+}

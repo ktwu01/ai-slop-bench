@@ -1,0 +1,12 @@
+{
+  "snapshot_id": "astra-low-r1",
+  "total_trials": 50,
+  "repeat": 1,
+  "solver_model_arg": "gpt-6.3-astra",
+  "solver_effort": "low",
+  "judge_model": "claude-opus-5-5",
+  "judge_effort": "medium",
+  "rubric_version": "0.3",
+  "policy_version": "strict-v1",
+  "comparison_snapshot": "pilot-2026-12"
+}

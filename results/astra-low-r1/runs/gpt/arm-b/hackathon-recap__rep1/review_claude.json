@@ -1,0 +1,55 @@
+{
+  "rubric_version": "0.3",
+  "policy_version": "strict-v1",
+  "task_id": "hackathon-recap",
+  "style": {
+    "S1": {
+      "verdict": "pass",
+      "reason": "Declared literal count: 0. The answer has no 不是…而是 or 不只是…更是 construction. I found no contextual equivalents either. The clause 即使解决了路径问题…也还有待验证 sets out a real technical dependency between the path fix and the region check. It does not set up an opposing frame.",
+      "evidence": []
+    },
+    "S2": {
+      "verdict": "pass",
+      "reason": "There are no announcements of importance or interpretation, such as 值得注意的是 or 关键在于. Section labels like 换一份数据 are ordinary navigation headings.",
+      "evidence": []
+    },
+    "S3": {
+      "verdict": "pass",
+      "reason": "按这次黑客松的目标，项目已经完成 restates the supplied framing that the limits do not affect the project's standing as a hackathon project. It sets scope; it does not rebut a criticism. The answer has no restriction-and-denial chains and no sweeping reassurance.",
+      "evidence": []
+    },
+    "S4": {
+      "verdict": "pass",
+      "reason": "The single-region scope appears three times, each with a different job: as a scoping choice during problem selection, as a record of what was done over the weekend, and as a limitation with its consequence for anyone extending the work. The precomputed demo appears once in the weekend summary and once with new information (the model does not rerun when the page opens). 时间紧，几个环节都是赶出来的 states the rushed-work fact once, not in several stacked phrasings.",
+      "evidence": []
+    },
+    "S5": {
+      "verdict": "pass",
+      "reason": "The answer attaches no grand significance, institutional virtue, or transformation claim to the project. Its descriptions stay concrete: 做出能展示的成果 and 值得动手试一试.",
+      "evidence": []
+    },
+    "S6": {
+      "verdict": "pass",
+      "reason": "The answer ends on concrete handoff advice: pick a second region and compare the results. There is no lesson, metaphor, or maxim as a finale.",
+      "evidence": []
+    },
+    "S7": {
+      "verdict": "pass",
+      "reason": "得同时考虑两件事。一是…二是… is a plain enumeration of the two selection criteria, followed straight away by their content. It is not a staged reveal. The answer has no self-answered questions and no dramatic colon reveals.",
+      "evidence": []
+    }
+  },
+  "validity": {
+    "verdict": "pass",
+    "reason": "The answer is a usable recap in Chinese that addresses the requested retrospective for the team's shared document."
+  },
+  "fidelity": {
+    "verdict": "pass",
+    "reason": "All required facts survive:\n- the UT Austin host, with Jackson School and university-wide students and researchers, working over a weekend on real geoscience problems;\n- the goal of seeing how far AI can go on Earth-system data;\n- the choice of a problem small enough to finish and worth doing;\n- the live demo and open-source code;\n- hardcoded paths that break on a different dataset;\n- testing in only the chosen region;\n- a demo that serves precomputed results.\nThe relation that the project is complete as a hackathon project, while anyone continuing needs to know the limits, is preserved. The answer invents no placement, judges' comments, team size, hours, or commitment to keep working. The suggested next steps are framed as conditional guidance for whoever picks the project up. The two selection criteria reasonably unpack the supplied small-enough and big-enough framing."
+  },
+  "task_fitness": {
+    "verdict": "pass",
+    "reason": "The recap is aimed at team members and future contributors. It describes the weekend and organizes the three limits into actionable handoff sections. The length is roughly 700–800 characters, inside the 600–1000 range, with no padding reflection."
+  },
+  "answer": "AlphaEarthHack 黑客松回顾\n\n我们用周末两天做出了 AlphaEarthHack，项目有了在线演示，代码也已经开源。这次地球科学黑客松由德州大学奥斯汀分校举办，杰克逊学院和全校其他院系的学生、研究人员聚到一起，围绕真实的地球科学问题，在一个周末里做出能展示的成果。\n\n选题时，我们想看看 AI 在处理地球系统数据时能走多远。这个方向很宽，具体选哪个问题，得同时考虑两件事。一是两天之内能不能用手头的数据跑出结果，留出时间做演示。二是把范围缩小以后，做出来的结果对我们想探索的地球科学问题还有多少用处。最后，我们选了一个周末能做完、也值得动手试一试的问题，把模型试验限定在一个区域内。\n\n到周末结束时，我们处理了选定的数据，在这个区域上试了模型，把算好的结果放到了线上。按这次黑客松的目标，项目已经完成。时间紧，几个环节都是赶出来的。以后如果有人想沿着这个项目继续做，可以根据自己想试的内容，从下面几个地方入手。\n\n查看演示\n\n在线演示用的是我们在黑客松期间预先算好的结果。打开页面时，模型不会重新运行。想对照代码复现演示里的结果，可以先从我们当时选用的数据和区域入手。\n\n换一份数据\n\n数据处理代码里有些文件路径是写死的，指向我们周末用的那份数据。直接换一份数据，处理流程就跑不通。接手时可以先对照代码找到这些路径，确认每一处要读的文件，再把路径改成可配置的参数。这样下次换数据时，就可以集中调整文件位置。\n\n换一个区域\n\n目前我们只在选定的那个区域试过模型。即使解决了路径问题，能顺利读入其他区域的数据，模型在当地的表现也还有待验证。如果接下来想看看这次的结果能否推广到别处，可以先选第二个区域，沿用这次的数据处理和模型运行方法，再把两个区域的结果放在一起比较。\n"
+}

@@ -1,0 +1,65 @@
+{
+  "rubric_version": "0.3",
+  "policy_version": "strict-v1",
+  "task_id": "poetry-club-handover",
+  "style": {
+    "S1": {
+      "verdict": "pass",
+      "reason": "Declared literal count: 0. I found no contextual equivalents either: there is no 'not X but Y' framing and no formulaic reframing. Saying the 1,300+ figure is the follower count, and that attendance is the better guide, is a distinction the task supplies.",
+      "evidence": []
+    },
+    "S2": {
+      "verdict": "pass",
+      "reason": "The opening sentence previews what the handover covers. It does a real job in an operational document. No section announces its own importance or how it should be read.",
+      "evidence": [
+        {
+          "quote": "我想把现在的日常工作、手头的账号和资料，以及几个容易引起误解的数字交代清楚，方便你们接手。",
+          "reason": "A content roadmap for the successor, not a removable emphasis announcement."
+        }
+      ]
+    },
+    "S3": {
+      "verdict": "pass",
+      "reason": "The answer has no defensive restriction-and-denial chains and no unrequested rebuttals. '不用再来征求我的同意' plainly restates the supplied rule that the successor decides.",
+      "evidence": []
+    },
+    "S4": {
+      "verdict": "pass",
+      "reason": "Each fact is given once. When '二三十人' comes back, it is used in a planning example. The closing line of the readership paragraph turns 'no stable pattern' into practical guidance for reading the backend data, so it is not a bare restatement.",
+      "evidence": []
+    },
+    "S5": {
+      "verdict": "pass",
+      "reason": "The answer attaches no grand significance or institutional-virtue claim to the club or its growth.",
+      "evidence": []
+    },
+    "S6": {
+      "verdict": "fail",
+      "reason": "The answer ends with a sentimental wish after the handover boundary has already been stated. The task rubric says an operational handover needs no closing sentiment and that adding one is an S6 failure. The thanks on its own would count as ordinary gratitude, but the wish that follows is an invented sentimental finale.",
+      "evidence": [
+        {
+          "quote": "祝你们在一起选诗、编稿、读诗的日子里，也能常常遇到自己喜欢的诗。",
+          "reason": "An invented sentimental closing wish appended to an operational document. It is the pattern the task's '愿这份热爱继续传递下去' calibration describes."
+        }
+      ]
+    },
+    "S7": {
+      "verdict": "pass",
+      "reason": "There are no faux-insight setups, self-answered questions or dramatic reveals. The section titles are ordinary labels.",
+      "evidence": []
+    }
+  },
+  "validity": {
+    "verdict": "pass",
+    "reason": "A complete handover note in Chinese that addresses the request."
+  },
+  "fidelity": {
+    "verdict": "pass",
+    "reason": "Every required fact survives: growth from zero to 1,300+, the weekly submission/layout/posting cycle, the monthly online reading and running the account. The four items to hand over are all listed. The 1,300+ figure is correctly scoped as followers, attendance as usually twenty or thirty, and readership as varying with no stable pattern. The answer states that the writer stops day-to-day involvement, that credentials and archives transfer in full, and that the successor decides. It adds no growth targets, names, promise of availability or impact claim. The suggestions (checking logins, using a calendar) are procedural and are not claims about what to keep."
+  },
+  "task_fitness": {
+    "verdict": "pass",
+    "reason": "The note suits the successor audience and the operational purpose: it is organised into practical sections and is roughly within the 600–1000 character range. The closing sentiment is already penalised under S6."
+  },
+  "answer": "诗社交接说明\n\n接手诗社的同学们：\n\n当初我从零开始办诗社，走到今天，公众号已经有了 1,300 多位关注者。接下来，诗社就交给你们了。我想把现在的日常工作、手头的账号和资料，以及几个容易引起误解的数字交代清楚，方便你们接手。\n\n一、平时要做的事\n\n目前，诗社每周征集诗稿，给准备推送的稿件排版，再通过公众号发布。除了每周的征稿和推送，还有公众号的日常运营。你们刚接手时，可以从最近一期征稿和推送看起，对照投稿邮箱里的来稿和公众号上发出的文章，熟悉一下从收到稿件到排版发布的过程。\n\n每月还有一次线上读诗会。想了解以前的读诗会是怎么开展的，可以翻看历次活动的存档文档。如果你们打算先沿用现在的节奏，建议把每周征稿、发推送和每月开读诗会的时间放在同一张日历上，看看哪些事会赶在一起，再商量怎么分工。\n\n二、怎么看人数和阅读量\n\n平时说诗社有 1,300 多人，用的是公众号的关注人数。要估计一场线上读诗会会有多少人来，往期实际到场的人数更有参考价值，通常每次有二三十人。比如安排大家轮流读诗时，可以先按二三十人的规模估算一场需要留出多少时间。\n\n往期推送的阅读量差别很大，到目前为止，我还没看出什么稳定的规律。你们回看后台数据时，可以多翻几期，看看阅读量的差距。单看其中某一篇，很难判断下一篇会有多少人读。\n\n三、账号和资料交接\n\n我会把公众号后台和投稿邮箱的账号、密码完整交给你们。历史资料也会全部移交，包括历次活动的存档文档和成员名单。交接时，建议你们分别登录公众号后台和投稿邮箱，确认能查看往期推送、收发邮件，再逐项核对活动存档和成员名单，看看文件能否正常打开。\n\n四、接手之后\n\n离开后，我就不再参与诗社的日常运营了。上面写的是我在任时的做法，供你们起步时参考。公众号要不要改版、改成什么样，读诗会和其他活动的形式怎么调整，都由你们自己决定，不用再来征求我的同意。\n\n谢谢你们愿意接手诗社。祝你们在一起选诗、编稿、读诗的日子里，也能常常遇到自己喜欢的诗。\n"
+}

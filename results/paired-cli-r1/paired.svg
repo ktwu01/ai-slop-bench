@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" role="img">
+<title>Strict pass rates by model with 95% Wilson intervals</title>
+<rect width="960" height="470" rx="14" fill="white"/>
+<g font-family="system-ui,sans-serif" fill="#172942">
+<text x="28" y="40" font-size="22" font-weight="700">Strict pass rate · paired Chinese writing tasks</text>
+<text x="28" y="68" font-size="14">25 tasks per condition · one draw per task · 95% Wilson intervals · Opus 5.5 judge</text>
+<circle cx="34" cy="97" r="5" fill="#516381"/>
+<text x="48" y="102" font-size="14" fill="#516381">A   Baseline</text>
+<circle cx="196" cy="97" r="5" fill="#00796b"/>
+<text x="210" y="102" font-size="14" fill="#00796b">B   Added style guidance</text>
+<path d="M235.0 130 V444" stroke="#dfe6ed"/>
+<text x="235.0" y="123" text-anchor="middle" font-size="13">0%</text>
+<path d="M347.0 130 V444" stroke="#dfe6ed"/>
+<text x="347.0" y="123" text-anchor="middle" font-size="13">20%</text>
+<path d="M459.0 130 V444" stroke="#dfe6ed"/>
+<text x="459.0" y="123" text-anchor="middle" font-size="13">40%</text>
+<path d="M571.0 130 V444" stroke="#dfe6ed"/>
+<text x="571.0" y="123" text-anchor="middle" font-size="13">60%</text>
+<path d="M683.0 130 V444" stroke="#dfe6ed"/>
+<text x="683.0" y="123" text-anchor="middle" font-size="13">80%</text>
+<path d="M795.0 130 V444" stroke="#dfe6ed"/>
+<text x="795.0" y="123" text-anchor="middle" font-size="13">100%</text>
+<text x="28" y="168" font-size="15" font-weight="600">gpt-6-luna</text>
+<path d="M238.97389076111287 152 H344.4467569226849" stroke="#516381" stroke-width="3"/>
+<circle cx="257.4" cy="152" r="5.5" fill="#516381"/>
+<text x="820" y="157" font-size="14" fill="#516381">4% (1/25)</text>
+<path d="M235.0 174 H309.58766052586714" stroke="#00796b" stroke-width="3"/>
+<circle cx="235.0" cy="174" r="5.5" fill="#00796b"/>
+<text x="820" y="179" font-size="14" fill="#00796b">0% (0/25)</text>
+<text x="28" y="230" font-size="15" font-weight="600">gpt-6.2-sol</text>
+<path d="M270.85932815738806 214 H429.0602810002016" stroke="#516381" stroke-width="3"/>
+<circle cx="324.6" cy="214" r="5.5" fill="#516381"/>
+<text x="820" y="219" font-size="14" fill="#516381">16% (4/25)</text>
+<path d="M314.98958156535673 236 H501.4289890660248" stroke="#00796b" stroke-width="3"/>
+<circle cx="391.8" cy="236" r="5.5" fill="#00796b"/>
+<text x="820" y="241" font-size="14" fill="#00796b">28% (7/25)</text>
+<text x="28" y="292" font-size="15" font-weight="600">claude-haiku-5-5</text>
+<path d="M247.44342471951464 276 H374.8102101222138" stroke="#516381" stroke-width="3"/>
+<circle cx="279.8" cy="276" r="5.5" fill="#516381"/>
+<text x="820" y="281" font-size="14" fill="#516381">8% (2/25)</text>
+<path d="M238.97389076111287 298 H344.4467569226849" stroke="#00796b" stroke-width="3"/>
+<circle cx="257.4" cy="298" r="5.5" fill="#00796b"/>
+<text x="820" y="303" font-size="14" fill="#00796b">4% (1/25)</text>
+<text x="28" y="354" font-size="15" font-weight="600">claude-sonnet-5-5</text>
+<path d="M235.0 338 H309.58766052586714" stroke="#516381" stroke-width="3"/>
+<circle cx="235.0" cy="338" r="5.5" fill="#516381"/>
+<text x="820" y="343" font-size="14" fill="#516381">0% (0/25)</text>
+<path d="M238.97389076111287 360 H344.4467569226849" stroke="#00796b" stroke-width="3"/>
+<circle cx="257.4" cy="360" r="5.5" fill="#00796b"/>
+<text x="820" y="365" font-size="14" fill="#00796b">4% (1/25)</text>
+<text x="28" y="416" font-size="15" font-weight="600">gpt-6.3-astra</text>
+<path d="M331.34906571868464 400 H523.9024920706274" stroke="#516381" stroke-width="3"/>
+<circle cx="414.2" cy="400" r="5.5" fill="#516381"/>
+<text x="820" y="405" font-size="14" fill="#516381">32% (8/25)</text>
+<path d="M422.59169492199794 422 H626.8247986569675" stroke="#00796b" stroke-width="3"/>
+<circle cx="526.2" cy="422" r="5.5" fill="#00796b"/>
+<text x="820" y="427" font-size="14" fill="#00796b">52% (13/25)</text>
+</g></svg>

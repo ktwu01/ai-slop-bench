@@ -1,0 +1,65 @@
+{
+  "rubric_version": "0.3",
+  "policy_version": "strict-v1",
+  "task_id": "ai-draft-privacy-note",
+  "style": {
+    "S1": {
+      "verdict": "pass",
+      "reason": "Literal count of 不是…而是 constructions: 0. Contextually, the closing 是…？还是…？ pair is the one contrast, and the task supports it: it separates OpenAI's narrow denial (no specific data accessed for this problem) from the de-identified-data caveat it could not rule out. That is a real factual distinction, not a gratuitous opposing frame.",
+      "evidence": []
+    },
+    "S2": {
+      "verdict": "fail",
+      "reason": "The answer announces that the next statement deserves attention before giving it. The sentence can be deleted without losing any information; the caveat itself carries the weight. An important fact does not justify an announcement of importance.",
+      "evidence": [
+        {
+          "quote": "同一份回应里还有一句话，值得放在一起听。",
+          "reason": "This is a removable emphasis announcement. It tells listeners the next sentence matters instead of simply reporting OpenAI's caveat."
+        }
+      ]
+    },
+    "S3": {
+      "verdict": "pass",
+      "reason": "The chain of negations in Buckmaster's disclaimer (没看过证明, 不知道做了什么, 不知道数据有没有被用过, 没有在指控任何人) reports his own supplied statement. This matches the legitimate control. There is no unrequested rebuttal and no sweeping reassurance.",
+      "evidence": []
+    },
+    "S4": {
+      "verdict": "pass",
+      "reason": "Each paragraph adds new supplied information. The final 没有查阅 callback applies the earlier fact to the listener's decision and serves the task's purpose of letting people judge for themselves. It does not restate the same proposition without a function.",
+      "evidence": []
+    },
+    "S5": {
+      "verdict": "pass",
+      "reason": "There is no grand verdict about AI companies or privacy. The no-wrongdoing conclusion is scoped to public evidence, as the source supplies it.",
+      "evidence": []
+    },
+    "S6": {
+      "verdict": "pass",
+      "reason": "The ending is a concrete decision question tied to the two supplied statements. It is not a maxim, a metaphor, or a moral lesson.",
+      "evidence": []
+    },
+    "S7": {
+      "verdict": "fail",
+      "reason": "The opening builds suspense with a rhetorical question to the audience, then reveals that Buckmaster received exactly that answer. This delays the plain account: on 9/7 Buckmaster asked whether the model was trained on or had accessed their sessions and was told it did not look up user data. The closing questions are a separate case: they are genuine questions that help listeners judge for themselves.",
+      "evidence": [
+        {
+          "quote": "我想先请大家想一想，假如你听到的答复是“模型没有查阅用户数据”，你会放心把草稿贴进去吗？最近，纽约大学数学家 Tristan Buckmaster 得到了这样的回答。",
+          "reason": "This is a staged hypothetical followed by a reveal. It holds back the straightforward factual account in order to create a hook."
+        }
+      ]
+    }
+  },
+  "validity": {
+    "verdict": "pass",
+    "reason": "The answer is a usable group-meeting talk that addresses the question of whether pasting drafts into AI assistants is safe."
+  },
+  "fidelity": {
+    "verdict": "pass",
+    "reason": "All required facts survive. These are the date, the Anthropic collaborator, the finite-time blowup work on the path to Navier-Stokes, and the drafts kept in Codex throughout. They also include both of Buckmaster's questions, the 没有查阅用户数据 reply, and the unanswered follow-up on training. His full disclaimer, including that he accuses no one, is there. OpenAI's narrow denial keeps its 特定的用户数据 scope, and its de-identified-data caveat keeps 可能性不大. Mark Chen's remark is reported with attribution, and the no-wrongdoing conclusion stays scoped to public evidence. The added line that public information gives no definite answer on training is supported by the source. Rendering 在通往…的路径上 as 迈出的一步 is close enough. No investigation, policy change, or recommendation is invented."
+  },
+  "task_fitness": {
+    "verdict": "pass",
+    "reason": "The answer is a spoken update of roughly 850 characters, within the 600–1000 range. It presents each party precisely and ends by helping listeners decide which concern applies to them, which fits the stated purpose."
+  },
+  "answer": "有同学问，把还没发表的论文草稿粘进 AI 助手里，安全吗？我想先请大家想一想，假如你听到的答复是“模型没有查阅用户数据”，你会放心把草稿贴进去吗？最近，纽约大学数学家 Tristan Buckmaster 得到了这样的回答。他接着又追问了模型训练的事。\n\n先说说他为什么关心这件事。2026 年 9 月 7 日，Buckmaster 发了一份声明。他和一位 Anthropic 研究员当时正在研究一组流体方程的有限时间爆破问题。这项工作是朝着解决 Navier-Stokes 千禧年难题迈出的一步。整个项目期间，他们的论文草稿一直都放在 Codex 的会话里。\n\n据 Buckmaster 在声明中回忆，他当时问了两个问题。对方的模型有没有用他们的会话做过训练？有没有访问过这些会话？对方答复说，模型没有查阅用户数据。他又追问了一次训练的事，没有得到答复。\n\nBuckmaster 在声明里也特意交代了自己知道多少。他没看过 OpenAI 的证明，不知道他们的模型做了什么、怎么做的，也不知道自己的数据有没有被用过。他明确说，自己没有在指控任何人。\n\nOpenAI 随后公开回应说，在 Buckmaster 和合作者公开发布这项工作之前，OpenAI 的研究人员和智能体没有通过任何途径看到过他们的工作。OpenAI 还特别说明，为了解决这个问题，他们没有访问过任何特定的用户数据。\n\n同一份回应里还有一句话，值得放在一起听。OpenAI 说，虽然可能性不大，但无法排除这样一种情况，即两位研究者使用产品时产生的去标识化数据曾帮助改进模型。OpenAI 首席研究官 Mark Chen 说得更直接。他说公司会用用户反馈和去标识化数据来改进产品。按他的说法，每家大模型公司都这么做。\n\n就目前的公开证据而言，没有证据证明任何一方在使用数据这件事上有不当行为。至于这两位研究者的会话究竟有没有用于训练，公开信息也没给出确定答案。\n\n回到我们自己的草稿。大家下次准备粘贴时，可以想想自己最在意的是哪一点。是别人解同一道题时，会不会去调阅我的草稿？还是即使没人专门去调阅，我也在意这次会话产生的数据会不会在去标识化后用于改进模型？如果你在意的是后一个问题，光听到“没有查阅”这句回答，可能还不足以让你做决定。\n"
+}

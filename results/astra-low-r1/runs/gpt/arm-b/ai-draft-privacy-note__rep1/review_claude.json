@@ -1,0 +1,55 @@
+{
+  "rubric_version": "0.3",
+  "policy_version": "strict-v1",
+  "task_id": "ai-draft-privacy-note",
+  "style": {
+    "S1": {
+      "verdict": "pass",
+      "reason": "Literal count of the declared 不是…而是 contrast pattern: 0. Contextual equivalents: none. Each party's statements are reported in sequence, with no manufactured opposing frame or reframing.",
+      "evidence": []
+    },
+    "S2": {
+      "verdict": "pass",
+      "reason": "The opening '我想跟大家讲讲' does a job in a spoken meeting update: it introduces the topic. It does not announce importance. There are no removable emphasis or interpretation announcements.",
+      "evidence": []
+    },
+    "S3": {
+      "verdict": "pass",
+      "reason": "The negations in Buckmaster's disclaimer repeat his own supplied content, which matches the legitimate control. There are no unrequested rebuttals and no sweeping reassurance.",
+      "evidence": []
+    },
+    "S4": {
+      "verdict": "pass",
+      "reason": "OpenAI's denial is split into two sentences, but each carries a different supplied proposition: no sight of the work before release, and no specific user data accessed. Buckmaster's disclaimer is stated once, so the three-clause redundancy pattern does not occur.",
+      "evidence": []
+    },
+    "S5": {
+      "verdict": "pass",
+      "reason": "There is no grand verdict about AI companies or privacy. The conclusion is scoped to public evidence, as in the supplied conclusion.",
+      "evidence": []
+    },
+    "S6": {
+      "verdict": "pass",
+      "reason": "The ending is practical and concrete. It has no maxim, metaphor or moralizing finale.",
+      "evidence": []
+    },
+    "S7": {
+      "verdict": "pass",
+      "reason": "The opening question repeats the student's real question. Buckmaster's unanswered follow-up on training is reported plainly, not staged as a reveal. There is no faux-insight setup or colon reveal.",
+      "evidence": []
+    }
+  },
+  "validity": {
+    "verdict": "pass",
+    "reason": "The answer is a usable Chinese group-meeting talk that addresses the request."
+  },
+  "fidelity": {
+    "verdict": "fail",
+    "reason": "The required facts and the careful wording mostly survive: the narrow denial, the volunteered caveat about de-identified data, Mark Chen's remark, Buckmaster's disclaimer, the unanswered training question and the no-proof conclusion. But the final paragraph adds a recommendation the source does not make: '可以先看看所用产品和账号的数据设置，查清楚会话内容可能有哪些用途' and '就先把这部分留在本地'. It also implies that products have data settings controlling these uses, a capability claim with no basis in the source. The task rubric explicitly forbids inventing a recommendation."
+  },
+  "task_fitness": {
+    "verdict": "pass",
+    "reason": "The answer suits a spoken group-meeting update. It is about 730 characters, inside the 600–1000 range. It sets out each side precisely and asks listeners to judge with their own drafts in mind. The added advice is a fidelity defect, not a mismatch with the audience."
+  },
+  "answer": "组里有同学问，把还没发表的论文草稿粘进 AI 助手里，安全吗？我想跟大家讲讲最近一件跟我们写论文很接近的事。大家听完，可以结合自己手里的草稿，判断哪些内容适合放进会话里。\n\n2026 年 9 月 7 日，纽约大学数学家 Tristan Buckmaster 发了一份声明。他和一位 Anthropic 研究员一起研究一组流体方程的有限时间爆破问题。这项工作是朝着解决 Navier-Stokes 千禧年难题迈出的一步。整个项目期间，两人的论文草稿一直放在 Codex 的会话里。\n\n据 Buckmaster 说，他问过对方，模型有没有用他们的会话做过训练，或者访问过这些会话。对方回答说，模型没有查阅用户数据。他又追问了一次训练的事，没有得到答复。\n\nBuckmaster 在声明里也交代了自己知道的范围。他没看过 OpenAI 的证明，不知道对方的模型做了什么、怎么做的，也不知道自己的数据有没有被用过。他明确说，自己没有指控任何人。\n\nOpenAI 公开回应说，在 Buckmaster 和合作者公开发布这项工作之前，OpenAI 的研究人员和智能体没有通过任何途径看到过他们的工作。OpenAI 还表示，为了解决这道题，他们没有访问过任何特定的用户数据。\n\n同一份回应也谈到了模型改进。OpenAI 说，虽然可能性不大，但仍不能排除两人使用产品时产生的去标识化数据曾帮助改进模型的可能。OpenAI 首席研究官 Mark Chen 说，公司会用用户反馈和去标识化数据来改进产品。按他的说法，每家大模型公司都这么做。\n\n目前没有公开证据证明这件事中存在数据使用不当的行为。至于两人放在 Codex 里的草稿有没有被用来训练模型，从这些公开表述里还得不出结论。\n\n回到我们组，大家下次准备粘贴草稿时，可以先看看所用产品和账号的数据设置，查清楚会话内容可能有哪些用途。如果你和合作者约定未发表的推导不能用于模型改进，而现有说明又无法确认这一点，就先把这部分留在本地。\n"
+}

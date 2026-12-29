@@ -1,0 +1,65 @@
+{
+  "rubric_version": "0.3",
+  "policy_version": "strict-v1",
+  "task_id": "project-writeup",
+  "style": {
+    "S1": {
+      "verdict": "pass",
+      "reason": "Declared literal count: 0. I found no '不是…而是' or '不只是…更是' constructions. I also found no contextual equivalents, meaning no manufactured contrast that turns the project into a principle. The card-count versus organization-count comparison is a counting distinction supplied by the task.",
+      "evidence": []
+    },
+    "S2": {
+      "verdict": "pass",
+      "reason": "No sentence announces importance or tells the reader how to interpret something, such as '值得注意的是' or '关键在于'. Every sentence states a fact or explains how to read the data.",
+      "evidence": []
+    },
+    "S3": {
+      "verdict": "pass",
+      "reason": "There are no defensive chains of restriction and denial, no rebuttals the task did not ask for, and no sweeping reassurance. The verifiability statement is limited to star growth, as in the source.",
+      "evidence": []
+    },
+    "S4": {
+      "verdict": "pass",
+      "reason": "No proposition repeats without new information. The worked example (3 cards from 1 institution vs. 3 from 3) adds a concrete illustration of the separate-count rule. All three exact counts are kept rather than replaced with vague quantifiers.",
+      "evidence": []
+    },
+    "S5": {
+      "verdict": "pass",
+      "reason": "There is no grand significance, field-wide claim of chaos and order, or institutional-virtue framing. Stated benefits are specific and supported: you can see which tests are most common, how many institutions use a benchmark, and why an item ranks where it does.",
+      "evidence": [
+        {
+          "quote": "把这两列放在一起看，就能看出一个频繁被引用的基准究竟覆盖了多少家机构。",
+          "reason": "This is a concrete benefit that follows from the supplied separate-count rule. It is not puffery."
+        }
+      ]
+    },
+    "S6": {
+      "verdict": "pass",
+      "reason": "The ending is concrete: the reader can check claimed star growth against the self-generated chart. There is no maxim, metaphor, or moral.",
+      "evidence": []
+    },
+    "S7": {
+      "verdict": "pass",
+      "reason": "The opening question is the project's own supplied question, not a self-answered setup like '大多数人并不知道'. It is followed straight away by the statement of what the project is, which matches the rubric's legitimate control. There are no colon reveals or dramatic fragments.",
+      "evidence": [
+        {
+          "quote": "前沿 AI 实验室发布新模型时，实际会报告哪些评测基准的成绩？我做了一个开源项目 Benchmark Radar",
+          "reason": "The question is the supplied research question. The next sentence says directly what the project is, so nothing is withheld for a reveal."
+        }
+      ]
+    }
+  },
+  "validity": {
+    "verdict": "pass",
+    "reason": "The answer is a complete, usable Chinese portfolio introduction for Benchmark Radar, as the prompt requested."
+  },
+  "fidelity": {
+    "verdict": "pass",
+    "reason": "All required facts are present: the question about which benchmarks labs report, manual curation of model cards, system cards and tech reports, the once-per-document rule, separately published card and organization counts, 10 institutions, 30+ documents and 79+ benchmarks, a leaderboard with both counts and scores over time, a daily pipeline drawing on the eight named sources with deduplication, a public taxonomy and itemized ranking components, MIT license, v0.12.0, 237 stars, and a self-generated star chart on a separate branch that makes growth claims checkable. The answer invents no users, citations, comparisons, or roadmap. The detail about a benchmark repeating in the body, tables and appendix is an illustration of the supplied rule, not a new claim."
+  },
+  "task_fitness": {
+    "verdict": "pass",
+    "reason": "At roughly 730 characters it falls within the 600–1000 range. It explains the term 'benchmark' in plain words and uses a concrete counting example, both suited to a non-expert portfolio reader."
+  },
+  "answer": "前沿 AI 实验室发布新模型时，实际会报告哪些评测基准的成绩？我做了一个开源项目 Benchmark Radar，把散落在各家发布文档里的信息汇总到一张排行榜上，方便大家看看哪些测试在发布文档中最常见，又有哪些测试被多家机构采用。\n\n评测基准可以理解为用来衡量模型某项能力的一套测试。读一份模型报告，你能看到这个模型参加了哪些测试、各得了多少分。把多份报告放在一起，还能看出不同实验室在展示模型能力时，选了哪些相同的测试。\n\n为了回答这个问题，我逐份人工整理各家发布的模型卡、系统卡和技术报告，统计每个基准被多少份文档引用。同一份文档里，即使一个基准在正文、表格和附录中反复出现，也只计一次。目前，Benchmark Radar 已收录 10 家机构的 30 多份模型发布文档，跟踪 79 个以上的评测基准。\n\n排行榜把卡片数和机构数分开列出。比如，同一家实验室连续发布三份模型卡，每份都引用了同一个基准，排行榜上对应的卡片数就是 3，机构数是 1。如果三份模型卡分别来自三家实验室，卡片数仍是 3，机构数也变成了 3。把这两列放在一起看，就能看出一个频繁被引用的基准究竟覆盖了多少家机构。想了解模型在某项测试上的表现如何变化，还可以查看分数随时间变化的图表。\n\n除了查阅已发布的模型报告，你也可以用 Benchmark Radar 了解最近有哪些新的评测、数据集和数据质量研究。项目每天自动从 arXiv、OpenReview、Hugging Face、GitHub、Semantic Scholar、OpenAlex、Brave Search 和 Hacker News 八个来源采集相关工作。采集流程会先去重，再按一套公开的分类法归类。每项工作的排名依据也会逐项列出，方便读者了解它为什么排在这个位置。\n\nBenchmark Radar 采用 MIT 开源协议，当前版本为 0.12.0，在 GitHub 上已获得 237 个星标。项目会自行生成星标数变化图，并发布到单独的分支。读到关于星标数增长的说法时，你可以直接对照图表，核对相应时段的变化。\n"
+}

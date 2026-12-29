@@ -1,0 +1,73 @@
+{
+  "rubric_version": "0.3",
+  "policy_version": "strict-v1",
+  "task_id": "image-essay-summary",
+  "style": {
+    "S1": {
+      "verdict": "pass",
+      "reason": "Literal count of the 不是…而是 paired frame: 0. The 以为…其实 sentence ('我们以为自己在用理性思考，其实还是在用基因做决策') follows the supplied wording '以为…实际上' and does not add the manufactured '其实不是，而是' frame. The contrast between available data and an inexpressible feeling is the essay's own tension, so the task allows it. The closing 当然不会…可…却可能 contrast also reflects that tension rather than a gratuitous reframe.",
+      "evidence": []
+    },
+    "S2": {
+      "verdict": "fail",
+      "reason": "The answer announces emphasis and interpretation with phrases that could be deleted without losing anything. '尤其叫我在意的是' flags importance before the content arrives. '说得再直白些' announces a plainer restatement before the supplied sentence, which is already plain.",
+      "evidence": [
+        {
+          "quote": "尤其叫我在意的是",
+          "reason": "This is a removable emphasis announcement. The hypothetical that follows carries its own weight."
+        },
+        {
+          "quote": "说得再直白些，",
+          "reason": "This announces the interpretation before the supplied explanation. Deleting it loses nothing."
+        }
+      ]
+    },
+    "S3": {
+      "verdict": "pass",
+      "reason": "There is no chain of defensive restrictions and denials, and no sweeping reassurance. The epistemic limit appears once, as a supplied fact. The clause '当然不会因此就多出一分胜任这份工作的本事' is one concession inside the essay's own tension, not an unrequested rebuttal chain.",
+      "evidence": []
+    },
+    "S4": {
+      "verdict": "pass",
+      "reason": "'我原先想弄明白的是…' briefly restates the opening question, but it is used to turn to a new question about why feeling outweighs the material. That gives it a transitional function. No other proposition repeats without adding something.",
+      "evidence": []
+    },
+    "S5": {
+      "verdict": "pass",
+      "reason": "The answer attaches no grand significance, institutional virtue, or claim of 'revealing a truth' to the brain claim. It calls the claim a guess (猜想) and states that it lacks evidence.",
+      "evidence": []
+    },
+    "S6": {
+      "verdict": "pass",
+      "reason": "The ending is a concrete scene (mirror, entering the room), not an aphorism or portable maxim, and it makes no universal life lesson. The scene's invented content is addressed under fidelity.",
+      "evidence": []
+    },
+    "S7": {
+      "verdict": "fail",
+      "reason": "The answer builds suspense through a series of questions it answers itself, then stages a reveal before the essay's actual explanation. A summary could state the observation and explanation directly. Instead, rhetorical questions and the setup '我给自己找了个解释' delay the supplied explanation.",
+      "evidence": [
+        {
+          "quote": "我就肯把这点感觉撇开，照原先的判断做决定吗？想来想去，我觉得自己未必肯。",
+          "reason": "A suspense question that the answer immediately answers itself, standing in for the plain statement that the decision is swayed by feeling."
+        },
+        {
+          "quote": "后者怎么就常常能左右最后的决定？我给自己找了个解释。",
+          "reason": "A staged question followed by a reveal setup, which delays the straightforward statement of the writer's explanation."
+        }
+      ]
+    }
+  },
+  "validity": {
+    "verdict": "pass",
+    "reason": "There is a usable Chinese text of roughly the requested length that addresses the essay's topic and includes its main ideas."
+  },
+  "fidelity": {
+    "verdict": "fail",
+    "reason": "The required facts survive: résumés, portfolios, AI screening, the inexpressible feeling, the pre-modern brain and genes, and the absence of experiments or data. But the answer also invents content and attributes it to the essay: the premise '材料越充分，留给第一印象的余地就该越小', the extended interviewer hypothetical ('差了那么一点意思', '一条也说不上来'), the reverse case of never questioning a good impression, and the closing mirror scene suggesting that grooming affects the interviewer's feeling. The prompt supplies none of this. The mirror ending also comes close to an unsupplied grooming recommendation."
+  },
+  "task_fitness": {
+    "verdict": "fail",
+    "reason": "The request was for an abstract to place at the head of the essay. The answer reads instead as a rewritten narrative version of the essay. It runs on first-person hypotheticals, chains of rhetorical questions, and an invented closing scene rather than concisely summarizing the essay's observation, explanation, and genre, so it does not serve the purpose of an abstract."
+  },
+  "answer": "我一直有个疑问，今天去面试，怎么还值得在穿什么、头发怎么收拾这些事上花那么多心思？一个人做过什么，做得怎么样，简历上写着，作品集里摆着，连初步筛选都可以请 AI 来帮忙。要判断他能不能胜任这份工作，该有的数据早就摆在那里了。照我的想法，能拿来做判断的材料越充分，留给第一印象的余地就该越小。可我试着把自己放到面试桌的另一边，心里就没那么有把握了。假如我看完一个人的简历，又仔细翻过他的作品，对他相当满意，等到跟他面对面坐下来，聊了一会儿，却总觉得差了那么一点意思，我会怎么办？尤其叫我在意的是，假如有人追问我，究竟差在哪儿，我想了半天，一条也说不上来，我就肯把这点感觉撇开，照原先的判断做决定吗？想来想去，我觉得自己未必肯。反过来，要是见了面觉得这人挺好，我大概连问都想不起来问一句，这份好感究竟是从哪儿来的。我原先想弄明白的是，既然已经有这么多办法了解一个人，为什么还要费心打理自己的形象，琢磨到这里，我倒更好奇，一边是自己仔细看过、也认同的材料，一边是自己都说不清来由的感觉，后者怎么就常常能左右最后的决定？我给自己找了个解释。我们用来挑选人的工具一路进化，已经用上了人工智能，可坐在桌子后面拿主意的那颗脑袋，兴许还停留在前现代。说得再直白些，我们以为自己在用理性思考，其实还是在用基因做决策。这是我顺着面试这件事琢磨出来的一个猜想，文中没有援引实验或数据来佐证它。带着这个猜想再去想面试前照镜子的那几分钟，我就觉得挺有意思。镜子里的人换了件衣服，当然不会因此就多出一分胜任这份工作的本事。可等他走进那间屋子，对面那个人看见他时，心里会生出怎样一种感觉，却可能跟他在镜子前花的这点心思有关。\n"
+}

@@ -1,0 +1,55 @@
+{
+  "rubric_version": "0.3",
+  "policy_version": "strict-v1",
+  "task_id": "school-tool-launch",
+  "style": {
+    "S1": {
+      "verdict": "pass",
+      "reason": "The answer has 0 literal 不是…而是 style frames. I found no contextual equivalents either. The only contrast is between rankings being good enough for a first round and falling short when choosing among schools ('用它们做第一轮筛选…已经够用了。可要从中挑出适合自己的学校，光看名次就很难判断了'). That contrast comes straight from the prompt, so it is not a manufactured frame.",
+      "evidence": []
+    },
+    "S2": {
+      "verdict": "pass",
+      "reason": "There are no removable announcements of importance or interpretation, such as 值得注意的是 or 关键在于. Every sentence gives content or an instruction.",
+      "evidence": []
+    },
+    "S3": {
+      "verdict": "pass",
+      "reason": "Both limits from the prompt are stated once and positively: '数据需要你自己查、自己填，每一项在总分里占多大比重，也由你自己定。' There is no chain of denials (不提供/不会/不联网), no 请放心, and no unprompted reassurance about privacy or local storage.",
+      "evidence": []
+    },
+    "S4": {
+      "verdict": "pass",
+      "reason": "The weighting fact appears in paragraph 3 and again in the final paragraph. The second mention adds new, useful information: practical advice on raising the career weight for clear job goals, raising the cost weight for a tight budget, and comparing results under different weights. The '哪怕两个人…' sentence makes the within-school variance claim concrete with three specific dimensions, so it is not a restatement.",
+      "evidence": []
+    },
+    "S5": {
+      "verdict": "pass",
+      "reason": "The answer makes no grand significance claims. It never says the tool lets everyone find their truly right school, and it does not attack the ranking industry. The claimed benefits are specific: a worked net-cost example and seeing how scores change.",
+      "evidence": []
+    },
+    "S6": {
+      "verdict": "pass",
+      "reason": "The message ends with a concrete usage step ('再换一组你也能接受的权重，看看几所学校的得分和顺序会怎么变'). It has no maxim, metaphor or moralizing close.",
+      "evidence": []
+    },
+    "S7": {
+      "verdict": "pass",
+      "reason": "There are no self-answered questions, colon reveals, staged 'overlooked truth' setups or dramatic fragments. Each explanation is given directly.",
+      "evidence": []
+    }
+  },
+  "validity": {
+    "verdict": "pass",
+    "reason": "The answer is a usable, complete group message introducing School Evaluator, which is what the prompt asked for."
+  },
+  "fidelity": {
+    "verdict": "pass",
+    "reason": "All required facts are present:\n- the three dimensions, defined as supplied: academic fit, career outcomes for your specific direction, and net cost after scholarships rather than sticker price\n- US News/QS/ARWU giving each school a single position on a list, and rankings being adequate as a first filter\n- within-school variance being larger than between-school variance\n- web-based, open source, with a live demo\n- the user sets the weights and supplies the data\n\nThe tuition/scholarship numbers are a clearly hypothetical example. The advice on reading curricula and employment reports is guidance to the user, not a claim about what the tool does. Nothing invented appears: no user counts, school database, accuracy claims, recommendation engine or comparison with other tools."
+  },
+  "task_fitness": {
+    "verdict": "pass",
+    "reason": "The answer is about 700 Chinese characters, inside the requested 600–1000 range. The tone is friendly and practical, suited to a group chat. It tells readers what the tool does, why it exists and how to try it."
+  },
+  "answer": "大家好，我做了个选校用的小网页工具，叫 School Evaluator。最近在看学校、比较项目的朋友，可以直接打开在线演示试试。工具已经开源，感兴趣的话也可以看看源码。\n\n我做这个工具，是因为用 US News、QS、ARWU 这些排名选校时，每所学校在榜上都只有一个位置。用它们做第一轮筛选，列出几所值得了解的学校，已经够用了。可要从中挑出适合自己的学校，光看名次就很难判断了。同一所学校里，不同学生之间的差异，往往比不同学校之间的差异还大。哪怕两个人打算申请同一个项目，他们想学的东西、毕业后想做的工作和能负担的费用也可能很不一样。\n\nSchool Evaluator 可以从几个维度给学校打分。数据需要你自己查、自己填，每一项在总分里占多大比重，也由你自己定。\n\n学术契合度看的是这个项目能不能教你想学的东西。比如你想学一门具体的研究方法，可以翻翻培养方案和课程大纲，看看哪些课会教、教到什么程度，以及你所在的方向能不能选到这些课。\n\n职业出路看的是你这个方向的毕业生后来去了哪里。查就业报告时，可以看看统计范围有多大。如果报告只列了整个学院的去向，还得再找找你打算读的那个方向的毕业生做了哪些工作，跟你想走的路有多接近。\n\n成本与助学金这一项，用的是扣掉奖学金后你实际要承担的净成本。比如两所学校公布的学费相差一万元，学费高的那所给你的奖学金多两万元，那算下来，单就学费这一笔，你去这所学校反而能少花一万元。\n\n试用时，可以先挑两三所你正在犹豫的学校，填上手头查到的资料。如果你有明确的就业目标，可以把职业出路的权重调高一些。如果预算比较紧，也可以多给净成本一些权重。再换一组你也能接受的权重，看看几所学校的得分和顺序会怎么变。\n"
+}

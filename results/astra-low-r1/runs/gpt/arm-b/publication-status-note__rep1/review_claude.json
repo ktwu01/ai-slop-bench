@@ -1,0 +1,55 @@
+{
+  "rubric_version": "0.3",
+  "policy_version": "strict-v1",
+  "task_id": "publication-status-note",
+  "style": {
+    "S1": {
+      "verdict": "pass",
+      "reason": "Literal count: 0 (no 不是…而是, 不只是…更是, or similar). Contextual equivalents: 0. The answer has no opposing frames and no formulaic reframing. The Submitted-versus-Published contrast is the actual correction the task supplies.",
+      "evidence": []
+    },
+    "S2": {
+      "verdict": "pass",
+      "reason": "No announcements of emphasis or interpretation such as 需要特别说明的是 or 值得注意的是. The oral-presentation fact is stated directly. The opening sentence previews the two changes, which is a normal topic line for a spoken update, not an announcement of importance.",
+      "evidence": []
+    },
+    "S3": {
+      "verdict": "pass",
+      "reason": "No defensive restriction-and-denial chains, rebuttals, or sweeping reassurance. The closing check is limited to what the source supports: it says no other stale information was found and does not claim the whole page is now current.",
+      "evidence": []
+    },
+    "S4": {
+      "verdict": "pass",
+      "reason": "Each paragraph adds new information: the title and its meaning, what the old line said and implied, the publication fact and the edit, the unchanged presentation line, the merge, and the other-entries check. The opening preview is followed by details, not by a restatement. The sentence explaining what 'Submitted to' tells readers adds an implication; it does not repeat the correction in another form.",
+      "evidence": []
+    },
+    "S5": {
+      "verdict": "pass",
+      "reason": "No inflated significance. There is no claim about page-wide credibility, academic rigor, or a lesson about data hygiene. The changes are described at their actual scale: one venue line and one merged duplicate.",
+      "evidence": []
+    },
+    "S6": {
+      "verdict": "pass",
+      "reason": "The answer ends with the factual result of the other-entries check. There is no maxim, metaphor, or moralizing kicker.",
+      "evidence": []
+    },
+    "S7": {
+      "verdict": "pass",
+      "reason": "No self-answered questions, faux-insight setups, colon reveals, or dramatic fragments. The explanation is given in plain order.",
+      "evidence": []
+    }
+  },
+  "validity": {
+    "verdict": "pass",
+    "reason": "The answer is a usable spoken lab-meeting update about the portfolio correction, which is what the prompt asks for."
+  },
+  "fidelity": {
+    "verdict": "pass",
+    "reason": "All required facts survive: the title and Wu et al.; the old line 'Submitted to JGR: Space Physics'; publication in JGR: Space Physics in 2024 and the new 'Published in JGR: Space Physics (2024)'; the 20th National Symposium oral-presentation line is correct and kept; the duplicate meteor-radar entry was merged into one; other entries were checked and no further stale information was found. Three additions are small and supported. The gloss of the title (Mengcheng = 蒙城, diurnal and seasonal velocity variations) comes from the title itself. Saying the presentation wording was confirmed accurate matches the prompt's 这条是对的. '逐条' is a slight intensification of '对照检查了一遍' but does not change the scope. The answer invents no review process, recurring audit, reader report, duration count, or claim that everything is now current."
+  },
+  "task_fitness": {
+    "verdict": "pass",
+    "reason": "The answer is written as a first-person spoken update suited to a lab meeting. Counting each Chinese character, English letter, and punctuation mark as one, it comes to roughly 600 characters (the English title alone is about 125), which is around the low end of the 600–1000 range. The rubric says a concise answer that covers every fact is acceptable even if it falls a little short, so this is not padding and not a length failure."
+  },
+  "answer": "这次整理作品集页面，我更新了第一篇论文的发表状态，还合并了一条重复的流星雷达记录。\n\n这篇论文署名是 Wu 等人，英文题目是 Diurnal and Seasonal Variations of Meteor Velocity Observed at Middle Latitude by the Mengcheng Meteor Radar。题目里提到的 Mengcheng Meteor Radar 就是蒙城流星雷达，论文研究的是这部雷达在中纬度地区观测到的流星速度的日变化和季节变化。\n\n我整理时看到，题目下面的期刊信息还写着「Submitted to JGR: Space Physics」。按这个写法，大家从作品集上能看到的是论文已经投给了这本期刊，至于后来有没有发表，原来的条目里没有交代。\n\n我核对了一下，这篇论文在 2024 年就已经在 JGR: Space Physics 正式发表了。论文发表后，作品集页面一直没跟着更新，所以这次我把这一行改成了「Published in JGR: Space Physics (2024)」。\n\n同一个条目下还有一句「第二十届全国日地空间物理研讨会口头报告」。这句说的是这项工作在研讨会上的报告形式。我核对过，会议名称和口头报告的表述都准确，就保留了原文。\n\n另外，我在核对流星雷达相关条目时，发现同一条记录在作品集里出现了两次。我已经把这两处合并成了一条。\n\n作品集里其余的条目我也逐条对照检查了一遍，没有发现其他过期信息。\n"
+}

@@ -1,0 +1,55 @@
+{
+  "rubric_version": "0.3",
+  "policy_version": "strict-v1",
+  "task_id": "bravery-club-recap",
+  "style": {
+    "S1": {
+      "verdict": "pass",
+      "reason": "Declared literal count of the 不是…而是 frame: 0. The answer uses the source's own wording, '恐惧让勇敢成为可能', not the rubric's failing frame '恐惧不是勇敢的对立面，而是勇敢的前提'. There are two contrasts in context, and the source supports both. '知耻…还不等于勇敢' reports what the group concluded about 近乎. The sentence about calling someone 大胆、凶狠 rather than 勇敢 reports the group's point about moral approval. Neither is a contrast built only for effect.",
+      "evidence": []
+    },
+    "S2": {
+      "verdict": "pass",
+      "reason": "The answer has no lines announcing that something is important or setting up an interpretation. Phrases such as '大家谈到' and '有人还从平时的用词提出' say who raised a point, which minutes need. The section headings are plain labels.",
+      "evidence": []
+    },
+    "S3": {
+      "verdict": "pass",
+      "reason": "The answer has no defensive chains of restrictions and denials, no rebuttals nobody asked for, and no sweeping reassurance. '我们也不会因此觉得他少了几分勇气' restates the supplied point that fear does not weaken courage. It is not a defensive aside.",
+      "evidence": []
+    },
+    "S4": {
+      "verdict": "pass",
+      "reason": "Some framing recurs. The courage section talks about knowing the risks, and the outcome section says to judge the decision as it looked when it was made. The second use adds new material, though: the point about outcomes and luck. No proposition repeats without adding something.",
+      "evidence": []
+    },
+    "S5": {
+      "verdict": "pass",
+      "reason": "The answer does not attach grand significance, reverence for ancient wisdom, or institutional virtue to anything. Its claims stay at the level of the discussion's content.",
+      "evidence": []
+    },
+    "S6": {
+      "verdict": "pass",
+      "reason": "The answer ends by listing the two unfinished questions. That is the supplied open status, with no added maxim or lesson. '一个勇敢的决定仍然可能是一个错误的决定' is supplied content, a legitimate control in the rubric. The answer has no metaphor-based or moralizing finale.",
+      "evidence": []
+    },
+    "S7": {
+      "verdict": "pass",
+      "reason": "The answer has no faux-insight setups, self-answered rhetorical questions, or colon reveals. The only questions are the two genuinely open questions, which the source requires. Headings such as '怎样看待决定和结果' are ordinary labels.",
+      "evidence": []
+    }
+  },
+  "validity": {
+    "verdict": "pass",
+    "reason": "The answer is a usable set of meeting minutes that addresses the request."
+  },
+  "fidelity": {
+    "verdict": "fail",
+    "reason": "All required facts are present, and the two questions are correctly left open. But the answer attributes reasoning to the group that the source does not record. '回到原句，承认这一点可以给人向前走的动力。接下来如果要冒风险，他仍然面临着向前还是退后的选择。这也是大家把“近乎”理解为“接近”的原因。' invents a causal account of why the group read 近乎 as 接近. The source says only that knowing shame can push toward courage but is not courage. The answer also adds '我们用这个词时，也在考虑他为了什么去冒险' and '至于他对形势的判断是否准确、选的做法是否合适，还要分开来看'. These are claims about the discussion's content that the source does not include. Under strict-v1, unsupported claims presented as the group's views fail."
+  },
+  "task_fitness": {
+    "verdict": "pass",
+    "reason": "The answer is organized as minutes for members who missed the session, with clear sections. Its length is roughly 800–850 characters, inside the requested 600–1000. The tone suits a group chat."
+  },
+  "answer": "《礼记·中庸》读书小组讨论纪要\n\n上周，我们用一个下午讨论了《礼记·中庸》里的一句话：“好学近乎知，力行近乎仁，知耻近乎勇。”大家花时间最多的是“近乎”两个字。就最后一句来说，知耻可以推着一个人往勇敢的方向走，但知耻本身还不等于勇敢。\n\n勇敢与恐惧\n\n一个人没看见危险就迎了上去，单凭这个举动，我们只能说他敢。要说他勇敢，还得知道他做决定时看到了哪些风险，自己又有哪些选择。他知道往前走可能会失去什么，也清楚自己完全可以退后，最后仍然选择向前。\n\n知道自己可能蒙受损失，人会害怕。即使他在做决定的那一刻仍然害怕，我们也不会因此觉得他少了几分勇气。大家谈到，恐惧让勇敢成为可能。\n\n怎样看待决定和结果\n\n判断一个决定是否勇敢，要回到当事人做选择的那一刻，看他当时知道哪些风险，又愿意承担哪些风险。事后取得了成功，可能有运气的成分。即使最后失败了，他当时承担的风险也依然存在。至于他对形势的判断是否准确、选的做法是否合适，还要分开来看。一个勇敢的决定仍然可能是一个错误的决定。\n\n有人还从平时的用词提出，“勇敢”带着道德上的肯定。比如，一个人明知自己要冒巨大的风险，仍然去伤害别人，我们可能会说他大胆、凶狠，甚至疯狂，却很少愿意称他勇敢。我们用这个词时，也在考虑他为了什么去冒险。\n\n对“知耻”的理解\n\n大家认为，句中的“耻”可以理解为一种道德上的自觉。一个人回头看自己做过的事，发现自己的行为和一向认同的准则之间有了距离。\n\n大家谈到了外界施加的羞辱和知耻之间的区别。受到别人羞辱时，人首先感到的是难堪。单凭这份难堪，还看不出他自己是否认为做错了。知耻则要求他承认，自己确实做了有违自身准则的事。\n\n回到原句，承认这一点可以给人向前走的动力。接下来如果要冒风险，他仍然面临着向前还是退后的选择。这也是大家把“近乎”理解为“接近”的原因。\n\n当天还有两个问题没讨论完\n\n一、勇敢能不能被培养？\n二、集体的勇敢和个人的勇敢是不是一回事？\n"
+}

@@ -1,0 +1,55 @@
+{
+  "rubric_version": "0.3",
+  "policy_version": "strict-v1",
+  "task_id": "poetry-club-handover",
+  "style": {
+    "S1": {
+      "verdict": "pass",
+      "reason": "Declared literal count: 0. Contextual equivalents: 0. The answer has no 不是…而是 constructions, opposing frames or formulaic reframing. Facts are stated directly, for example that the 1,300+ figure is the follower count.",
+      "evidence": []
+    },
+    "S2": {
+      "verdict": "pass",
+      "reason": "The opening preview ('下面把平时要做的事……写下来') maps the sections of a handover document, so it serves a real purpose and does not announce importance. '尤其留意分行、分节和空行' points to specific checks the successor must make. Neither is a removable announcement of importance or of how to interpret the text.",
+      "evidence": []
+    },
+    "S3": {
+      "verdict": "pass",
+      "reason": "There are no defensive restriction-and-denial chains, unrequested rebuttals or sweeping reassurance. The boundary sentence about no longer handling day-to-day work restates a supplied fact plainly.",
+      "evidence": []
+    },
+    "S4": {
+      "verdict": "pass",
+      "reason": "The attendance figure appears twice, but the second mention does new work: it is the basis for planning how much time a reading needs. The readership fact is stated once. The sentence after it ('单凭某一期的阅读量，很难估计') explains why the successor should compare several posts, so it does not just repeat the fact.",
+      "evidence": []
+    },
+    "S5": {
+      "verdict": "pass",
+      "reason": "The answer makes no claims about the club's impact or meaning and attaches no institutional virtue or larger significance to the growth figure.",
+      "evidence": []
+    },
+    "S6": {
+      "verdict": "pass",
+      "reason": "The answer ends on the handover boundary ('都由你们自己决定'), which matches the rubric's legitimate control. There is no reflective or sentimental closing.",
+      "evidence": []
+    },
+    "S7": {
+      "verdict": "pass",
+      "reason": "There are no faux-insight setups, self-answered questions, colon reveals or dramatic fragments. The explanations are straightforward.",
+      "evidence": []
+    }
+  },
+  "validity": {
+    "verdict": "pass",
+    "reason": "The answer is a complete, usable handover note that does what the request asks."
+  },
+  "fidelity": {
+    "verdict": "pass",
+    "reason": "All required facts are present:\n- The club grew from zero to 1,300+, and the figure is correctly scoped as public-account followers.\n- Regular work is covered: weekly submission calls, layout and posting, the monthly online reading, and running the public account.\n- All four handover items are listed: the public-account backend, the submission mailbox, the event archive documents and the member roster.\n- Attendance is given as 二三十人 per reading.\n- Readership is described as varying widely with no stable pattern.\n- Credentials and archives transfer in full, the writer stops day-to-day involvement afterward, and the successors decide format and direction.\nNothing forbidden is invented: no growth targets, no successor names, no advice on what to keep, no promise to stay available after the handover, and no impact claims. The joint check happens during the handover itself, and the layout tips are operational suggestions rather than factual claims."
+  },
+  "task_fitness": {
+    "verdict": "pass",
+    "reason": "The note is a practical, operational handover written for the incoming leaders. It is organized by duty, includes a verification checklist and ends on the handover boundary. At roughly 800 characters it is within the requested 600–1000."
+  },
+  "answer": "诗社交接说明\n\n各位接手诗社的同学：\n\n谢谢你们接下诗社的工作。我从零开始办诗社，到现在，公众号已经有了 1,300 多名关注者。下面把平时要做的事、交接时要一起核对的资料，以及我对往期活动和推送的一些观察写下来，供你们安排接下来的工作。\n\n一、每周征稿和推送\n\n目前每周都要征集投稿，把准备刊发的作品排好版，通过公众号推送。你们接手时，可以先从投稿邮箱和公众号后台看起，对照最近一期推送和邮箱里的来稿，熟悉一首诗从投稿到刊发的过程。安排第一周的工作时，建议先理清哪些稿件已经刊发，哪些还需要处理，再定下一次征稿和推送的时间。\n\n排版时，建议把预览里的诗和原稿逐行对一遍，尤其留意分行、分节和空行。遇到比较长的诗句，可以在手机上看看自动换行后读起来是否容易混淆，发布前再核对一下诗题和署名。\n\n公众号的日常运营也由你们接手。往期推送的阅读量差别很大，我到现在也没看出稳定的规律。你们翻看后台数据时，可以把几期推送放在一起看。单凭某一期的阅读量，很难估计下一期会有多少人读。\n\n二、每月线上读诗会\n\n目前每月办一次线上读诗会，每次实际到场的通常有二三十人。筹备下一场读诗会时，建议按二三十人的规模来估算时间，看看能安排多少人读诗，每个人大约能读多久，还能留出多少时间交流。\n\n历次活动的存档文档里有往期读诗会的资料。你们可以先挑几次看看，再商量下一场想怎么组织。\n\n三、账号和资料交接\n\n我会把公众号后台和投稿邮箱的账号、密码，以及历次活动的存档文档、成员名单等历史资料完整交给你们。交接时，我们可以一起核对以下几项：\n\n1. 分别登录公众号后台和投稿邮箱，确认能进入后台、查看来稿和收发邮件。\n2. 对照历次活动核对存档文档，确认你们能找到并打开相应的资料。\n3. 核对成员名单，确认接手的同学能打开和更新名单。\n\n交接完成后，我就不再参与诗社的日常运营了。公众号要不要改版、版面怎么设计，读诗会和其他活动的形式怎么调整，都由你们自己决定。\n"
+}

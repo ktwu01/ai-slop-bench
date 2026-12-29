@@ -1,0 +1,70 @@
+{
+  "rubric_version": "0.3",
+  "policy_version": "strict-v1",
+  "task_id": "vaccine-line-incident",
+  "style": {
+    "S1": {
+      "verdict": "pass",
+      "reason": "There are 0 literal 'not X but Y' constructions. I found no contextual equivalents either. The answer never sets up an opposing frame only to reframe it. The closing questions weigh two supplied facts and do not stage a contrast.",
+      "evidence": []
+    },
+    "S2": {
+      "verdict": "fail",
+      "reason": "The answer announces that a distinction must be drawn before drawing it. You could delete the announcement and lose nothing. The point that follows is relevant, but its relevance does not justify a preface that only signals emphasis.",
+      "evidence": [
+        {
+          "quote": "把这几段经历放在一起看，有一点需要分清。",
+          "reason": "This sentence only announces that an interpretation is coming. The next sentence states it directly."
+        }
+      ]
+    },
+    "S3": {
+      "verdict": "pass",
+      "reason": "The statements about what the material does not show come from the user's own stated limit (only public reports, no record of anyone's thinking at the time). They stop the reader from inferring a link between the three cases. They are not unrequested rebuttals or sweeping reassurance.",
+      "evidence": [
+        {
+          "quote": "材料没有显示两人的经历涉及同一条保密规定，也没有记录各方当时的想法。",
+          "reason": "Allowed: this restates the epistemic limit the user supplied. It is not a defensive denial."
+        }
+      ]
+    },
+    "S4": {
+      "verdict": "pass",
+      "reason": "The no-screenshot and no-identity facts appear twice. The first time they set up the case. The second time they are part of a discussion question asking how much each fact should count, which is a requested function for a reading group. The two settlement figures belong to two different parties and are both required.",
+      "evidence": []
+    },
+    "S5": {
+      "verdict": "pass",
+      "reason": "The answer attaches no grand significance or institutional virtue to anyone, and it does not frame either party's motives. Biggar's reaction is given as the supplied '看不惯这种做法'. It draws no hypocrisy verdict.",
+      "evidence": []
+    },
+    "S6": {
+      "verdict": "pass",
+      "reason": "The answer ends on concrete discussion questions about how far the confidentiality duty extends and how much the two facts weigh. That fits the reading-group purpose. There is no maxim, metaphor, or moralizing kicker.",
+      "evidence": []
+    },
+    "S7": {
+      "verdict": "fail",
+      "reason": "The opening is a staged hook. It first describes an anonymous founder, asks a rhetorical question, and only then reveals the name and date with '就遇到了这个问题'. That delays the plain account of events, which starts in the second paragraph. It also casts Biggar as having faced the question, which the material does not document. This is a staged setup, not a discussion question placed where it belongs.",
+      "evidence": [
+        {
+          "quote": "仅仅把帖子里说的事讲给外人听，算不算违反保密规定？2021 年 3 月，创始人 Paul Biggar 在 Y Combinator（简称 YC）的内部社区里 就遇到了这个问题。",
+          "reason": "A rhetorical suspense question, followed by a reveal of who was involved. It comes before the rule and the facts are explained."
+        }
+      ]
+    }
+  },
+  "validity": {
+    "verdict": "pass",
+    "reason": "This is a usable Chinese case introduction that covers the requested events."
+  },
+  "fidelity": {
+    "verdict": "pass",
+    "reason": "All required facts are present and accurate:\n- Bookface's internal-only rule.\n- The March 2021 post, including misstating one's own circumstances.\n- Biggar's tweet, with no screenshots and no identification.\n- Removal from Bookface, attributed to TechCrunch.\n- Damer as Prolific co-founder and then-CEO who criticized misogyny.\n- Conrad's 160,000 plus disgorgement and interest, and the company's 450,000.\n- No expulsion, and the support claim attributed to his own interview.\n\nThe answer says the record of what each party thought at the time is missing. It explicitly declines to link the cases and invents no deliberations or outcomes."
+  },
+  "task_fitness": {
+    "verdict": "pass",
+    "reason": "The length is within roughly 600–1000 characters. The answer is clear for people who have not read the material. It states what happened, including the removal, and ends with discussion prompts suited to a reading group."
+  },
+  "answer": "一位创始人在推特上谈起自己在内部社区里看到的一则帖子。他没有贴出截图，也没有透露发帖人的身份。仅仅把帖子里说的事讲给外人听，算不算违反保密规定？2021 年 3 月，创始人 Paul Biggar 在 Y Combinator（简称 YC）的内部社区里 就遇到了这个问题。\n\nYC 有一个名叫 Bookface 的社区，只有内部成员才能进入。社区有一条明确的规矩，成员不得对外分享内部信息。\n\n当时，一位创始人在 Bookface 上发帖，向其他成员介绍怎样绕过疫苗接种的资格限制，在自己还不符合条件时提前接种。他教的插队办法中，有一项是谎报自己的情况。\n\nBiggar 看不惯这种做法，就在推特上说了这件事。这样一来，社区以外的人也能从他的推文中得知，有人在 Bookface 上教别人如何插队接种疫苗。据 TechCrunch 报道，YC 以 Biggar 对外分享了 Bookface 的内部信息为由，将他移出了这个社区。\n\n材料还提到了另外两位创始人的经历。一位是 Prolific 的联合创始人 Ekaterina Damer。她当时担任这家公司的首席执行官，曾批评 Bookface 社区内的厌女氛围。现有材料没有交代她是在什么场合提出批评的，也没有说明 YC 如何回应。\n\n另一位是 Parker Conrad。他的公司曾出现合规问题。2017 年 10 月，Conrad 本人同意支付 16 万美元罚款，另加追缴款及利息。公司同意支付 45 万美元。YC 没有驱逐 Conrad。据他本人在接受 TechCrunch 采访时讲，后来他创办下一家公司，YC 和几位早期投资人还给了他支持。\n\n把这几段经历放在一起看，有一点需要分清。公开报道交代了 YC 将 Biggar 移出 Bookface 的理由。至于 Damer 和 Conrad，材料没有显示两人的经历涉及同一条保密规定，也没有记录各方当时的想法。\n\n这条规定说的是内部信息能不能传出去。至于哪些内容属于内部信息，现有材料只提供了这一次处理的例子。\n\n回到 Biggar 的经历，假如一名成员认为社区里有人在教别人破坏公共规则，保密义务应当延伸到哪里？在判断他能否对外讲述此事时，没有公开当事人身份、没有发布截图这两点，各有多大分量？\n"
+}

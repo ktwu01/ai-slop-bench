@@ -4,7 +4,7 @@
 Mirrors scripts/run_harbor_codex.py for a second frontier model family (Claude):
   - Reads `harbor/<arm>/tasks/<task_id>/instruction.md` (same frozen prompts)
   - Runs each solver trial in an isolated empty directory with:
-      --tools "" --disable-slash-commands --strict-mcp-config --setting-sources ""
+      --tools "" --disable-slash-commands --strict-mcp-config
       --no-session-persistence --system-prompt "You are a helpful assistant."
   - Writes the returned text to `output.txt`, runs Harbor `tests/verify.py` (Layer 1),
     then runs a blinded editorial judge (Claude or Codex, default Claude) and validates
@@ -145,6 +145,7 @@ def run_one_trial(
         "policy_version": "strict-v1",
         "solver_backend": "claude",
         "solver_model": resolved_model,
+        "solver_model_arg": model,
         "solver_effort": effort or "<claude-default>",
         "solver_elapsed_sec": elapsed,
         "solver_rc": rc,
@@ -202,6 +203,7 @@ def run_one_trial(
         record["judge_elapsed_sec"] = jelapsed
         if jpayload:
             (verifier_dir / "judge_raw.json").write_text(json.dumps(jpayload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            record["judge_model"] = next(iter(jpayload.get("modelUsage") or {}), judge_model)
             record["judge_cost_usd"] = jpayload.get("total_cost_usd")
         if jrc != 0 or not jpayload or not isinstance(jpayload.get("structured_output"), dict):
             record["infra_error"] = f"judge_failed(rc={jrc}): {jerr}"
@@ -260,6 +262,7 @@ def main() -> int:
     parser.add_argument("--jobs-dir", type=Path, default=DEFAULT_JOBS_DIR)
     parser.add_argument("--arms", nargs="+", choices=["arm-a", "arm-b"], default=["arm-a", "arm-b"])
     parser.add_argument("--tasks", nargs="*")
+    parser.add_argument("--rubric-version", choices=["0.2", "0.3"], help="Limit tasks to one rubric version")
     parser.add_argument("--repeat", type=int, default=1)
     parser.add_argument("--model", type=str, default=None, help="Claude model alias or ID (default: Claude default)")
     parser.add_argument("--effort", type=str, default=None, help="Claude effort level (low/medium/high)")
@@ -280,6 +283,12 @@ def main() -> int:
 
     first_arm_tasks = args.harbor_dir / args.arms[0] / "tasks"
     all_ids = sorted(p.name for p in first_arm_tasks.iterdir() if p.is_dir())
+    if args.rubric_version:
+        all_ids = [tid for tid in all_ids if json.loads(
+            (first_arm_tasks / tid / "tests" / "meta.json").read_text(encoding="utf-8")
+        )["rubric_version"] == args.rubric_version]
+        if not all_ids:
+            parser.error("No tasks for the requested rubric version")
     selected = args.tasks if args.tasks else all_ids
     missing = [t for t in selected if t not in all_ids]
     if missing:
@@ -310,7 +319,12 @@ def main() -> int:
         if args.resume and manifest_path.exists():
             try:
                 existing = json.loads(manifest_path.read_text(encoding="utf-8"))
+                if (existing.get("solver_model_arg", existing.get("solver_model")) != args.model
+                        or existing.get("solver_effort") != (args.effort or "<claude-default>")):
+                    raise RuntimeError(f"Solver configuration differs from {manifest_path}. Use a fresh --run-id.")
                 if existing.get("infra_error") is None and existing.get("overall") is not None:
+                    if (existing["overall"] == "unjudged") != args.skip_judge:
+                        raise RuntimeError(f"Judge configuration differs from {manifest_path}. Use a fresh --run-id.")
                     return idx, existing
             except (json.JSONDecodeError, OSError):
                 pass

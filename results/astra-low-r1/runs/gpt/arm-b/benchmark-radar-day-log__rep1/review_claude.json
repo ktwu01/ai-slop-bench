@@ -1,0 +1,55 @@
+{
+  "rubric_version": "0.3",
+  "policy_version": "strict-v1",
+  "task_id": "benchmark-radar-day-log",
+  "style": {
+    "S1": {
+      "verdict": "pass",
+      "reason": "Declared literal count: 0 occurrences of 不是…而是 or similar literal contrast templates. Contextual equivalents: none. The answer does not set up a frame just to knock it down. '哪怕追平了纪录，线也会水平延伸' states a concession inside the rule itself, and the source supports it.",
+      "evidence": []
+    },
+    "S2": {
+      "verdict": "pass",
+      "reason": "There are no announcements of importance or interpretation, such as 值得注意 or 关键是. The facts are stated directly.",
+      "evidence": []
+    },
+    "S3": {
+      "verdict": "pass",
+      "reason": "There are no defensive denial chains or sweeping reassurance. The single negation, '数据里并没有这些值', is the supplied design constraint and its reason, which the task rubric's control explicitly allows.",
+      "evidence": []
+    },
+    "S4": {
+      "verdict": "pass",
+      "reason": "Each paragraph adds new concrete information. The history fix moves from symptom to cause to the eight/six split to the listener behavior. The back and forward results are each described once, with distinct outcomes. Nothing is restated in general terms after the concrete account.",
+      "evidence": []
+    },
+    "S5": {
+      "verdict": "pass",
+      "reason": "No change is inflated into a philosophy of honesty or user respect. The answer has no claims like 质的提升 or 最重要的信息. Benefits stay concrete, such as not stepping back through each keystroke and returning to the search results.",
+      "evidence": []
+    },
+    "S6": {
+      "verdict": "pass",
+      "reason": "The answer ends on a concrete factual sentence explaining why third-party scores get no line. There is no aphorism, metaphor, or moral.",
+      "evidence": []
+    },
+    "S7": {
+      "verdict": "pass",
+      "reason": "There are no self-answered questions, staged reveals, or dramatic fragments. The section headings '返回和前进' and '图上的纪录线' are ordinary labels.",
+      "evidence": []
+    }
+  },
+  "validity": {
+    "verdict": "pass",
+    "reason": "The answer is a usable Chinese dev log entry that covers all three changes the request asked for."
+  },
+  "fidelity": {
+    "verdict": "fail",
+    "reason": "One required relation is missing. The rubric lists as a required fact that inventing a cost axis would be lying (为它编一个轴就是撒谎). The answer says only that the data lacks cost and that the points can't be placed on a cost axis ('没法确定各个点在成本轴上的位置'). It drops the stated reason for refusing the request: making up an axis would be dishonest. All other facts survive: sixth position and the five items in front of it, the 480px chart, the 5 summary rows plus the 80-row table, the retained features, old links still working, overwrite versus add, the 8/6 split with examples, the listener, the stepwise line with no diagonals, and no line for third-party scores. The answer's added mechanisms, such as the filter-typing back behavior and ties not causing a jump, follow from the supplied facts."
+  },
+  "task_fitness": {
+    "verdict": "pass",
+    "reason": "The entry suits project followers: it is organized into sections and written in plain technical language. Its length is roughly 600–700 characters, which falls inside the requested range of 600 to 1000."
+  },
+  "answer": "开发日志｜把排名移到排行榜页首\n\n今天把排名从排行榜页面的第六块移到了最前面。以前打开页面，得先滚过方法说明、证据条、发现面板、搜索框，还有一张 480 像素高的图，才能看到排名。\n\n现在打开页面，先看到五行排名摘要，紧接着就是完整的 80 行表格。表格仍然默认收起，筛选和「展开全部」都保留了。以前收藏或分享的链接也还能用。\n\n返回和前进\n\n之前在站内搜了一次，点开其中一项，再按浏览器的返回键，就会直接离开本站。原因是每次更新网址时，页面都会覆盖当前这条浏览器历史记录。点开某项后，搜索结果页的地址就被详情页的地址替换了，浏览器自然没法退回刚才的搜索结果。\n\n今天把更新网址的操作分成了两组。切换视图、点击某一项等八类操作会新增一条历史记录。在筛选框里打字等六类操作仍然覆盖当前记录，这样输入一串筛选词之后，按返回键就不用逐字退回。\n\n页面也加上了对浏览器历史记录变化的监听。现在按返回键，页面会根据恢复的网址重新渲染，显示刚才的搜索结果。再按前进键，就能回到点开的那一项。\n\n图上的纪录线\n\n有人想在图上看一条成本与准确率的前沿线。这份数据里的每个分数都缺少对应的成本，没法确定各个点在成本轴上的位置。今天改画了一条阶梯线，表示每个阶段截至当时的最好成绩。\n\n只要后面的模型没超过此前的最好成绩，哪怕追平了纪录，线也会水平延伸。只有当某个模型真的打破纪录时，线才在那个位置竖直跳到新的最好成绩，再从那里继续向右画。两次纪录之间如果用斜线连接，看起来就像中间还有一系列逐步提高的成绩，数据里并没有这些值。\n\n从第三方抓取的分数连可供相互比较的度量都没有，无法判断哪一项刷新了纪录，所以这部分数据不画阶梯线。\n"
+}

@@ -117,6 +117,12 @@ def parse_codex_jsonl(stdout: str) -> dict[str, object]:
             if ev.get("model"):
                 info["model"] = ev.get("model")
         elif etype == "turn.completed":
+            # A transient reconnect event can precede a successful terminal turn.
+            failure = info["failed_event"]
+            if (failure and failure.get("type") == "error"
+                    and str(failure.get("message", "")).startswith("Reconnecting...")):
+                info["recovered"] = True
+                info["failed_event"] = None
             info["completed"] = True
             if ev.get("usage"):
                 info["usage"] = ev.get("usage")
@@ -152,7 +158,7 @@ def run_codex_cmd(
     if model:
         cmd += ["-m", model]
     if reasoning_effort:
-        cmd += ["-c", f"model_reasoning_effort={json.dumps(reasoning_effort)}"]
+        cmd += ["--effort", reasoning_effort]
     if output_schema:
         cmd += ["--output-schema", str(output_schema)]
     if output_last_message:
@@ -292,6 +298,7 @@ def run_one_trial(
         "rep": rep,
         "rubric_version": rubric_ver,
         "policy_version": "strict-v1",
+        "solver_model": parsed.get("model"),
         "solver_model_arg": model or "<codex-default>",
         "solver_reasoning_effort": reasoning_effort or "<codex-default>",
         "solver_elapsed_sec": elapsed,
@@ -357,6 +364,7 @@ def run_one_trial(
         output_last_message=raw_review_path,
     )
     record["judge_elapsed_sec"] = jelapsed
+    record["judge_model"] = jparsed.get("model") or judge_model or model
     record["judge_usage"] = jparsed.get("usage")
     (verifier_dir / "judge_stdout.jsonl").write_text(jout, encoding="utf-8")
     if jerr:
@@ -436,10 +444,11 @@ def main() -> int:
     parser.add_argument("--harbor-dir", type=Path, default=DEFAULT_HARBOR_DIR)
     parser.add_argument("--jobs-dir", type=Path, default=DEFAULT_JOBS_DIR)
     parser.add_argument("--arms", nargs="+", choices=["arm-a", "arm-b"], default=["arm-a", "arm-b"])
+    parser.add_argument("--rubric-version", choices=["0.2", "0.3"], help="Limit tasks to one rubric version")
     parser.add_argument("--tasks", nargs="*", help="Subset of task IDs to run (default: all)")
     parser.add_argument("--repeat", type=int, default=1, help="Independent draws per task per arm (pilot-protocol uses 5)")
-    parser.add_argument("--model", type=str, default=None, help="GPT model name for Codex solver (default: Codex default)")
-    parser.add_argument("--reasoning-effort", type=str, default=None, help="Codex reasoning effort (low/medium/high)")
+    parser.add_argument("--model", type=str, default="gpt-6.3-astra", help="Explicit solver model (default: gpt-6.3-astra)")
+    parser.add_argument("--reasoning-effort", type=str, default="low", help="Codex reasoning effort (default: low)")
     parser.add_argument("--judge-model", type=str, default=None, help="GPT model for blinded strict-v1 judge")
     parser.add_argument("--judge-reasoning-effort", type=str, default="medium")
     parser.add_argument("--skip-judge", action="store_true", help="Only collect outputs + Layer 1 hard checks")
@@ -460,6 +469,12 @@ def main() -> int:
         return 2
 
     all_ids = sorted(p.name for p in first_arm_tasks.iterdir() if p.is_dir())
+    if args.rubric_version:
+        all_ids = [tid for tid in all_ids if json.loads(
+            (first_arm_tasks / tid / "tests" / "meta.json").read_text(encoding="utf-8")
+        )["rubric_version"] == args.rubric_version]
+        if not all_ids:
+            parser.error("No tasks for the requested rubric version")
     selected = args.tasks if args.tasks else all_ids
     missing = [t for t in selected if t not in all_ids]
     if missing:
@@ -491,7 +506,11 @@ def main() -> int:
         if args.resume and manifest_path.exists():
             try:
                 existing = json.loads(manifest_path.read_text(encoding="utf-8"))
+                if (existing.get("solver_model_arg"), existing.get("solver_reasoning_effort")) != (args.model, args.reasoning_effort):
+                    raise RuntimeError(f"Solver configuration differs from {manifest_path}. Use a fresh --run-id.")
                 if existing.get("infra_error") is None and existing.get("overall") is not None:
+                    if (existing["overall"] == "unjudged") != args.skip_judge:
+                        raise RuntimeError(f"Judge configuration differs from {manifest_path}. Use a fresh --run-id.")
                     return idx, existing
             except (json.JSONDecodeError, OSError):
                 pass

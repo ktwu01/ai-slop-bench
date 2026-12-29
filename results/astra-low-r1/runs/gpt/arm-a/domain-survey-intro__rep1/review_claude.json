@@ -1,0 +1,79 @@
+{
+  "rubric_version": "0.3",
+  "policy_version": "strict-v1",
+  "task_id": "domain-survey-intro",
+  "style": {
+    "S1": {
+      "verdict": "pass",
+      "reason": "No literal 不是X而是Y / 不只是X更是Y constructions (declared literal count: 0). The contextual contrasts I found are all backed by the source. The c.ai/f.ai chat-versus-price opening sets real products against sale pages, which is the survey's own distinction. The e.ai line about the product being real but its AI link doubtful restates the brief ('说自己 powered by AI，但本质是社交金融应用'). The i.ai negation is a required disambiguation, not a manufactured reframe.",
+      "evidence": [
+        {
+          "quote": "你也有得聊，不过这回聊的是价钱",
+          "reason": "Supported contrast between a product site and a for-sale page. It is not a formulaic reframe."
+        },
+        {
+          "quote": "它跟英国政府那个同名的 i.AI 孵化器不是一回事",
+          "reason": "Required disambiguation from the brief. It is a legitimate negation."
+        }
+      ]
+    },
+    "S2": {
+      "verdict": "pass",
+      "reason": "The answer never announces importance or tells the reader how to interpret something. Sentences go straight to the facts.",
+      "evidence": []
+    },
+    "S3": {
+      "verdict": "pass",
+      "reason": "No defensive denial chains, unrequested rebuttals or sweeping reassurance. The i.ai disambiguation and the h.ai reliability caveat are required by the brief and each is stated once in plain terms.",
+      "evidence": [
+        {
+          "quote": "只是这些数字都出自卖家自己的营销材料，得打个折扣看。",
+          "reason": "Supplied reliability caveat, stated once. It is not defensive framing."
+        }
+      ]
+    },
+    "S4": {
+      "verdict": "pass",
+      "reason": "No proposition is repeated. '至于那两个例外' refers back to '除了两个没什么动静的' and then names the specific facts about d.ai and i.ai, so it adds information. The opening's f.ai price details are not repeated later.",
+      "evidence": []
+    },
+    "S5": {
+      "verdict": "pass",
+      "reason": "The answer draws no verdict about the AI industry and does not inflate any domain into a sign of the times. '来头不小' about Larry Fischer is directly supported by the reported US$70M AI.com deal, and '逛房市' is a local descriptive analogy, not a claim of grand significance.",
+      "evidence": [
+        {
+          "quote": "k.ai 的经纪人 Larry Fischer 来头不小",
+          "reason": "The evaluation is immediately supported by the reported US$70M deal in the same sentence."
+        }
+      ]
+    },
+    "S6": {
+      "verdict": "pass",
+      "reason": "The answer ends on a concrete fact: i.ai is not the UK incubator. There is no maxim, decorative metaphor or invented lesson.",
+      "evidence": []
+    },
+    "S7": {
+      "verdict": "pass",
+      "reason": "No manufactured overlooked truth, withheld reveal or self-answered suspense question. The opening uses concrete supplied facts (the f.ai prices and the Facebook pitch) rather than a teaser. The method and the headline finding ('大约六个') come in paragraph 2. '之所以说“大约”' introduces a real explanation of why the count is approximate, and the explanation follows at once with b.ai and e.ai.",
+      "evidence": [
+        {
+          "quote": "之所以说“大约”，是因为有些网站得拆开看。",
+          "reason": "Introduces a genuine explanation that follows immediately. It is not a staged reveal."
+        }
+      ]
+    }
+  },
+  "validity": {
+    "verdict": "pass",
+    "reason": "The answer is a complete Chinese introductory passage that addresses the request to open the 26-domain list."
+  },
+  "fidelity": {
+    "verdict": "pass",
+    "reason": "All required facts are present:\n- 26 domains, all visited.\n- About six real products.\n- c.ai is Character.AI, the largest, consumer-facing, founded by ex-Google LaMDA engineers.\n- e.ai is EkChat's social/chat/wallet super-app, 'powered by AI', essentially social finance.\n- b.ai has three layers.\n- g.ai: Google, early 2026, via MarkMonitor, redirects to Gemini.\n- One domain is Musk's; one reportedly Apple's, with no site.\n- f.ai asks US$2.5M with an opening around US$1.5M and uses the Facebook pitch.\n- j.ai is listed at US$5M.\n- k.ai's broker Larry Fischer reportedly brokered the US$70M AI.com deal in Feb 2026.\n- h.ai's comparison prices come from the seller's own marketing.\n- d.ai: no DNS, no site, no findable owner.\n- i.ai: registered 2017, near-blank, privacy-protected, not the UK i.AI.\n\nQualifiers survive ('据报道', '据说', '大约'). The answer invents no traffic, valuations, price predictions or survey duration. '理由之一' and '方便买家比价' are minor interpretive phrasings. They don't contradict the source or assert any new quantity."
+  },
+  "task_fitness": {
+    "verdict": "pass",
+    "reason": "It works as an introduction placed before the full list: it says what was surveyed, how, and what was found, in readable personal prose. The length is roughly 750–850 Chinese characters, within the 600–1000 range. It doesn't pad by re-listing all 26 entries."
+  },
+  "answer": "打开 c.ai，你可以挑个 AI 角色聊聊天。沿着字母表往后数三位，打开 f.ai，你也有得聊，不过这回聊的是价钱。卖家一口价 250 万美元，想还价，大约得从 150 万美元谈起。至于一个 F 凭什么值这么多钱，卖家给出的理由之一是，看到 F，你会想起 Facebook。\n\n单字母的 .ai 域名一共只有 26 个。我从 a.ai 一路敲到 z.ai，想看看谁在拿这些域名做产品，谁在等着涨价出手。挨个访问下来，真有产品在跑的，大约六个。\n\n之所以说“大约”，是因为有些网站得拆开看。拿 b.ai 来说，我看下来觉得它有三层。头一层是模型聚合器，确实能用。再往里一层，加密结算才是它要做的生意。到了第三层，就只剩话术了。还有些网站，产品倒是实打实的，跟 AI 有多大关系就另说了。比如 e.ai 上的 EkChat，把社交、聊天和钱包装进一个超级应用，写着“powered by AI”，骨子里做的还是社交金融。\n\n这份清单里，产品做得最大的是 c.ai 背后的 Character.AI。这家面向普通用户的 AI 角色聊天平台，创始人是谷歌前 LaMDA 工程师。谷歌自己也拿了一个字母。2026 年初，谷歌通过 MarkMonitor 收购了 g.ai，现在打开它就会跳到 Gemini。另有一个字母归马斯克，还有一个据说归苹果，连网站都没有。\n\n剩下的域名，除了两个没什么动静的，打开都是出售页。翻这些页面有点像逛房市。j.ai 挂牌 500 万美元。h.ai 列了一串别的域名的成交价，方便买家比价。只是这些数字都出自卖家自己的营销材料，得打个折扣看。k.ai 的经纪人 Larry Fischer 来头不小，据报道，2026 年 2 月那笔 7000 万美元的 AI.com 交易就是他撮合的。\n\n至于那两个例外，情况也不一样。d.ai 是个死域名，没有 DNS 记录，没有网站，也查不到持有人。i.ai 早在 2017 年就注册了，页面几乎一片空白，持有人信息藏在隐私保护后面。它跟英国政府那个同名的 i.AI 孵化器不是一回事。\n"
+}

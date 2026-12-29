@@ -1,0 +1,55 @@
+{
+  "rubric_version": "0.3",
+  "policy_version": "strict-v1",
+  "task_id": "carry-proposal-summary",
+  "style": {
+    "S1": {
+      "verdict": "pass",
+      "reason": "Declared literal count: 0. The answer has no 不是…而是 or 不是X，是Y construction. Contextual equivalents: none. The line '基金管理费不在讨论范围内' scopes which of the two income streams the proposal covers. It follows from the source, which ties the proposal only to carry, so it is not a manufactured opposing frame.",
+      "evidence": []
+    },
+    "S2": {
+      "verdict": "pass",
+      "reason": "No emphasis or importance announcements. '要弄清楚 Yunits 提议分的究竟是哪笔钱，我们得先看看 YC 怎么赚钱' is a navigation step in a spoken intro. It leads directly into the needed explanation of carry and does not say that anything is important. Non-adoption is stated plainly with no '需要特别说明' preface.",
+      "evidence": []
+    },
+    "S3": {
+      "verdict": "pass",
+      "reason": "The epistemic limits ('有不同的说法', '我手上只有 Yunits 公开发表的那部分材料，没法据此断定双方决裂的原因') restate the three limits supplied in the prompt, directly and once. '这是 Yunits 对平台的指控' attributes a claim. Neither is a defensive denial chain, an unrequested rebuttal or sweeping reassurance.",
+      "evidence": []
+    },
+    "S4": {
+      "verdict": "pass",
+      "reason": "Each paragraph adds new information: the founding facts, the business model and carry definition, the proposal, a worked example, the rationale, the HN criticism, and the split with its limits. The closing returns to the opening question to set up discussion, which is the requested function of a reading-group opener. It is not a restatement.",
+      "evidence": []
+    },
+    "S5": {
+      "verdict": "pass",
+      "reason": "There are no claims of grand significance, institutional verdicts or claims of transformation. The proposal and the dispute are described at their actual scale, and the answer never endorses the proposal's merits.",
+      "evidence": []
+    },
+    "S6": {
+      "verdict": "pass",
+      "reason": "The ending poses concrete discussion questions about what same-batch founders contribute and whether the rationale is enough. That is what an opener for a reading group is for. There is no maxim, metaphor or moral kicker.",
+      "evidence": []
+    },
+    "S7": {
+      "verdict": "pass",
+      "reason": "The opening hypothetical is a real discussion question. The speaker leaves it open and gives it back to the group at the end, so it is not self-answered suspense. '为什么要以同一批为单位来分？' is followed at once by the supplied reason and stages no hidden truth or reveal. It works as a plain signpost in a spoken explanation and does not hold back any concrete content. There is no colon reveal or dramatic fragmentation.",
+      "evidence": []
+    }
+  },
+  "validity": {
+    "verdict": "pass",
+    "reason": "A complete, usable Chinese opening intro that addresses the request."
+  },
+  "fidelity": {
+    "verdict": "pass",
+    "reason": "All required facts are present:\n- YC is a Silicon Valley accelerator, founded in 2005 by Paul Graham and partners.\n- Its income is a management fee plus carry.\n- Yunits proposed that same-batch founders share the carry, because they create the long-term value.\n- He criticized the HN algorithm for manipulating visibility to favor YC-backed views and suppress dissent.\n- YC runs HN.\n- There was a complete split.\n- The proposal was not adopted, accounts of the split differ, and only his public material is available.\n\nThe answer invents no YC response, figures, dates or cause for the split. It explicitly refuses to infer a cause. The worked example is a faithful illustration of what same-batch sharing means."
+  },
+  "task_fitness": {
+    "verdict": "pass",
+    "reason": "The tone is spoken and suits a reading group. Carry is explained for listeners who have not read the source. The answer reports his reasoning without endorsing it, and it ends with discussion prompts. Its length falls roughly within 600 to 1000 characters."
+  },
+  "answer": "大家好。今天我们讨论一份关于创业加速器的提案。先请大家想一个问题。假设你和另外一群创始人同期进入一家创业加速器，各自经营自己的公司。几年后，加速器从这一批公司身上赚到了钱。作为当年那批创始人中的一员，你应不应该有份分享加速器拿到的投资收益？\n\n提出这个问题的是一位叫 Breck Yunits 的创始人。他的提案涉及硅谷的创业加速器 Y Combinator，下面我就简称它为 YC。2005 年，Paul Graham 和几位伙伴一起创立了 YC。\n\n要弄清楚 Yunits 提议分的究竟是哪笔钱，我们得先看看 YC 怎么赚钱。YC 的收入有两部分。一部分是基金管理费，另一部分是从投资回报中抽取的分成。后一部分在投资行业里叫 carry。今天这份提案讨论的就是这笔分成，基金管理费不在讨论范围内。\n\nYunits 主张，YC 应该把自己拿到的 carry 分给同一批进入加速器的创始人。举个例子，假设我们在座的各位都是同一期的创始人，后来 YC 投资其中一家公司赚了钱，拿到了一笔 carry。按这份提案的思路，即使你创办的是同一期里的另一家公司，你也应该有机会分到这笔钱。\n\n为什么要以同一批为单位来分？在 Yunits 看来，真正为加速器创造长期价值的，正是这一批共同参与其中的创始人。既然这份价值是大家一起创造的，那么等到加速器从投资回报中拿到分成时，这批人也应该一起分享收益。YC 最终没有采纳这份提案。\n\nYunits 还公开批评过 YC 运营的 Hacker News。他认为，平台通过算法操纵帖子被人看到的机会，让 YC 支持的观点更容易受到关注，同时压制不同意见。这是 Yunits 对平台的指控。后来，他和 YC 彻底决裂。关于双方究竟是怎么走到这一步的，有不同的说法。我手上只有 Yunits 公开发表的那部分材料，没法据此断定双方决裂的原因。\n\n回到提案本身，我想请大家再想想开头那个问题。假如你是那批创始人中的一员，同期的其他创始人可能给你和你的公司带来哪些长期帮助？从这些具体的帮助出发，你觉得让整批创始人分享 carry 的理由够充分吗？\n"
+}

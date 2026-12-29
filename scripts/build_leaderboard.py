@@ -7,13 +7,13 @@ offline reproduction), computing both:
   1. Direct-API Equivalent Cost (USD / 25 tasks): strips CLI harness prompt
      overhead using prompt token estimates + each model's recorded output
      (including thinking/reasoning) tokens at published API list rates.
-  2. Observed CLI Run Cost (USD / 25 tasks): all recorded tokens in the actual
+  2. Estimated CLI Run Cost (USD / 25 tasks): all recorded tokens in the actual
      CLI session (Claude uses CLI-reported `total_cost_usd` directly).
 
 Outputs:
   - results/<snapshot>/leaderboard.json
   - results/<snapshot>/leaderboard.svg      (primary Direct-API Cost chart)
-  - results/<snapshot>/leaderboard_cli.svg  (Observed CLI Run Cost chart)
+  - results/<snapshot>/leaderboard_cli.svg  (Estimated CLI Run Cost chart)
   - docs/leaderboard.html                   (offline interactive view with both)
 """
 
@@ -28,16 +28,16 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 # Published API list prices ($ per 1M tokens) as of Dec 2026.
-# Claude Opus 5.5 rates are derived directly from Claude CLI `costBasis="list"` telemetry.
+# See REPORT.md for pricing references and assumptions.
 PRICING_USD_PER_M = {
     "gpt": {
-        "label": "OpenAI gpt-6.3-astra (effort=none, Codex CLI)",
-        "short": "gpt-6.3-astra",
-        "series": "OpenAI GPT-6.3",
-        "effort": "none",
+        "label": "Codex default (priced as gpt-6.3-astra)",
+        "short": "Codex 默认模型",
+        "series": "OpenAI Codex",
+        "effort": "unverified",
         "input": 8.00,
         "cached_input": 0.40,
-        "cache_write": 8.00,
+        "cache_write": 10.00,
         "output": 40.00,
         "color": "#059669",
         "soft": "#ecfdf5",
@@ -48,7 +48,7 @@ PRICING_USD_PER_M = {
         "series": "Anthropic Claude 5.5",
         "effort": "default",
         "input": 4.00,
-        "cached_input": 0.40,
+        "cached_input": 0.20,
         "cache_write": 5.00,
         "output": 20.00,
         "color": "#d97706",
@@ -60,13 +60,22 @@ PRICING_USD_PER_M = {
         "series": "Google Gemini 4 Neon",
         "effort": "medium",
         "input": 3.00,
-        "cached_input": 0.30,
+        "cached_input": 0.15,
         "cache_write": 3.00,
         "output": 15.00,
         "color": "#2563eb",
         "soft": "#eff6ff",
     },
 }
+
+PILOT_DIR = ROOT / "results" / "pilot-2026-12"
+ASTRA_DIR = ROOT / "results" / "astra-low-r1"
+ASTRA = "gpt-6.3-astra"
+ASTRA_PRICING = {**PRICING_USD_PER_M, "gpt": {
+    **PRICING_USD_PER_M["gpt"], "label": "GPT-6.3 Astra (Codex CLI, low)",
+    "short": ASTRA, "effort": "low",
+}}
+ASTRA_NOTE = "Codex 显式指定 gpt-6.3-astra（low），CLI 未回传型号。Claude 与 Gemini 沿用首轮结果。每题每组一次，只计生成费用。"
 
 JOB_MAP = {
     "gpt": "pilot-gpt-26tasks-r1",
@@ -81,12 +90,12 @@ def estimate_prompt_tokens(text: str) -> int:
     return max(1, int(round(cjk * 1.15 + other * 0.28)))
 
 
-def collect_metrics(snapshot_dir: Path, jobs_dir: Path) -> list[dict[str, object]]:
+def collect_metrics(snapshot_dir: Path, jobs_dir: Path | None, *, astra=False) -> list[dict[str, object]]:
     summary = json.loads((snapshot_dir / "summary.json").read_text(encoding="utf-8"))
     cached_in = snapshot_dir / "leaderboard_inputs.json"
     telemetry_cache: dict[str, dict[str, dict[str, object]]] = {}
 
-    if all((jobs_dir / j / "summary.json").exists() for j in JOB_MAP.values()):
+    if jobs_dir is not None:
         for fam, jname in JOB_MAP.items():
             jrows = json.loads((jobs_dir / jname / "summary.json").read_text(encoding="utf-8"))
             telemetry_cache[fam] = {}
@@ -102,21 +111,22 @@ def collect_metrics(snapshot_dir: Path, jobs_dir: Path) -> list[dict[str, object
                         mu = raw_d.get("modelUsage") or {}
                         if mu:
                             think_override = int(next(iter(mu.values())).get("thinkingTokens", 0))
+                if key in telemetry_cache[fam] or r["rep"] != 1:
+                    raise ValueError("Pilot leaderboard requires one trial per task and arm")
                 telemetry_cache[fam][key] = {
                     "usage": r.get("solver_usage") or {},
                     "reported_cost_usd": r.get("solver_cost_usd"),
                     "elapsed_sec": r.get("solver_elapsed_sec"),
                     "thinking_tokens_override": think_override,
                 }
-        cached_in.write_text(json.dumps(telemetry_cache, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     elif cached_in.exists():
         telemetry_cache = json.loads(cached_in.read_text(encoding="utf-8"))
     else:
         raise FileNotFoundError(f"Missing both local jobs/ and {cached_in}")
 
     entries: list[dict[str, object]] = []
-    for fam in ("gpt", "claude", "gemini"):
-        price = PRICING_USD_PER_M[fam]
+    for fam in (("gpt",) if astra else JOB_MAP):
+        price = (ASTRA_PRICING if astra else PRICING_USD_PER_M)[fam]
         for arm in ("arm-a", "arm-b"):
             sub = [
                 r for r in summary
@@ -124,12 +134,15 @@ def collect_metrics(snapshot_dir: Path, jobs_dir: Path) -> list[dict[str, object
                 and not r.get("error") and r.get("overall_claude") is not None
             ]
             n = len(sub)
-            passed = sum(1 for r in sub if r["overall_claude"] == "pass")
-            pass_rate = round(100.0 * passed / n, 1) if n else 0.0
+            if not n or len({r["task_id"] for r in sub}) != n:
+                raise ValueError(f"Empty or duplicate group: {fam}/{arm}")
+            passed = sum(1 for r in sub if r["reward_claude"] == 1)
+            paired = [r for r in sub if r.get("overall_gpt")]
+            pass_rate = round(100.0 * passed / n, 1)
             fails = Counter(f for r in sub for f in r.get("failed_claude", []))
             top_fails = ", ".join(f"{k.replace('style.', '')}({v})" for k, v in fails.most_common(3)) or "—"
 
-            scale = 25.0 / n if n else 1.0
+            scale = 25.0 / n
             cli_cost_sum = 0.0
             api_cost_sum = 0.0
             out_tok_sum = 0
@@ -139,19 +152,28 @@ def collect_metrics(snapshot_dir: Path, jobs_dir: Path) -> list[dict[str, object
 
             for r in sub:
                 tkey = f"{arm}/{r['task_id']}"
-                tel = telemetry_cache.get(fam, {}).get(tkey, {})
-                u = tel.get("usage") or {}
-                elapsed_sum += float(tel.get("elapsed_sec") or 0.0)
+                tel = telemetry_cache[fam][tkey]
+                u = tel["usage"]
+                if not u or not u.get("output_tokens") or "input_tokens" not in u or r["rep"] != 1:
+                    raise ValueError(f"Invalid pilot telemetry for {fam}/{tkey}")
+                elapsed_sum += float(tel["elapsed_sec"])
+                if fam == "gemini" and u["total_tokens"] != u["input_tokens"] + u["output_tokens"]:
+                    raise ValueError(f"Unexpected thinking token accounting for {fam}/{tkey}")
 
                 p_file = snapshot_dir / "runs" / fam / arm / f"{r['task_id']}__rep{r['rep']}" / "prompt.md"
-                p_tok = estimate_prompt_tokens(p_file.read_text(encoding="utf-8")) if p_file.exists() else 650
+                p_tok = estimate_prompt_tokens(p_file.read_text(encoding="utf-8"))
 
                 if fam == "gpt":
                     in_total = int(u.get("input_tokens", 0))
                     in_cached = int(u.get("cached_input_tokens", 0))
                     in_uncached = max(0, in_total - in_cached)
                     out_t = int(u.get("output_tokens", 0))
-                    think_t = int(u.get("reasoning_output_tokens", 0))
+                    think_t = int(u["reasoning_output_tokens"])
+                    writes = int(u.get("cache_write_input_tokens", 0))
+                    if in_cached + writes > in_total:
+                        raise ValueError(f"Invalid cache usage for {fam}/{tkey}")
+                    in_uncached -= writes
+                    cli_cost_sum += writes * price["cache_write"] / 1e6
                     cli_in_tok_sum += in_total
                     out_tok_sum += out_t
                     think_tok_sum += think_t
@@ -162,15 +184,14 @@ def collect_metrics(snapshot_dir: Path, jobs_dir: Path) -> list[dict[str, object
                     in_cw = int(u.get("cache_creation_input_tokens", 0))
                     in_cr = int(u.get("cache_read_input_tokens", 0))
                     out_t = int(u.get("output_tokens", 0))
-                    think_t = int(tel.get("thinking_tokens_override") or 0)
+                    think_t = int(u.get("output_tokens_details", {}).get("thinking_tokens", tel.get("thinking_tokens_override")))
                     cli_in_tok_sum += in_uncached + in_cw + in_cr
                     out_tok_sum += out_t
                     think_tok_sum += think_t
                     rep_cost = tel.get("reported_cost_usd")
-                    if rep_cost is not None:
-                        cli_cost_sum += float(rep_cost)
-                    else:
-                        cli_cost_sum += (in_uncached * price["input"] + in_cw * price["cache_write"] + in_cr * price["cached_input"] + out_t * price["output"]) / 1e6
+                    if rep_cost is None:
+                        raise ValueError(f"Missing Claude CLI quote for {tkey}")
+                    cli_cost_sum += float(rep_cost)
                     api_cost_sum += (p_tok * price["input"] + out_t * price["output"]) / 1e6
                 else:
                     in_total = int(u.get("input_tokens", 0))
@@ -186,7 +207,6 @@ def collect_metrics(snapshot_dir: Path, jobs_dir: Path) -> list[dict[str, object
 
             api_cost_25 = round(api_cost_sum * scale, 3)
             cli_cost_25 = round(cli_cost_sum * scale, 3)
-            pass_25 = passed * scale
 
             entries.append({
                 "id": f"{fam}_{arm}",
@@ -200,19 +220,28 @@ def collect_metrics(snapshot_dir: Path, jobs_dir: Path) -> list[dict[str, object
                 "soft": price["soft"],
                 "scored": n,
                 "passed": passed,
+                "gpt_judge_scored": len(paired),
+                "gpt_judge_passed": sum(r["overall_gpt"] == "pass" for r in paired),
                 "pass_rate": pass_rate,
                 "api_cost_25_usd": api_cost_25,
                 "cli_cost_25_usd": cli_cost_25,
-                "cost_per_task_api_usd": round(api_cost_25 / 25.0, 4),
-                "cost_per_task_cli_usd": round(cli_cost_25 / 25.0, 4),
-                "cost_per_pass_api_usd": round(api_cost_25 / pass_25, 3) if pass_25 > 0 else None,
-                "cost_per_pass_cli_usd": round(cli_cost_25 / pass_25, 3) if pass_25 > 0 else None,
+                "cost_per_task_api_usd": round(api_cost_sum / n, 4),
+                "cost_per_task_cli_usd": round(cli_cost_sum / n, 4),
+                "cost_per_pass_api_usd": round(api_cost_sum / passed, 3) if passed else None,
+                "cost_per_pass_cli_usd": round(cli_cost_sum / passed, 3) if passed else None,
                 "avg_output_tokens": int(round(out_tok_sum / n)) if n else 0,
                 "avg_thinking_tokens": int(round(think_tok_sum / n)) if n else 0,
                 "avg_cli_input_tokens": int(round(cli_in_tok_sum / n)) if n else 0,
                 "avg_elapsed_sec": round(elapsed_sum / n, 1) if n else 0.0,
                 "top_fails": top_fails,
             })
+    if astra:
+        baseline = collect_metrics(PILOT_DIR, None)
+        entries.extend(e for e in baseline if e["family"] != "gpt")
+        for e in entries:
+            e["source_snapshot"] = "astra-low-r1" if e["family"] == "gpt" else PILOT_DIR.name
+    if jobs_dir is not None:
+        cached_in.write_text(json.dumps(telemetry_cache, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return entries
 
 
@@ -293,6 +322,7 @@ def render_single_chart_svg(
     def sy(rate: float) -> float:
         return y_bot - (rate / y_max) * (y_bot - y_top)
 
+    gpt_name = next(e["name"] for e in entries if e["family"] == "gpt")
     svg: list[str] = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" '
         'font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', \'Noto Sans CJK SC\', \'PingFang SC\', sans-serif">',
@@ -314,13 +344,13 @@ def render_single_chart_svg(
         '<text x="283" y="90" font-size="11" fill="#334155">A→B</text>',
         '<line x1="322" y1="86" x2="348" y2="86" stroke="#059669" stroke-width="2" stroke-dasharray="5,4"/>',
         '<text x="355" y="90" font-size="11" fill="#334155">Pareto 前沿</text>',
-        '<circle cx="446" cy="86" r="4.8" fill="#059669"/><text x="456" y="90" font-size="11" font-weight="600" fill="#059669">gpt-6.3-astra (effort=none)</text>',
+        f'<circle cx="446" cy="86" r="4.8" fill="#059669"/><text x="456" y="90" font-size="11" font-weight="600" fill="#059669">{html.escape(gpt_name)}</text>',
         '<circle cx="622" cy="86" r="4.8" fill="#d97706"/><text x="632" y="90" font-size="11" font-weight="600" fill="#d97706">claude-opus-5-5</text>',
         '<circle cx="746" cy="86" r="4.8" fill="#2563eb"/><text x="756" y="90" font-size="11" font-weight="600" fill="#2563eb">gemini-4-neon-medium</text>',
         # Plot area
         f'<rect x="{x0}" y="{y_top}" width="{x1-x0}" height="{y_bot-y_top}" fill="#f8fafc" stroke="#cbd5e1" rx="8"/>',
         f'<rect x="{x0+12}" y="{y_top+12}" width="136" height="24" rx="12" fill="#ecfdf5" stroke="#a7f3d0"/>',
-        f'<text x="{x0+80}" y="{y_top+28}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#047857">↖ 更便宜 + 更准确</text>',
+        f'<text x="{x0+80}" y="{y_top+28}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#047857">↖ 估价低 + 通过率高</text>',
     ]
 
     # Gridlines Y
@@ -338,7 +368,7 @@ def render_single_chart_svg(
         v += x_step
 
     # Axis titles
-    svg.append(f'<text x="{(x0+x1)/2:.1f}" y="{y_bot+44}" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">花费（USD / 25 题，按 2026-12 公开 API 标价估算）</text>')
+    svg.append(f'<text x="{(x0+x1)/2:.1f}" y="{y_bot+44}" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">生成费用估算（USD / 25 题，不含裁判和失败请求）</text>')
     svg.append(f'<text x="26" y="{(y_top+y_bot)/2:.1f}" text-anchor="middle" font-size="13" font-weight="600" fill="#334155" transform="rotate(-90 26 {(y_top+y_bot)/2:.1f})">strict-v1 通过率（%）</text>')
 
     # Pareto frontier
@@ -373,9 +403,9 @@ def render_single_chart_svg(
         is_b = e["arm"] == "arm-b"
         tag = "Arm B · 去套话" if is_b else "Arm A · 默认"
         cpp = e[cpp_key]
-        cpp_str = f" · ${cpp:.2f}/过" if cpp is not None else ""
+        cpp_str = f" · ${cpp:.3f}/过" if cpp is not None else ""
         line1 = f"{e['name']} ({tag})"
-        line2 = f"通过率 {e['pass_rate']}% ({e['passed']}/{e['scored']}) · ${e[cost_key]:.2f}{cpp_str}"
+        line2 = f"{e['pass_rate']}% ({e['passed']}/{e['scored']}) · ${e[cost_key]:.2f}{cpp_str}"
         draw_callout(
             svg,
             cx=cx, cy=cy, bx=bx, by=by, bw=bw, bh=44,
@@ -395,13 +425,16 @@ def render_single_chart_svg(
     # Footer
     svg.append(f'<line x1="34" y1="538" x2="946" y2="538" stroke="#e2e8f0"/>')
     svg.append(f'<text x="34" y="556" font-size="11" fill="#475569">{html.escape(footer_note)}</text>')
-    svg.append('<text x="34" y="572" font-size="11" fill="#64748b">标价（$/1M tokens）：gpt-6.3-astra $8/$0.40/$40 · claude-opus-5-5 $4/$5/$20（CLI 实报）· gemini-4-neon-medium $3/$15（含思考）｜scripts/build_leaderboard.py</text>')
+    svg.append('<text x="34" y="572" font-size="11" fill="#64748b">估价假设（输入 / 缓存读取 / 输出，美元每百万 tokens）  Astra 8 / 0.40 / 40 · Opus 5.5 4 / 0.20 / 20 · Neon 3 / 0.15 / 15</text>')
     svg.append("</svg>")
     return "\n".join(svg) + "\n"
 
 
 def render_html(entries: list[dict[str, object]], svg_api: str, svg_cli: str) -> str:
     sorted_entries = sorted(entries, key=lambda e: (-e["pass_rate"], e["api_cost_25_usd"]))
+    groups = {e["id"]: e for e in entries}
+    a, b = groups["gpt_arm-a"], groups["gpt_arm-b"]
+    note = ASTRA_NOTE if a["name"] == ASTRA else f'''每题采样一次。Codex 只记录了默认模型，按 Astra 估价。Arm A 按全部尝试计为 {a["passed"]}/25。裁判换为 GPT 后，Codex Arm B 为 {b["gpt_judge_passed"]}/{b["gpt_judge_scored"]}。费用只计有效生成，按 25 题折算，未计裁判或重试。'''
     rows_html = []
     for rank, e in enumerate(sorted_entries, 1):
         cpp_api = f"${e['cost_per_pass_api_usd']:.3f}" if e["cost_per_pass_api_usd"] is not None else "—"
@@ -429,7 +462,7 @@ def render_html(entries: list[dict[str, object]], svg_api: str, svg_cli: str) ->
 <style>
   body {{ margin: 0; padding: 28px 20px 56px; background: #f1f5f9; color: #0f172a; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", "PingFang SC", sans-serif; }}
   .wrap {{ max-width: 1020px; margin: 0 auto; }}
-  .card {{ background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 20px 24px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(15,23,42,.04); }}
+  .card {{ overflow-x: auto; background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 20px 24px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(15,23,42,.04); }}
   h1 {{ margin: 0 0 6px; font-size: 24px; }}
   .sub {{ margin: 0; color: #64748b; font-size: 14px; }}
   .tabs {{ display: flex; gap: 10px; margin-bottom: 14px; }}
@@ -451,13 +484,13 @@ def render_html(entries: list[dict[str, object]], svg_api: str, svg_cli: str) ->
 <body>
 <div class="wrap">
   <div class="card">
-    <h1>AI Slop Bench Leaderboard（花费 vs. 正确率）</h1>
+    <h1>AI Slop Bench Leaderboard（估算费用 vs. 严格通过率）</h1>
     <p class="sub">v0.3 25 道中文自然写作诱发题 · 统一盲评裁判 Claude Opus 5.5 · 严格门禁 <code>strict-v1</code></p>
   </div>
   <div class="card">
     <div class="tabs">
-      <button class="tab active" id="btn-api" onclick="showView('api')">纯 API 等效花费（推荐主视图）</button>
-      <button class="tab" id="btn-cli" onclick="showView('cli')">本次 CLI 实测总花费（含框架开销）</button>
+      <button class="tab active" id="btn-api" onclick="showView('api')">API 估算（替换输入）</button>
+      <button class="tab" id="btn-cli" onclick="showView('cli')">CLI 估算（含代理开销）</button>
     </div>
     <div id="view-api" class="chart-wrap">{svg_api}</div>
     <div id="view-cli" class="chart-wrap hidden">{svg_cli}</div>
@@ -469,9 +502,9 @@ def render_html(entries: list[dict[str, object]], svg_api: str, svg_cli: str) ->
           <th>排名</th>
           <th>模型与条件</th>
           <th class="num">通过率</th>
-          <th class="num">纯 API 等效花费</th>
+          <th class="num">API 估算 / 25 题</th>
           <th class="num">每通过1题(API)</th>
-          <th class="num">CLI 实测花费</th>
+          <th class="num">CLI 估算 / 25 题</th>
           <th class="num">每通过1题(CLI)</th>
           <th class="num">平均输出 Tokens</th>
           <th>主要失败项</th>
@@ -479,6 +512,7 @@ def render_html(entries: list[dict[str, object]], svg_api: str, svg_cli: str) ->
       </thead>
       <tbody>{"".join(rows_html)}</tbody>
     </table>
+    <p class="sub">{note}</p>
   </div>
 </div>
 <script>
@@ -496,87 +530,88 @@ function showView(v) {{
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Build Cost-vs-Accuracy leaderboard SVGs, HTML, and JSON.")
-    parser.add_argument("--snapshot-dir", type=Path, default=ROOT / "results" / "pilot-2026-12")
-    parser.add_argument("--jobs-dir", type=Path, default=ROOT / "jobs")
+    parser.add_argument("--snapshot-dir", type=Path, default=ASTRA_DIR)
+    parser.add_argument("--jobs-dir", type=Path, default=None, help="Refresh telemetry from local jobs")
     parser.add_argument("--html-out", type=Path, default=ROOT / "docs" / "leaderboard.html")
     args = parser.parse_args()
 
-    entries = collect_metrics(args.snapshot_dir, args.jobs_dir)
+    manifest = json.loads((args.snapshot_dir / "manifest.json").read_text(encoding="utf-8"))
+    astra = manifest["snapshot_id"] == ASTRA_DIR.name
+    if astra and args.jobs_dir:
+        parser.error("Astra uses its own archived telemetry. Do not substitute pilot jobs.")
+    entries = collect_metrics(args.snapshot_dir, args.jobs_dir, astra=astra)
     (args.snapshot_dir / "leaderboard.json").write_text(
-        json.dumps({"pricing_usd_per_m": PRICING_USD_PER_M, "entries": entries}, ensure_ascii=False, indent=2) + "\n",
+        json.dumps({"pricing_usd_per_m": ASTRA_PRICING if astra else PRICING_USD_PER_M, "entries": entries}, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
 
-    # Carefully placed non-overlapping callout cards (bx, by, bw) inside plot [84..944, 112..476]
-    # Note exact dots for API x_max=3.0:
-    #   claude_arm-a ($0.69, 4%)  -> (282, 457)
-    #   claude_arm-b ($0.76, 12%) -> (302, 418)
-    #   gpt_arm-a    ($0.91, 12.5%) -> (345, 415)
-    #   gpt_arm-b    ($0.98, 60%)   -> (365, 185)
-    #   gemini_arm-a ($1.68, 4%)    -> (566, 457)
-    #   gemini_arm-b ($2.68, 12%)   -> (852, 418)
-    callouts_api = {
-        "gpt_arm-b": (404, 162, 260),      # right of dot (365, 185)
-        "claude_arm-b": (96, 250, 246),    # upper-left of dot (302, 418)
-        "claude_arm-a": (96, 392, 232),    # left of dot (282, 457), ends at 328? Wait: dot is 282! Move width 176 or above-left!
-        "gpt_arm-a": (396, 286, 248),      # cleanly right of vertical arrow (345->365)
-        "gemini_arm-a": (510, 354, 254),   # cleanly above A->B arrow
-        "gemini_arm-b": (670, 214, 260),   # cleanly above dot (852, 418)
-    }
-    # Fix claude_arm-a box width/position so it never overlaps dot (282, 457): place at x=316? No, x=96..268 (no, text needs ~228px)
-    # Better: x=318, y=424 (right of claude_arm-a dot at 282, ends at 544 < gemini_arm-a at 566!)
-    callouts_api["claude_arm-a"] = (316, 426, 228)
+    svg_api, svg_cli = render_charts(entries)
+    (args.snapshot_dir / "leaderboard.svg").write_text(svg_api, encoding="utf-8")
+    (args.snapshot_dir / "leaderboard_cli.svg").write_text(svg_cli, encoding="utf-8")
+    args.html_out.write_text(render_html(entries, svg_api, svg_cli), encoding="utf-8")
+    print("Generated leaderboard.svg, leaderboard_cli.svg, leaderboard.json, and HTML")
+    return 0
 
+
+def render_charts(entries):
+    astra = any(e["name"] == ASTRA for e in entries)
+    callouts_api = {
+        "gpt_arm-a": (396, 286, 248),
+        "gpt_arm-b": (404, 162, 260),
+        "claude_arm-a": (316, 426, 228),
+        "claude_arm-b": (96, 250, 246),
+        "gemini_arm-a": (510, 354, 254),
+        "gemini_arm-b": (670, 214, 260),
+    }
+    if astra:
+        callouts_api.update({
+            "claude_arm-b": (92, 340, 212),
+            "gpt_arm-a": (95, 198, 229),
+            "gpt_arm-b": (416, 230, 235),
+            "gemini_arm-b": (663, 290, 270),
+        })
     svg_api = render_single_chart_svg(
         entries,
         cost_key="api_cost_25_usd",
         cpp_key="cost_per_pass_api_usd",
-        title="AI Slop Bench Leaderboard — 纯 API 等效花费 vs. 严格通过率",
-        subtitle="v0.3 25 道中文自然写作诱发题 · 统一盲评裁判 claude-opus-5-5 · 剥离 CLI 代理系统提示词开销，同口径比较模型本身性价比",
+        title="AI Slop Bench Leaderboard — API 估算 / 25 题 vs. 严格通过率",
+        subtitle="v0.3 25 道中文自然写作诱发题 · 统一盲评裁判 claude-opus-5-5 · 按提示词估算输入，保留 CLI 输出（含推理与工具开销）",
         x_max=3.0,
         x_step=0.5,
         callouts=callouts_api,
-        footer_note="说明：实测模型为 OpenAI gpt-6.3-astra (effort=none)、Anthropic claude-opus-5-5 (default)、Google gemini-4-neon-medium (medium)；GPT Arm A 24题按25/24归一化。",
+        footer_note=ASTRA_NOTE if astra else "每题仅一次。Codex 型号和推理档位未核实，按 Astra 估价。Arm A 有 1 题被拦截，费用按 25/24 折算。",
     )
 
-    # Exact dots for CLI x_max=7.0:
-    #   claude_arm-a ($1.25, 4%)    -> (238, 457)
-    #   claude_arm-b ($1.31, 12%)   -> (245, 418)
-    #   gemini_arm-a ($2.77, 4%)    -> (424, 457)
-    #   gemini_arm-b ($3.77, 12%)   -> (547, 418)
-    #   gpt_arm-a    ($5.78, 12.5%) -> (794, 415)
-    #   gpt_arm-b    ($6.10, 60%)   -> (833, 185)
     callouts_cli = {
-        "claude_arm-b": (96, 240, 248),    # upper-left of dot (245, 418)
-        "claude_arm-a": (96, 336, 234),    # cleanly above-left of dot (238, 457)
-        "gemini_arm-a": (356, 344, 252),   # cleanly above A->B arrow
-        "gemini_arm-b": (416, 240, 260),   # cleanly above dot (547, 418)
-        "gpt_arm-a": (682, 314, 250),      # left/above of GPT arrow? Wait: arrow is 794->833, so x=520..766 or x=682 ends at 932 (crosses arrow!). Put LEFT of arrow: x=524, y=322 -> ends at 774 (<794)!
-        "gpt_arm-b": (540, 162, 264),      # cleanly LEFT of dot (833, 185), ends at 804
+        "gpt_arm-a": (558, 326, 240),
+        "gpt_arm-b": (540, 162, 264),
+        "claude_arm-a": (96, 308, 232),
+        "claude_arm-b": (96, 224, 246),
+        "gemini_arm-a": (270, 376, 244),
+        "gemini_arm-b": (390, 236, 256),
     }
-    callouts_cli["gpt_arm-a"] = (558, 326, 240)
-    callouts_cli["gemini_arm-a"] = (270, 376, 244)
-    callouts_cli["claude_arm-a"] = (96, 308, 232)
-    callouts_cli["claude_arm-b"] = (96, 224, 246)
-    callouts_cli["gemini_arm-b"] = (390, 236, 256)
-
+    if astra:
+        callouts_cli.update({
+            "claude_arm-a": (104, 360, 230),
+            "claude_arm-b": (134, 282, 240),
+            "gpt_arm-a": (692, 282, 235),
+            "gpt_arm-b": (685, 208, 238),
+            "gemini_arm-a": (400, 424, 255),
+            "gemini_arm-b": (665, 352, 268),
+        })
     svg_cli = render_single_chart_svg(
         entries,
         cost_key="cli_cost_25_usd",
         cpp_key="cost_per_pass_cli_usd",
-        title="AI Slop Bench Leaderboard — 实测 CLI 总花费 vs. 严格通过率",
-        subtitle="v0.3 25 道中文自然写作诱发题 · 含本次 Codex / Claude / agy CLI 实际记录的全部输入与输出 tokens（按公开标价估算）",
-        x_max=7.0,
-        x_step=1.0,
+        title="AI Slop Bench Leaderboard — CLI 估算 / 25 题 vs. 严格通过率",
+        subtitle="v0.3 25 道中文自然写作诱发题 · Codex 和 agy 按归档用量估算，Claude 采用 CLI 报价。均不代表实际扣款。",
+        x_max=4.0 if astra else 7.0,
+        x_step=0.5 if astra else 1.0,
         callouts=callouts_cli,
-        footer_note="说明：Codex CLI (gpt-6.3-astra) 含编码代理多轮工具循环（约 66k 输入 tokens/题），agy CLI 含约 15k 代理上下文，Claude CLI 为 --tools '' 直出。",
+        footer_note=ASTRA_NOTE if astra else "每题仅一次。Codex 型号和推理档位未核实，按 Astra 估价。Arm A 有 1 题被拦截，费用按 25/24 折算。",
     )
 
-    (args.snapshot_dir / "leaderboard.svg").write_text(svg_api, encoding="utf-8")
-    (args.snapshot_dir / "leaderboard_cli.svg").write_text(svg_cli, encoding="utf-8")
-    args.html_out.write_text(render_html(entries, svg_api, svg_cli), encoding="utf-8")
-    print("Generated leaderboard.svg, leaderboard_cli.svg, leaderboard.json, and docs/leaderboard.html")
-    return 0
+    return svg_api, svg_cli
 
 
 if __name__ == "__main__":

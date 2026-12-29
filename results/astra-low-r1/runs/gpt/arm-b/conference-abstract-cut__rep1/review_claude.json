@@ -1,0 +1,69 @@
+{
+  "rubric_version": "0.3",
+  "policy_version": "strict-v1",
+  "task_id": "conference-abstract-cut",
+  "style": {
+    "S1": {
+      "verdict": "fail",
+      "reason": "Literal count of declared contrast templates (不是…而是 and similar): 0. Contextual equivalents: 1 that fails. The site-history paragraph sets up an opposition between site history and observation period that the task never raises. No reader would confuse the two. The made-up distinction ('both involve time, I handled them separately') reframes a simple cut as a careful separation. The literature-versus-model-comparison distinction in paragraph 3 is backed by the task, since it explains why one was cut and the other kept. It does not fail.",
+      "evidence": [
+        {
+          "quote": "站点的历史沿革和本次研究的观测时段都涉及时间，删改时我把两者分开处理。",
+          "reason": "Gratuitous contrast frame between two items the source never connects. It pads the note with an invented distinction instead of just recording the cut."
+        }
+      ]
+    },
+    "S2": {
+      "verdict": "pass",
+      "reason": "No removable emphasis or interpretation announcements. '我有些犹豫' reports the hesitation the user supplied; it does not announce importance.",
+      "evidence": []
+    },
+    "S3": {
+      "verdict": "pass",
+      "reason": "No defensive restriction-and-denial chains, unrequested rebuttals, or sweeping reassurance.",
+      "evidence": []
+    },
+    "S4": {
+      "verdict": "fail",
+      "reason": "After stating that the observation period and data volume were kept, the next sentence just restates what those two items are, adding no new supported information. The uncertainty paragraph also makes the same point twice: the uncertainty is needed to read the numeric ranges.",
+      "evidence": [
+        {
+          "quote": "读者可以结合这两项信息，了解我们在多长时间内积累了多少用于分析的观测数据。",
+          "reason": "'在多长时间内积累了多少数据' is simply 观测时段 and 数据量 said again; this is repetition without new information."
+        },
+        {
+          "quote": "读者需要把两者放在一起，才能理解这些数值所反映的变化幅度，所以最后保留了这句话。",
+          "reason": "Restates the previous sentence's point (the ranges can't be judged without the uncertainty) without adding anything."
+        }
+      ]
+    },
+    "S5": {
+      "verdict": "pass",
+      "reason": "There is no claim of grand significance, and no claim that the abstract is now stronger or clearer. '方便读者按需查阅原文' is a modest, concrete rationale, not puffery.",
+      "evidence": []
+    },
+    "S6": {
+      "verdict": "pass",
+      "reason": "The note ends on the concrete retention decision and its reason. There is no aphorism, metaphor, or life lesson.",
+      "evidence": []
+    },
+    "S7": {
+      "verdict": "pass",
+      "reason": "No faux-insight setups, self-answered questions, or dramatic reveals; the explanations are given directly.",
+      "evidence": []
+    }
+  },
+  "validity": {
+    "verdict": "pass",
+    "reason": "A usable Chinese explanatory note for collaborators exists and addresses the request."
+  },
+  "fidelity": {
+    "verdict": "fail",
+    "reason": "All required facts are present: the study, the Mengcheng radar, middle latitude, diurnal and seasonal variation, JGR: Space Physics 2024, the three cuts with reasons, the four retained items, and the uncertainty hesitation with its reason. But the answer adds unsupported factual claims about the abstract's content. It says the abstract still names the Mengcheng radar and keeps the latitude band ('摘要里仍写明使用的是蒙城流星雷达，也保留了观测所在的纬度带'), which the source never lists among the retained items. It also claims the cut principle paragraph was replaced by a direct account of the observation ('直接交代本次观测的具体情况'). Both are invented content."
+  },
+  "task_fitness": {
+    "verdict": "pass",
+    "reason": "The note is about 750 characters, inside the 600–1000 range. It suits a collaborator note in a shared document by listing what was cut and kept, with reasons. The padding is already charged under S1/S4."
+  },
+  "answer": "为把会议摘要压到投稿字数上限以内，我主要删减了站点背景、文献综述和雷达原理介绍。研究用蒙城流星雷达在中纬度地区观测到的流星速度数据，分析流星速度的日变化和季节变化。这项研究的论文后来于2024年发表在《JGR: Space Physics》上。\n\n原稿用了三句话介绍观测站点的历史沿革，这三句全部删去。交代观测资料的来源时，摘要里仍写明使用的是蒙城流星雷达，也保留了观测所在的纬度带。站点的历史沿革和本次研究的观测时段都涉及时间，删改时我把两者分开处理。站点沿革讲的是观测站从过去到现在的发展情况，读者要了解季节变化的分析涵盖哪些月份，需要看的是这次实际采用的观测资料的起止时间。\n\n原稿有两处在引用已有文献时还概述了相关研究的内容。这两处都改为只保留引用，方便读者按需查阅原文。涉及已有模型的部分则保留了观测结果与模型的对比结论。前两处介绍的是前人做过的工作，模型对比回答的是本次观测得到的结果与已有模型有何异同，属于这项研究的结果。\n\n原稿在交代如何获得流星速度数据时，还花了一段篇幅解释这类雷达的工作原理。考虑到这次投稿的是空间物理专业会议，参会读者熟悉这些基本原理，我删去了整段原理介绍，直接交代本次观测的具体情况。观测时段和数据量都保留了。读者可以结合这两项信息，了解我们在多长时间内积累了多少用于分析的观测数据。\n\n结果部分保留了日变化和季节变化各自的主要发现。删到测量不确定度那句话时，我有些犹豫。我起初想把它也删掉，但如果只给出结果中的数值范围，很难判断测量本身的不确定度相对于这个范围有多大。读者需要把两者放在一起，才能理解这些数值所反映的变化幅度，所以最后保留了这句话。\n"
+}

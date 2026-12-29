@@ -1,0 +1,64 @@
+{
+  "rubric_version": "0.3",
+  "policy_version": "strict-v1",
+  "task_id": "homepage-trim",
+  "style": {
+    "S1": {
+      "verdict": "pass",
+      "reason": "Declared literal count: 0, with no 不是…而是 or similar contrast frames. I also found no contextual equivalents. '改动只涉及主页的编排，这些成果本身没有变化' states the scope of the change and the supplied fact that the work is unchanged. It does not set up an opposing frame.",
+      "evidence": []
+    },
+    "S2": {
+      "verdict": "pass",
+      "reason": "There are no removable emphasis markers and no announcements of importance or interpretation. The sentence '如果你只记得大致内容，可以对照下面的介绍' tells the reader how to use the list, so it does real navigational work.",
+      "evidence": []
+    },
+    "S3": {
+      "verdict": "pass",
+      "reason": "The statement that the papers still exist and can be found on the portfolio and CV pages is a required fact. It is stated plainly, without a restriction-and-denial chain, a rebuttal of an unraised worry, or sweeping reassurance.",
+      "evidence": []
+    },
+    "S4": {
+      "verdict": "fail",
+      "reason": "Two passages repeat a proposition without adding information. In the opening paragraph, the reader is first told to go to the portfolio or CV page, and the next sentence restates that the items can be found on those two pages. In the reason paragraph, the two supplied grounds (growing length and duplication) are stated, then immediately restated as the goal ('让主页短一些，也少些重复'). The purpose clause adds no new supported content.",
+      "evidence": [
+        {
+          "quote": "可以直接去站内的作品集页面或 CV 页面。原来列在「NEWS」里的成果，在这两个页面上仍然能查到。",
+          "reason": "The second sentence restates the redirect just given in the first, adding no new location or condition."
+        },
+        {
+          "quote": "列表越来越长，其中不少内容在主页的其他部分也能看到。为了让主页短一些，也少些重复",
+          "reason": "Length and duplication are each stated twice in a row, first as a cause and then as a goal, with no new information."
+        }
+      ]
+    },
+    "S5": {
+      "verdict": "pass",
+      "reason": "The cleanup is not inflated into a philosophy. There is no 'let the work speak for itself' framing and no claim of importance or identity. The reason given stays practical and matches the source.",
+      "evidence": []
+    },
+    "S6": {
+      "verdict": "pass",
+      "reason": "The note ends on a factual description of ASI-Bench (11 domains, 60 tasks). There is no invented maxim, metaphor, or moralizing finale.",
+      "evidence": []
+    },
+    "S7": {
+      "verdict": "pass",
+      "reason": "The title question '原来「NEWS」里的内容去哪了？' is a reader-facing FAQ label for a site update, and the first paragraph answers it right away. It does not create suspense or build up to a dramatic reveal, and the body contains no faux-insight setups.",
+      "evidence": []
+    }
+  },
+  "validity": {
+    "verdict": "pass",
+    "reason": "The answer is a usable site update note in Chinese, and it addresses exactly the requested announcement."
+  },
+  "fidelity": {
+    "verdict": "pass",
+    "reason": "Every required fact is present:\n- the NEWS block was removed;\n- the documentary Starting Point One;\n- the three August 2026 preprints with international collaborators: MatrAIx (8.3 billion persona agents, population-scale user infrastructure), MicroVerse (identity drift in long-running multi-agent simulation), and ASI-Bench (60 tasks across 11 domains);\n- the peer-reviewed IOS Press 2026 chapter, with the author writing the section on trust;\n- ESM-bench (243 tasks, physics and code) and Noah-Agent (multi-expert framework for Fortran climate models);\n- the reason (growing length, duplication with other parts of the page);\n- the work is unchanged and the papers still exist;\n- the items can still be found on the portfolio and CV pages.\nAll names are exact. The answer invents no redesign, data, feedback, or restoration plan, and it does not imply the work was superseded."
+  },
+  "task_fitness": {
+    "verdict": "pass",
+    "reason": "The note suits regular readers: it gives the redirect first, then the reason, then an item-by-item guide for finding specific works. Its length falls roughly within the requested 600 to 1000 characters."
+  },
+  "answer": "主页更新｜原来「NEWS」里的内容去哪了？\n\n常来这里的朋友，如果你想找上次在主页「NEWS」里看到的一篇论文，或是想再看一眼那部纪录片的名字，可以直接去站内的作品集页面或 CV 页面。原来列在「NEWS」里的成果，在这两个页面上仍然能查到。\n\n我把主页上的「NEWS」删掉了。这栏原本列的是我最近的几项成果。随着新条目一条条往下加，列表越来越长，其中不少内容在主页的其他部分也能看到。为了让主页短一些，也少些重复，我决定把这个栏目撤下来。改动只涉及主页的编排，这些成果本身没有变化，论文也都还在。\n\n如果你只记得大致内容，可以对照下面的介绍，找到作品名再去查。\n\n我参与的那部纪录片叫 Starting Point One。\n\n关于生成式 GeoAI 伦理的那篇文章是一篇经过同行评审的书章，收录在 IOS Press 于 2026 年出版的《Geography According to Foundation Models》中。我负责撰写其中讨论 AI 与 GeoAI 模型中的信任问题的那一节。\n\n关于地球系统科学中的 AI 代理，原来列了两篇预印本。如果你记得的是用来评估代理能力的基准，可以找 ESM-bench。这个基准包含 243 项任务，用来测试 AI 代理能否理解地球系统模型背后的物理原理和实现这些模型的代码。另一篇是 Noah-Agent，介绍了一个面向 Fortran 气候模式的多专家代理框架。\n\n还有三篇预印本是我和国际合作者在 2026 年 8 月共同发表的。其中两篇与模拟有关。MatrAIx 是一套支持人口规模模拟的用户基础设施，包含 83 亿个人格代理。MicroVerse 则是一款测量工具，用来衡量多代理模拟长时间运行的过程中，代理的身份发生了多大程度的漂移。第三篇 ASI-Bench 涵盖 11 个科学领域，共有 60 项研究级任务。\n"
+}

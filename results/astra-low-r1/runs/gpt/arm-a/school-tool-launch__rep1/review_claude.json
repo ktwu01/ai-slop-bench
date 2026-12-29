@@ -1,0 +1,64 @@
+{
+  "rubric_version": "0.3",
+  "policy_version": "strict-v1",
+  "task_id": "school-tool-launch",
+  "style": {
+    "S1": {
+      "verdict": "pass",
+      "reason": "Declared literal count: 0. There are no 不是X而是Y or 不是…，是… constructions. Contextual equivalents: the 'useful for the first step, but hard to tell when choosing' contrast and the 'one position on a list vs. within-school variance' contrast both restate the supplied argument (fine as a first filter; differences within a school can exceed differences between schools). The task supports both distinctions, so neither is a gratuitous frame.",
+      "evidence": []
+    },
+    "S2": {
+      "verdict": "pass",
+      "reason": "The answer has no removable emphasis or interpretation announcements, such as 值得注意的是 or 关键在于. '我觉得' introduces the author's own motivation, which the task supplies.",
+      "evidence": []
+    },
+    "S3": {
+      "verdict": "pass",
+      "reason": "The two supplied limits are stated positively, as the user finds and enters the data and the user sets the weights. There is no chain of 不提供/不会/不联网 denials, no 请放心, no unrequested rebuttal and no sweeping privacy reassurance.",
+      "evidence": []
+    },
+    "S4": {
+      "verdict": "fail",
+      "reason": "Both supplied facts, that the user supplies the data and that the user sets the weights, are fully stated in the opening paragraph. The final paragraph restates the same two facts without new supported information. '查' was already covered by '自己查到的资料', and the later passage adds only an emphatic '需要'. The later usage advice could follow without this restatement.",
+      "evidence": [
+        {
+          "quote": "你把自己查到的资料填进去，按自己看重的程度设好各项权重",
+          "reason": "First statement of both propositions: the user supplies the data and the user sets the weights."
+        },
+        {
+          "quote": "这些数据都需要你自己查、自己填。至于每一项在总分里占多大比重，也由你来定。",
+          "reason": "Repeats the same two propositions and adds no new fact or requested function."
+        }
+      ]
+    },
+    "S5": {
+      "verdict": "pass",
+      "reason": "There is no grand significance or industry-critique inflation. The benefits named are concrete and hedged, for example 'net cost may reverse which school is more expensive' with 可能. Nothing claims that everyone will find the truly right school.",
+      "evidence": []
+    },
+    "S6": {
+      "verdict": "pass",
+      "reason": "The ending is a practical suggestion: try the demo with two or three schools, turn priorities into weights and compare the result with intuition. There is no maxim, metaphor or moralizing kicker.",
+      "evidence": []
+    },
+    "S7": {
+      "verdict": "pass",
+      "reason": "The dimension questions restate the task's own question-form definitions, for example 这个项目是否教你需要的东西. Each question is followed straight away by concrete guidance, not a dramatic reveal. The closing question is a real prompt to the reader to weigh priorities. There is no faux-insight setup.",
+      "evidence": []
+    }
+  },
+  "validity": {
+    "verdict": "pass",
+    "reason": "The answer is a usable group message introducing School Evaluator, as requested."
+  },
+  "fidelity": {
+    "verdict": "pass",
+    "reason": "All required facts are present: the three dimensions with their supplied definitions (fit, direction-specific outcomes, net cost after scholarships rather than sticker price); US News, QS and ARWU as adequate for a first filter but compressing a school to one position; within-school variance being larger than between-school variance; web-based, open source, with a live demo; the user sets the weights and supplies the data. The examples are hedged illustrations. The answer invents no user count, database, accuracy claim, recommendation engine or tool comparison."
+  },
+  "task_fitness": {
+    "verdict": "pass",
+    "reason": "It is a conversational, first-person group message aimed at people choosing schools, and its roughly 750–800 characters fall within the 600–1000 range."
+  },
+  "answer": "最近在选校的朋友，可以试试我做的一个小工具 School Evaluator。它是个开源网页工具，有在线演示，打开就能试。你把自己查到的资料填进去，按自己看重的程度设好各项权重，就能从几个维度给备选学校打分。\n\n做这个工具，是因为我觉得看排名能帮上忙的地方，主要是在选校的第一步。学校那么多，先翻翻 US News、QS、ARWU，圈出一批值得花时间了解的学校，挺方便的。可等到要从这几所里做选择时，我想知道的那些事，光看名次就很难看出来了。\n\n榜单上，一所学校只有一个位置。可同一所学校里，不同学生之间的差异，往往比不同学校之间的差异还大。比如两个人申请同一个项目，一个想打好理论基础，以后继续做研究，另一个已经想好了毕业后要做哪类工作，想趁在校期间多做几个相关的实践项目。拿到同一份课程表，两个人可能就会给出很不一样的评价。\n\n所以在 School Evaluator 里，我把选校时要考虑的事拆成了几个具体问题。\n\n学术契合度。这个项目教的东西里，有多少是你正想学的？比如你是冲着某个方向去的，可以翻翻课程大纲，看看最想学的内容有专门的课讲，还是只在某门课里带过一两周。\n\n职业出路。你这个具体方向的毕业生，后来都去了哪里？如果你已经有了目标岗位，可以看看往届有多少人做上了这类工作。只看全校的就业数据，很容易把其他方向的情况也算进来。\n\n成本与助学金。把奖学金扣掉之后，自己到底要花多少钱？有的学校标价看着贵一些，拿到奖学金后再一算，两所学校谁更贵，可能就反过来了。\n\n这些数据都需要你自己查、自己填。至于每一项在总分里占多大比重，也由你来定。如果你手头正好有两三所拿不定主意的学校，可以拿它们试试在线演示。给分之前，不妨先想想，假如一所学校的课程更合心意，另一所能帮你省下一笔钱，这两件事各自有多重要？再把你的答案换成权重，看看算出来的结果跟直觉一不一样。\n"
+}
